@@ -1,2 +1,8 @@
-# pocketarc-games
-Playable web versions of PocketArc Studio games hosted on GitHub Pages.
+# PocketArc Studio — Web Games
+
+Playable browser versions of **PocketArc Studio** games hosted on GitHub Pages.
+
+## Live Links
+- **DRIFT (v1.3.0):** https://pocketarcstudio-collab.github.io/pocketarc-games/drift/
+- **Studio index:** https://pocketarcstudio-collab.github.io/pocketarc-games/
+- **Privacy Policies:** https://pocketarcstudio-collab.github.io/pocketarc-policies/
