@@ -28,6 +28,7 @@
         </div>
         <div class="hud-meta">
           <span id="hudBestWrap" class="hud-best">BEST <strong id="hudBest">0</strong></span>
+          <span id="hudBestGap" class="hud-gap hidden">-0</span>
           <span id="hudTimer" class="hud-timer hidden">60.0</span>
           <span id="hudZone" class="hud-zone hidden">Z1</span>
         </div>
@@ -128,7 +129,7 @@
           </button>
         </div>
 
-        <p class="hint">Slide in the bottom zone · Double-tap or DASH to burst</p>
+        <p id="titleHint" class="hint">Slide in the bottom zone · Double-tap or DASH to burst</p>
       </div>
     </section>
 
@@ -244,14 +245,19 @@
       </div>
     </section>
 
-    <!-- Lifetime Stats & Personal Records Drawer -->
+    <!-- Lifetime Stats & Achievements / Medals Drawer -->
     <section id="overlayStats" class="overlay hidden">
       <div class="sheet-card animate-pop">
         <div class="sheet-head">
           <h2 class="sheet-title">RECORDS</h2>
           <span id="statsStreakPill" class="streak-badge">0d streak</span>
         </div>
+        <div class="shop-tabs" role="tablist">
+          <button id="tabStats" type="button" class="shop-tab active" role="tab" aria-selected="true">Stats</button>
+          <button id="tabMedals" type="button" class="shop-tab" role="tab" aria-selected="false">Medals</button>
+        </div>
         <div id="statsGrid" class="records-grid"></div>
+        <div id="medalGrid" class="medal-grid hidden"></div>
         <button id="btnCloseStats" type="button" class="ghost-btn full-btn">DONE</button>
       </div>
     </section>
@@ -273,6 +279,7 @@
         <span id="badgeNewBest" class="new-best hidden">NEW BEST</span>
         <span id="goEyebrow" class="eyebrow">RUN COMPLETE</span>
         <div id="goScore" class="go-score">0</div>
+        <div id="goBestGap" class="go-gap hidden">0 pts from BEST</div>
         <div id="goEarned" class="go-earned">+0 shards banked</div>
 
         <div class="stats-row">
@@ -296,6 +303,7 @@
 
         <button id="btnRetry" type="button" class="primary-btn">PLAY AGAIN</button>
         <div class="title-actions">
+          <button id="btnShareScore" type="button" class="chip-btn">Share</button>
           <button id="btnGoSkins" type="button" class="chip-btn">Shop</button>
           <button id="btnGoHome" type="button" class="chip-btn">Menu</button>
         </div>

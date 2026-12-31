@@ -11,6 +11,7 @@
   const hudCombo = document.getElementById('hudCombo');
   const hudBestWrap = document.getElementById('hudBestWrap');
   const hudBest = document.getElementById('hudBest');
+  const hudBestGap = document.getElementById('hudBestGap');
   const hudTimer = document.getElementById('hudTimer');
   const hudZone = document.getElementById('hudZone');
   const hudBank = document.getElementById('hudBank');
@@ -33,6 +34,7 @@
   const DASH_CIRC = 2 * Math.PI * 35; // ~219.91
 
   const overlayTitle = document.getElementById('overlayTitle');
+  const titleHint = document.getElementById('titleHint');
   const overlayHelp = document.getElementById('overlayHelp');
   const overlaySkins = document.getElementById('overlaySkins');
   const overlayMissions = document.getElementById('overlayMissions');
@@ -57,7 +59,10 @@
   const btnCloseMissions = document.getElementById('btnCloseMissions');
   const btnOpenStats = document.getElementById('btnOpenStats');
   const btnCloseStats = document.getElementById('btnCloseStats');
+  const tabStats = document.getElementById('tabStats');
+  const tabMedals = document.getElementById('tabMedals');
   const statsGrid = document.getElementById('statsGrid');
+  const medalGrid = document.getElementById('medalGrid');
   const statsStreakPill = document.getElementById('statsStreakPill');
   const equippedDot = document.getElementById('equippedDot');
   const missionDot = document.getElementById('missionDot');
@@ -70,6 +75,7 @@
   const btnRestartPaused = document.getElementById('btnRestartPaused');
   const btnQuitToTitle = document.getElementById('btnQuitToTitle');
   const btnRetry = document.getElementById('btnRetry');
+  const btnShareScore = document.getElementById('btnShareScore');
   const btnGoSkins = document.getElementById('btnGoSkins');
   const btnGoHome = document.getElementById('btnGoHome');
   const modePills = Array.from(document.querySelectorAll('.mode-pill'));
@@ -77,6 +83,7 @@
   const badgeNewBest = document.getElementById('badgeNewBest');
   const goEyebrow = document.getElementById('goEyebrow');
   const goScore = document.getElementById('goScore');
+  const goBestGap = document.getElementById('goBestGap');
   const goEarned = document.getElementById('goEarned');
   const goShards = document.getElementById('goShards');
   const goGrazes = document.getElementById('goGrazes');
@@ -95,6 +102,7 @@
     skin: 'drift_equipped_skin_v1',
     upgrades: 'drift_upgrades_v1',
     stats: 'drift_stats_v1',
+    medals: 'drift_medals_v1',
     daily: 'drift_daily_v1',
     missions: 'drift_missions_v1',
     theme: 'drift_mobile_theme_v1',
@@ -226,6 +234,59 @@
   function saveStats() {
     safeSet(STORE.stats, JSON.stringify(stats));
   }
+
+  // ---- Achievements / Medals (10 Unlockable Badges) ----
+  const MEDALS = [
+    { id: 'first_spark', icon: '✦', title: 'First Spark', sub: 'Collect 10 total shards', reward: 25, check: (r) => stats.totalShards + (r ? shardsCollected : 0) >= 10 },
+    { id: 'shard_hunter', icon: '◆', title: 'Shard Hunter', sub: 'Collect 150 total shards', reward: 60, check: (r) => stats.totalShards + (r ? shardsCollected : 0) >= 150 },
+    { id: 'close_call', icon: '⚡', title: 'Close Call', sub: 'Score 10 total grazes', reward: 30, check: (r) => stats.totalGrazes + (r ? grazes : 0) >= 10 },
+    { id: 'daredevil', icon: '★', title: 'Daredevil', sub: 'Score 50 total grazes', reward: 75, check: (r) => stats.totalGrazes + (r ? grazes : 0) >= 50 },
+    { id: 'combo_8', icon: '▲', title: 'Overdriver', sub: 'Reach a ×8 combo', reward: 40, check: () => maxCombo >= 8 },
+    { id: 'demolition', icon: '✸', title: 'Demolition', sub: 'Shatter 10 hazards', reward: 50, check: (r) => stats.totalShatters + (r ? shatters : 0) >= 10 },
+    { id: 'gate_runner', icon: '◫', title: 'Gate Runner', sub: 'Clear 10 Risk Gates', reward: 50, check: (r) => stats.gatesCleared + (r ? gatesCleared : 0) >= 10 },
+    { id: 'wave_survivor', icon: '◈', title: 'Wave Survivor', sub: 'Clear 3 Swarm Waves', reward: 60, check: (r) => stats.wavesCleared + (r ? wavesCleared : 0) >= 3 },
+    { id: 'zone_5', icon: '◉', title: 'Zone Explorer', sub: 'Reach Zone 5 in Classic', reward: 75, check: (r) => Math.max(stats.bestZone, (r && mode === 'classic') ? zone : 1) >= 5 },
+    { id: 'dedicated', icon: '☀', title: 'Dedicated', sub: 'Reach a 3-day Daily streak', reward: 100, check: () => dailyState.bestStreak >= 3 },
+  ];
+  let unlockedMedals = [];
+  try {
+    const parsed = JSON.parse(safeGet(STORE.medals, '[]'));
+    if (Array.isArray(parsed)) unlockedMedals = parsed;
+  } catch (_) {}
+  function saveMedals() {
+    safeSet(STORE.medals, JSON.stringify(unlockedMedals));
+  }
+  function checkMedals(includeCurrentRun = true) {
+    let anyNew = false;
+    for (const m of MEDALS) {
+      if (unlockedMedals.includes(m.id)) continue;
+      if (m.check(includeCurrentRun)) {
+        unlockedMedals.push(m.id);
+        bankShards += m.reward;
+        runBankEarned += m.reward;
+        safeSet(STORE.bank, bankShards);
+        AudioSys.fanfare();
+        HapticsSys.tap('medium');
+        showToast('MEDAL', `${m.title} (+${m.reward} ◆)`);
+        anyNew = true;
+      }
+    }
+    if (anyNew) {
+      saveMedals();
+      syncBankUI();
+    }
+  }
+
+  // ---- Portal Lifecycle Hooks (ready for CrazyGames / Poki / AdMob) ----
+  const PortalHooks = {
+    call(name, ...args) {
+      try {
+        if (window.DriftHooks && typeof window.DriftHooks[name] === 'function') {
+          window.DriftHooks[name](...args);
+        }
+      } catch (_) {}
+    },
+  };
 
   // ---- Unlockable Orb Styles ----
   const SKINS = [
@@ -598,8 +659,29 @@
   let H = 844;
   let dpr = 1;
 
+  let hasTouchInput = false;
+  function isLandscapeDesktop() {
+    // Collapse thumb zone on wide landscape desktop/portal iframes (e.g. 800x450, 1280x720)
+    // unless the user is actively playing with touch input
+    const coarse = typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+    return W > H && W >= 600 && !coarse && !hasTouchInput;
+  }
+  function useThumbZone() {
+    return !isLandscapeDesktop();
+  }
+  function syncControlHints() {
+    if (!titleHint) return;
+    titleHint.textContent = useThumbZone()
+      ? 'Slide in the bottom zone · Double-tap or DASH to burst'
+      : 'WASD / Arrows or drag · Space / Shift to Dash';
+  }
+
   function positionDashButton() {
     const tz = getThumbZoneHeight();
+    if (tz <= 0) {
+      btnDash.style.bottom = '18px';
+      return;
+    }
     const btnSize = 78;
     btnDash.style.bottom = `${Math.max(12, Math.round((tz - btnSize) / 2))}px`;
   }
@@ -613,6 +695,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     positionDashButton();
+    syncControlHints();
     if (player) {
       player.x = clamp(player.x, player.r + 12, W - player.r - 12);
       const maxY = Math.max(player.r + 64, getArenaBottom() - player.r - 10);
@@ -620,9 +703,10 @@
     }
   }
 
-  // ---- Math Helpers ----
+  // ---- Math & Seeded RNG Helpers ----
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-  const rand = (lo, hi) => lo + Math.random() * (hi - lo);
+  const rng = () => (mode === 'daily' ? dailyRand() : Math.random());
+  const rand = (lo, hi) => lo + rng() * (hi - lo);
   const dist = (ax, ay, bx, by) => Math.hypot(bx - ax, by - ay);
   const lerp = (a, b, t) => a + (b - a) * t;
 
@@ -679,6 +763,7 @@
   const keys = Object.create(null);
 
   function getThumbZoneHeight() {
+    if (!useThumbZone()) return 0;
     // Dedicated bottom steering zone so thumb never obscures incoming hazards
     return Math.round(clamp(H * 0.21, 130, 162));
   }
@@ -977,6 +1062,27 @@
     }
   }
 
+  function renderMedalsSheet() {
+    syncDailyUI();
+    medalGrid.innerHTML = '';
+    for (const m of MEDALS) {
+      const done = unlockedMedals.includes(m.id);
+      const div = document.createElement('div');
+      div.className = `medal-item${done ? ' unlocked' : ''}`;
+      div.innerHTML = `
+        <div class="medal-left">
+          <span class="medal-icon" aria-hidden="true">${m.icon}</span>
+          <div>
+            <div class="medal-title">${m.title}</div>
+            <div class="medal-sub">${m.sub}</div>
+          </div>
+        </div>
+        <span class="medal-badge">${done ? 'EARNED' : `+${m.reward} ◆`}</span>
+      `;
+      medalGrid.appendChild(div);
+    }
+  }
+
   // ---- Entity Spawners ----
   function spawnGem(isSuper = false) {
     const padX = 36;
@@ -1003,7 +1109,7 @@
     const zen = mode === 'zen';
     const rush = mode === 'rush';
     const arenaBottom = getArenaBottom();
-    const edge = Math.floor(Math.random() * 4);
+    const edge = Math.floor(rng() * 4);
     const speedBase = zen
       ? 72 + Math.min(72, runTime * 0.9)
       : (rush ? 115 : 98) + Math.min(180, runTime * 2.3 + (zone - 1) * 10);
@@ -1015,7 +1121,7 @@
     else if (edge === 2) { x = rand(28, W - 28); y = arenaBottom + r + 24; tx = rand(36, W - 36); ty = -r - 24; }
     else { x = -r - 24; y = rand(82, arenaBottom - 24); tx = W + r + 24; ty = rand(82, arenaBottom - 24); }
 
-    if (Math.random() < (zen ? 0.22 : 0.45)) {
+    if (rng() < (zen ? 0.22 : 0.45)) {
       tx = clamp(player.x + rand(-65, 65), 14, W - 14);
       ty = clamp(player.y + rand(-65, 65), 76, arenaBottom - 16);
     }
@@ -1037,12 +1143,12 @@
   function spawnSweeper() {
     const zen = mode === 'zen';
     const arenaBottom = getArenaBottom();
-    const horiz = Math.random() < 0.55;
+    const horiz = rng() < 0.55;
     const speed = (zen ? 200 : 295) + Math.min(220, runTime * 2.5);
     const len = 64;
     const thick = 12;
     if (horiz) {
-      const fromLeft = Math.random() < 0.5;
+      const fromLeft = rng() < 0.5;
       const y = clamp(player.y + rand(-70, 70), 86, arenaBottom - 26);
       hazards.push({
         type: 'sweeper',
@@ -1058,7 +1164,7 @@
         age: 0,
       });
     } else {
-      const fromTop = Math.random() < 0.5;
+      const fromTop = rng() < 0.5;
       const x = clamp(player.x + rand(-80, 80), 34, W - 34);
       hazards.push({
         type: 'sweeper',
@@ -1078,7 +1184,7 @@
 
   function spawnSeeker() {
     const arenaBottom = getArenaBottom();
-    const edge = Math.floor(Math.random() * 4);
+    const edge = Math.floor(rng() * 4);
     const r = 11.5;
     let x, y;
     if (edge === 0) { x = rand(28, W - 28); y = -r - 24; }
@@ -1446,6 +1552,7 @@
     spawnGem(mode === 'rush');
     spawnRing(player.x, player.y, 14, 66, palette.player, 0.42, 2.2);
     lastNow = performance.now();
+    PortalHooks.call('gameplayStart', { mode });
     syncHUD();
   }
 
@@ -1514,7 +1621,7 @@
       dailyBonusNote = ` · Daily +${DAILY_REWARD}`;
     }
 
-    // Update lifetime stats
+    // Update lifetime stats & medals
     stats.games += 1;
     stats.totalShards += shardsCollected;
     stats.totalGrazes += grazes;
@@ -1524,8 +1631,17 @@
     stats.bestZone = Math.max(stats.bestZone, zone);
     stats.totalSec += Math.round(runTime);
     saveStats();
+    checkMedals(false);
+    PortalHooks.call('gameplayStop', { mode, score: finalScore });
+    if (isNewBest) PortalHooks.call('happyTime');
 
     badgeNewBest.classList.toggle('hidden', !isNewBest);
+    if (goBestGap) {
+      const gap = bestByMode[mode] - finalScore;
+      const showGap = !isNewBest && bestByMode[mode] > 0 && gap > 0;
+      goBestGap.classList.toggle('hidden', !showGap);
+      if (showGap) goBestGap.textContent = `${gap} pts from BEST`;
+    }
     goEyebrow.textContent = mode === 'daily'
       ? (finalScore >= DAILY_TARGET ? 'DAILY COMPLETE!' : "DAILY TIME'S UP")
       : (reason === 'time' ? "TIME'S UP!" : 'RUN COMPLETE');
@@ -1534,6 +1650,7 @@
     goShards.textContent = String(shardsCollected);
     goGrazes.textContent = String(grazes);
     goCombo.textContent = `×${maxCombo}`;
+    if (btnShareScore) btnShareScore.textContent = 'Share';
     if (mode === 'rush' || mode === 'daily') {
       goStat4Label.textContent = mode === 'daily' ? 'GATES' : 'SHATTER';
       goStat4Val.textContent = String(mode === 'daily' ? gatesCleared : shatters);
@@ -1550,6 +1667,30 @@
     overlayGameOver.classList.remove('hidden');
     syncBankUI();
     syncHUD();
+  }
+
+  function buildShareText() {
+    const modeLabel = mode === 'daily' ? 'Daily' : (mode === 'rush' ? 'Rush' : (mode === 'zen' ? 'Zen' : 'Classic'));
+    const extra = mode === 'daily' ? `${gatesCleared} gates` : (mode === 'rush' ? `${shatters} shatters` : `Z${zone}`);
+    return `DRIFT (${modeLabel}) — ${Math.floor(score)} pts · ×${maxCombo} combo · ${extra}\nPlay: https://pocketarcstudio.itch.io/drift`;
+  }
+
+  function shareScore() {
+    const text = buildShareText();
+    try {
+      if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+        navigator.share({ title: 'DRIFT Score', text }).catch(() => {});
+        return;
+      }
+      if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(() => {
+          if (btnShareScore) btnShareScore.textContent = 'Copied!';
+        }).catch(() => {});
+        return;
+      }
+    } catch (_) {}
+    if (btnShareScore) btnShareScore.textContent = 'Copied!';
+    showToast('SCORE', `${Math.floor(score)} pts ready to share!`);
   }
 
   function triggerDash() {
@@ -1884,7 +2025,7 @@
     gemTimer -= dt;
     const maxGems = rush ? 6 : 4;
     if (gemTimer <= 0 && gems.length < maxGems) {
-      spawnGem(Math.random() < (rush ? 0.28 : 0.12));
+      spawnGem(rng() < (rush ? 0.28 : 0.12));
       gemTimer = rush ? rand(0.7, 1.3) : rand(1.3, 2.2);
     }
 
@@ -1903,7 +2044,7 @@
         if (sweeperTimer <= 0) {
           spawnSweeper();
           // Pair sweepers at Zone 4+ for adrenaline!
-          if (!zen && zone >= 4 && Math.random() < 0.35) spawnSweeper();
+          if (!zen && zone >= 4 && rng() < 0.35) spawnSweeper();
           const interval = zen
             ? Math.max(5.5, 9.5 - runTime * 0.03)
             : Math.max(2.5, 6.0 - runTime * 0.055);
@@ -1943,7 +2084,7 @@
       }
     }
 
-    // Risk Gates update (fly through dashed gap for big points + Overdrive!)
+    // Risk Gates update (fly through dashed gap for big points + Overdrive, or smash pylons during Overdrive dash!)
     for (let i = gates.length - 1; i >= 0; i--) {
       const gt = gates[i];
       gt.age += dt;
@@ -1970,8 +2111,25 @@
             spawnBurst(player.x, player.y, palette.gate, 14, 175, 3, 'diamond');
             spawnPopup(player.x, player.y - 24, `GATE +${pts}`, palette.gate);
             incrementCombo();
+            checkMedals();
           }
         } else if (absDy < halfGap + gt.pillarH + player.r * 0.5) {
+          if (feverTimer > 0 && player.dashTimer > 0) {
+            gates.splice(i, 1);
+            shatters += 1;
+            const pts = 100 * feverMult;
+            score += pts;
+            hitstop = 0.035;
+            shake = Math.max(shake, 9);
+            AudioSys.shatter();
+            HapticsSys.tap('medium');
+            spawnBurst(gt.x, player.y, palette.gem, 16, 200, 3.4, 'diamond');
+            spawnRing(gt.x, player.y, 10, 56, palette.gem, 0.32, 2.8);
+            spawnPopup(gt.x, player.y - 18, `SMASH +${pts}`, palette.gem);
+            checkMissions();
+            checkMedals();
+            continue;
+          }
           handlePlayerHit(gt.x, player.y, -1);
           if (state !== 'playing') return;
         }
@@ -2655,94 +2813,113 @@
     }
     ctx.restore();
 
-    // Dedicated Bottom Thumb Control Zone & Divider (masks exiting hazards cleanly)
+    // Dedicated Bottom Thumb Control Zone (mobile/touch) OR clean minimal bar (desktop landscape)
     if (state === 'playing' || state === 'paused') {
       ctx.save();
-      ctx.fillStyle = theme === 'light' ? '#ebe6dc' : '#0f131b';
-      ctx.fillRect(-20, arenaBottom, W + 40, H - arenaBottom + 40);
+      if (useThumbZone()) {
+        ctx.fillStyle = theme === 'light' ? '#ebe6dc' : '#0f131b';
+        ctx.fillRect(-20, arenaBottom, W + 40, H - arenaBottom + 40);
 
-      // Subtle grip dots inside pad so it feels like a real trackpad
-      ctx.fillStyle = palette.dot;
-      const gxStep = 24;
-      for (let gx = 24; gx < W - 108; gx += gxStep) {
-        for (let gy = arenaBottom + 24; gy < H - 18; gy += 22) {
-          ctx.beginPath();
-          ctx.arc(gx, gy, 1.3, 0, Math.PI * 2);
-          ctx.fill();
+        // Subtle grip dots inside pad so it feels like a real trackpad
+        ctx.fillStyle = palette.dot;
+        const gxStep = 24;
+        for (let gx = 24; gx < W - 108; gx += gxStep) {
+          for (let gy = arenaBottom + 24; gy < H - 18; gy += 22) {
+            ctx.beginPath();
+            ctx.arc(gx, gy, 1.3, 0, Math.PI * 2);
+            ctx.fill();
+          }
         }
-      }
 
-      // Architectural divider line
-      ctx.strokeStyle = feverTimer > 0 ? palette.gem : palette.ring;
-      ctx.lineWidth = feverTimer > 0 ? 2.4 : 1.4;
-      ctx.beginPath();
-      ctx.moveTo(0, arenaBottom);
-      ctx.lineTo(W, arenaBottom);
-      ctx.stroke();
+        // Architectural divider line
+        ctx.strokeStyle = feverTimer > 0 ? palette.gem : palette.ring;
+        ctx.lineWidth = feverTimer > 0 ? 2.4 : 1.4;
+        ctx.beginPath();
+        ctx.moveTo(0, arenaBottom);
+        ctx.lineTo(W, arenaBottom);
+        ctx.stroke();
 
-      // Integrated Overdrive & Combo progress bars right along divider
-      if (feverTimer > 0) {
-        ctx.fillStyle = palette.gem;
-        ctx.fillRect(0, arenaBottom - 2, W * clamp(feverTimer / FEVER_DURATION, 0, 1), 4);
-      } else {
-        if (fever > 0) {
+        // Integrated Overdrive & Combo progress bars right along divider
+        if (feverTimer > 0) {
           ctx.fillStyle = palette.gem;
-          ctx.fillRect(0, arenaBottom - 1.5, W * clamp(fever / 100, 0, 1), 3.5);
+          ctx.fillRect(0, arenaBottom - 2, W * clamp(feverTimer / FEVER_DURATION, 0, 1), 4);
+        } else {
+          if (fever > 0) {
+            ctx.fillStyle = palette.gem;
+            ctx.fillRect(0, arenaBottom - 1.5, W * clamp(fever / 100, 0, 1), 3.5);
+          }
+          if (combo > 1) {
+            const barW = Math.min(130, W * 0.36);
+            ctx.fillStyle = palette.shield;
+            drawRoundedRect(18, arenaBottom + 10, barW * clamp(comboTimer / COMBO_DURATION, 0, 1), 3, 2);
+            ctx.fill();
+          }
         }
-        if (combo > 1) {
-          const barW = Math.min(130, W * 0.36);
-          ctx.fillStyle = palette.shield;
-          drawRoundedRect(18, arenaBottom + 10, barW * clamp(comboTimer / COMBO_DURATION, 0, 1), 3, 2);
+
+        // First-run subtle label inside the thumb pad
+        if (state === 'playing' && (!hasDragged || runTime < 6.0)) {
+          const alpha = hasDragged ? clamp(1 - runTime / 6.0, 0, 1) * 0.55 : (0.62 + Math.sin(time * 3.5) * 0.22);
+          const padCenterX = Math.max(88, (W - 114) * 0.5);
+          const padCenterY = arenaBottom + (H - arenaBottom) * 0.5;
+          ctx.globalAlpha = alpha * 0.65;
+          ctx.strokeStyle = theme === 'light' ? '#1b2232' : '#f3f5fa';
+          ctx.setLineDash([4, 5]);
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.arc(padCenterX, padCenterY - 12, 19, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = theme === 'light' ? '#1b2232' : '#f3f5fa';
+          ctx.beginPath();
+          ctx.arc(padCenterX, padCenterY - 12, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = alpha;
+          ctx.font = '700 11px -apple-system, BlinkMacSystemFont, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('SLIDE HERE TO MOVE', padCenterX, padCenterY + 26);
+        }
+
+        // Virtual thumb reticle anchor while dragging with touch
+        if (pointerActive && pointerType === 'touch') {
+          const rx = dragStartX;
+          const ry = dragStartY;
+          const dx = dragCurX - rx;
+          const dy = dragCurY - ry;
+          const dlen = Math.hypot(dx, dy);
+          const maxR = 38;
+          const kx = dlen > maxR ? rx + (dx / dlen) * maxR : dragCurX;
+          const ky = dlen > maxR ? ry + (dy / dlen) * maxR : dragCurY;
+
+          ctx.globalAlpha = 0.42;
+          ctx.strokeStyle = feverTimer > 0 ? palette.gem : palette.player;
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.arc(rx, ry, maxR, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.globalAlpha = 0.68;
+          ctx.fillStyle = feverTimer > 0 ? palette.gem : palette.player;
+          ctx.beginPath();
+          ctx.arc(kx, ky, 13, 0, Math.PI * 2);
           ctx.fill();
         }
-      }
-
-      // First-run subtle label inside the thumb pad
-      if (state === 'playing' && (!hasDragged || runTime < 6.0)) {
-        const alpha = hasDragged ? clamp(1 - runTime / 6.0, 0, 1) * 0.55 : (0.62 + Math.sin(time * 3.5) * 0.22);
-        const padCenterX = Math.max(88, (W - 114) * 0.5);
-        const padCenterY = arenaBottom + (H - arenaBottom) * 0.5;
-        ctx.globalAlpha = alpha * 0.65;
-        ctx.strokeStyle = theme === 'light' ? '#1b2232' : '#f3f5fa';
-        ctx.setLineDash([4, 5]);
-        ctx.lineWidth = 1.4;
-        ctx.beginPath();
-        ctx.arc(padCenterX, padCenterY - 12, 19, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.fillStyle = theme === 'light' ? '#1b2232' : '#f3f5fa';
-        ctx.beginPath();
-        ctx.arc(padCenterX, padCenterY - 12, 3.2, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.globalAlpha = alpha;
-        ctx.font = '700 10.5px -apple-system, BlinkMacSystemFont, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('SLIDE HERE TO MOVE', padCenterX, padCenterY + 26);
-      }
-
-      // Virtual thumb reticle anchor while dragging with touch
-      if (pointerActive && pointerType === 'touch') {
-        const rx = dragStartX;
-        const ry = dragStartY;
-        const dx = dragCurX - rx;
-        const dy = dragCurY - ry;
-        const dlen = Math.hypot(dx, dy);
-        const maxR = 38;
-        const kx = dlen > maxR ? rx + (dx / dlen) * maxR : dragCurX;
-        const ky = dlen > maxR ? ry + (dy / dlen) * maxR : dragCurY;
-
-        ctx.globalAlpha = 0.42;
-        ctx.strokeStyle = feverTimer > 0 ? palette.gem : palette.player;
-        ctx.lineWidth = 1.8;
-        ctx.beginPath();
-        ctx.arc(rx, ry, maxR, 0, Math.PI * 2);
-        ctx.stroke();
-
-        ctx.globalAlpha = 0.68;
-        ctx.fillStyle = feverTimer > 0 ? palette.gem : palette.player;
-        ctx.beginPath();
-        ctx.arc(kx, ky, 13, 0, Math.PI * 2);
-        ctx.fill();
+      } else {
+        // Desktop landscape: clean full-height arena with slim Overdrive/Combo bar along bottom edge
+        if (feverTimer > 0) {
+          ctx.fillStyle = palette.gem;
+          ctx.fillRect(0, H - 4, W * clamp(feverTimer / FEVER_DURATION, 0, 1), 4);
+        } else {
+          if (fever > 0) {
+            ctx.fillStyle = palette.gem;
+            ctx.fillRect(0, H - 3.5, W * clamp(fever / 100, 0, 1), 3.5);
+          }
+          if (combo > 1) {
+            const barW = Math.min(180, W * 0.25);
+            ctx.fillStyle = palette.shield;
+            drawRoundedRect(18, H - 14, barW * clamp(comboTimer / COMBO_DURATION, 0, 1), 3.5, 2);
+            ctx.fill();
+          }
+        }
       }
       ctx.restore();
     }
@@ -2850,6 +3027,11 @@
     pointerActive = true;
     pointerId = e.pointerId;
     pointerType = e.pointerType || 'mouse';
+    if (pointerType === 'touch' && !hasTouchInput) {
+      hasTouchInput = true;
+      positionDashButton();
+      syncControlHints();
+    }
     pointerX = e.clientX;
     pointerY = e.clientY;
     dragStartX = e.clientX;
@@ -3013,15 +3195,41 @@
     AudioSys.click();
     closeSheets(true);
   });
+  function setStatsTab(tab) {
+    const isMedals = tab === 'medals';
+    tabStats.classList.toggle('active', !isMedals);
+    tabStats.setAttribute('aria-selected', String(!isMedals));
+    tabMedals.classList.toggle('active', isMedals);
+    tabMedals.setAttribute('aria-selected', String(isMedals));
+    statsGrid.classList.toggle('hidden', isMedals);
+    medalGrid.classList.toggle('hidden', !isMedals);
+    if (isMedals) renderMedalsSheet();
+    else renderStatsSheet();
+  }
   btnOpenStats.addEventListener('click', () => {
     AudioSys.click();
-    renderStatsSheet();
+    setStatsTab('stats');
     openSheet(overlayStats, 'title');
+  });
+  tabStats.addEventListener('click', () => {
+    AudioSys.click();
+    setStatsTab('stats');
+  });
+  tabMedals.addEventListener('click', () => {
+    AudioSys.click();
+    setStatsTab('medals');
   });
   btnCloseStats.addEventListener('click', () => {
     AudioSys.click();
     closeSheets(true);
   });
+  if (btnShareScore) {
+    btnShareScore.addEventListener('click', () => {
+      AudioSys.click();
+      HapticsSys.tap('light');
+      shareScore();
+    });
+  }
   [overlayHelp, overlaySkins, overlayMissions, overlayStats].forEach((sheet) => {
     sheet.addEventListener('click', (e) => {
       if (e.target === sheet) {
