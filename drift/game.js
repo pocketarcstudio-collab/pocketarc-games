@@ -523,11 +523,31 @@
           if (!AC) return null;
           this.ctx = new AC();
         }
-        if (this.ctx.state === 'suspended') this.ctx.resume();
+        if (this.ctx.state === 'suspended') {
+          const p = this.ctx.resume();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
         return this.ctx;
       } catch (_) {
         return null;
       }
+    },
+    suspend() {
+      try {
+        if (this.ctx && this.ctx.state === 'running' && typeof this.ctx.suspend === 'function') {
+          const p = this.ctx.suspend();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+      } catch (_) {}
+    },
+    resume() {
+      if (this.muted) return;
+      try {
+        if (this.ctx && this.ctx.state === 'suspended' && typeof this.ctx.resume === 'function') {
+          const p = this.ctx.resume();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+      } catch (_) {}
     },
     tone(freq, dur, type = 'sine', vol = 0.09, slideTo = null, delay = 0) {
       const ac = this.ensure();
@@ -824,8 +844,14 @@
   }
 
   // ---- FX Spawners ----
+  const MAX_PARTICLES = 180;
   function spawnBurst(x, y, color, count, speed = 155, size = 3.2, shape = 'circle') {
-    for (let i = 0; i < count; i++) {
+    if (particles.length + count > MAX_PARTICLES) {
+      const overflow = particles.length + count - MAX_PARTICLES;
+      particles.splice(0, Math.min(overflow, particles.length));
+    }
+    const n = Math.min(count, MAX_PARTICLES);
+    for (let i = 0; i < n; i++) {
       const a = rand(0, Math.PI * 2);
       const s = rand(speed * 0.3, speed);
       const life = rand(0.28, 0.62);
@@ -3247,14 +3273,23 @@
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       clearInputs();
+      AudioSys.suspend();
       if (state === 'playing') togglePause();
+    } else {
+      AudioSys.resume();
+      lastNow = performance.now();
     }
   });
 
   // Native Android lifecycle & predictive back hooks
   window.__driftPause = () => {
     clearInputs();
+    AudioSys.suspend();
     if (state === 'playing') togglePause();
+  };
+  window.__driftResume = () => {
+    AudioSys.resume();
+    lastNow = performance.now();
   };
   window.__driftBackPressed = () => {
     if (isAnySheetOpen()) {
