@@ -269,25 +269,39 @@
   const haptic = (p) => { try { navigator.vibrate?.(p); } catch (_) {} };
 
   // --- Save State (keyed by stable level ID so OTA inserts never scramble progress!) ---
-  let save = { clearedIds: {}, deaths: 0, muted: false };
+  let save = { clearedIds: {}, perfectIds: {}, bestTimes: {}, deaths: 0, muted: false };
   try {
     const raw = localStorage.getItem(SAVE_KEY);
     if (raw) save = Object.assign(save, JSON.parse(raw));
+    if (!save.clearedIds || typeof save.clearedIds !== 'object') save.clearedIds = {};
+    if (!save.perfectIds || typeof save.perfectIds !== 'object') save.perfectIds = {};
+    if (!save.bestTimes || typeof save.bestTimes !== 'object') save.bestTimes = {};
     muted = !!save.muted;
   } catch (_) {}
   const persist = () => { try { save.muted = muted; localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (_) {} };
 
   // --- Runtime State ---
   let mode = 'title';
-  let levelIdx = 0, time = 0, deathFreeze = 0, shake = 0, flash = 0;
+  let levelIdx = 0, time = 0, deathFreeze = 0, hitStop = 0, shake = 0, flash = 0;
   let solids = [], spikes = [], door = null, plates = [], eye = null, eyes = [], redBtn = null, dragPlate = null;
   let corpses = [], clones = [];
   let cursorWorld = { x: -200, y: -200, active: false };
   let draggingPlate = false, plateOffset = { x: 0, y: 0 };
   let roomShrink = 0, roomTilt = 0, eyeAlert = 0;
   let spikesOn = true, floorOn = true, gravDir = 1;
-  let fakeCardOpen = false, particles = [];
+  let fakeCardOpen = false, particles = [], jumpRings = [];
   let quip = { text: '', x: 0, y: 0, life: 0 };
+  let levelTime = 0, clearAnim = 0, clearSummary = null, dustTimer = 0, btnSquash = 0, doorOpenAmt = 0, irisIn = 0;
+  let lastDeathQuip = '';
+  const DEATH_QUIPS = ['nope.', 'bold choice.', 'ouch.', 'pointy.', 'not quite.', 'classic.', 'close-ish.', 'oops.'];
+  const LOUD_QUIPS = ['too loud.', 'shhh!', 'heard that.', 'indoor voice!'];
+  const FALL_QUIPS = ['gravity wins.', 'down we go.', 'mind the gap.', 'bye!'];
+  function pickQuip(pool) {
+    let q = pool[Math.floor(Math.random() * pool.length)];
+    if (pool.length > 1 && q === lastDeathQuip) q = pool[(pool.indexOf(q) + 1) % pool.length];
+    lastDeathQuip = q;
+    return q;
+  }
   const GAG_COUNT = 10;
   let idleTime = 0, levelDeaths = 0, otaToastTimer = null;
   let stepTimer = 0, stepAlt = false, spawnedLanded = false;
@@ -421,20 +435,28 @@
     lvlStripEl.innerHTML = ''; levelsGridEl.innerHTML = '';
     LEVELS.forEach((lv, i) => {
       const done = !!save.clearedIds[lv.id];
+      const perfect = !!save.perfectIds[lv.id];
+      const best = save.bestTimes[lv.id];
       const unlocked = isUnlocked(i);
       const seg = document.createElement('span');
       seg.className = 'prog-seg' + (i === levelIdx ? ' active' : done ? ' done' : '');
       lvlStripEl.appendChild(seg);
 
       const card = document.createElement('button');
-      card.className = 'lvl-card' + (i === levelIdx ? ' active' : done ? ' done' : '') + (!unlocked ? ' locked' : '');
+      card.className = 'lvl-card' + (i === levelIdx ? ' active' : perfect ? ' perfect' : done ? ' done' : '') + (!unlocked ? ' locked' : '');
       const numEl = document.createElement('div');
       numEl.className = 'lvl-card-num';
-      numEl.textContent = unlocked ? String(i + 1).padStart(2, '0') + (done ? ' ✓' : '') : `🔒 ${String(i + 1).padStart(2, '0')}`;
+      numEl.textContent = unlocked ? String(i + 1).padStart(2, '0') + (perfect ? ' 👑' : done ? ' ✓' : '') : `🔒 ${String(i + 1).padStart(2, '0')}`;
       const nameEl = document.createElement('div');
       nameEl.className = 'lvl-card-name';
       nameEl.textContent = unlocked ? lv.name.replace(/^\d+\s*[·.-]\s*/, '') : 'Locked';
       card.append(numEl, nameEl);
+      if (unlocked && isNum(best)) {
+        const tEl = document.createElement('div');
+        tEl.className = 'lvl-card-time';
+        tEl.textContent = `${best.toFixed(1)}s`;
+        card.appendChild(tEl);
+      }
       if (!unlocked) {
         card.setAttribute('aria-disabled', 'true');
         card.addEventListener('click', () => showOtaToast(`Clear level ${String(i).padStart(2, '0')} to unlock!`));
@@ -452,7 +474,7 @@
       showOtaToast(`Clear level ${String(target).padStart(2, '0')} to unlock!`);
       return;
     }
-    if (freshLevel || target !== levelIdx) { corpses = []; levelDeaths = 0; }
+    if (freshLevel || target !== levelIdx) { corpses = []; levelDeaths = 0; levelTime = 0; }
     levelIdx = target;
     const lv = LEVELS[levelIdx];
     solids = lv.solids.map((s) => ({ ...s }));
@@ -466,7 +488,8 @@
     clones = []; roomShrink = 0; roomTilt = 0; eyeAlert = 0; idleTime = 0;
     stepTimer = 0; stepAlt = false; spawnedLanded = false;
     currentGag = -1; lastGag = -1; gagTimer = 0; gagDuration = 0; gagCooldown = 0; gagSubTimer = 0; gagSubStep = 0;
-    draggingPlate = false; deathFreeze = 0; particles = [];
+    draggingPlate = false; deathFreeze = 0; hitStop = 0; particles = []; jumpRings = [];
+    clearAnim = 0; clearSummary = null; btnSquash = 0; doorOpenAmt = 0; irisIn = freshLevel ? 0.32 : 0.18; dustTimer = 0;
 
     p.x = lv.spawn.x; p.y = lv.spawn.y; p.vx = 0; p.vy = 0;
     p.grounded = false; p.coyote = 0; p.jumpBuf = 0; p.facing = 1; p.squash = 0; p.dead = false;
@@ -505,6 +528,21 @@
       particles.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, life: 0.35 + Math.random() * 0.3, max: 0.65, s: 2.5 + Math.random() * 3.5, col });
     }
   }
+  function puffDust(x, y, n = 4, dirX = 0) {
+    for (let i = 0; i < n; i++) {
+      particles.push({
+        x: x + (Math.random() - 0.5) * 10,
+        y: y - 1 - Math.random() * 3,
+        vx: dirX * (28 + Math.random() * 44) + (Math.random() - 0.5) * 40,
+        vy: -16 - Math.random() * 34,
+        life: 0.24 + Math.random() * 0.16,
+        max: 0.4,
+        s: 3 + Math.random() * 3.5,
+        col: '#CFC0B0',
+        isDust: true,
+      });
+    }
+  }
 
   function spawnClone() {
     const lv = LEVELS[levelIdx];
@@ -525,9 +563,10 @@
     }
   }
 
-  function kill(reason = 'nope.') {
-    if (p.dead) return;
-    p.dead = true; deathFreeze = 0.24; shake = 11; flash = 0.4;
+  function kill(reason = null) {
+    if (p.dead || clearAnim > 0) return;
+    const text = reason || pickQuip(DEATH_QUIPS);
+    p.dead = true; hitStop = 0.045; deathFreeze = 0.28; shake = 12; flash = 0.42;
     save.deaths++; levelDeaths++; persist();
     deathCountEl.textContent = String(save.deaths);
 
@@ -552,27 +591,51 @@
 
     burst(p.x + p.w / 2, p.y + p.h / 2, '#2B2D42', 16, 210);
     burst(p.x + p.w / 2, p.y + p.h / 2, '#C8553D', 10, 170);
-    quip = { text: reason, x: Math.max(90, Math.min(W - 90, p.x + p.w / 2)), y: Math.max(60, p.y - 18), life: 1.0 };
+    quip = { text, x: Math.max(90, Math.min(W - 90, p.x + p.w / 2)), y: Math.max(60, p.y - 18), life: 1.05 };
     sfxDie();
   }
 
-  function winLevel() {
-    save.clearedIds[LEVELS[levelIdx].id] = true; persist(); sfxWin();
-    burst(door.x + 20, door.y + 28, '#D4A359', 24, 210);
+  function finishClear() {
+    clearAnim = 0; clearSummary = null;
     if (levelIdx === LEVELS.length - 1) {
       mode = 'win';
       const d = save.deaths;
-      document.getElementById('winStats').textContent = `${LEVELS.length}/${LEVELS.length} Cleared · Total Deaths: ${d}`;
+      const crowns = LEVELS.filter((lv) => !!save.perfectIds[lv.id]).length;
+      const totalTime = LEVELS.reduce((sum, lv) => sum + (save.bestTimes[lv.id] || 0), 0);
+      document.getElementById('winStats').textContent = `${LEVELS.length}/${LEVELS.length} Cleared · ${crowns} 👑 · ${d} ☠ · ${totalTime.toFixed(1)}s`;
       document.getElementById('winRank').textContent = d <= 15 ? 'Source Code Reader' : d <= 35 ? 'QA Menace' : d <= 65 ? 'Suspicious Legend' : 'Certified Lab Rat';
       const fb = document.getElementById('btnFeedback');
       if (fb) {
-        const body = encodeURIComponent(`I cleared all ${LEVELS.length} levels of NOPE.! (Total deaths: ${d})\n\nMy feedback / ideas for more levels:\n`);
+        const body = encodeURIComponent(`I cleared all ${LEVELS.length} levels of NOPE.! (${crowns} flawless crowns, ${d} deaths, ${totalTime.toFixed(1)}s)\n\nMy feedback / ideas for more levels:\n`);
         fb.href = `mailto:pocketarcstudio@gmail.com?subject=${encodeURIComponent('NOPE. Feedback & More Levels')}&body=${body}`;
       }
       renderLevels(); winOverlay.classList.remove('hidden');
     } else {
       loadLevel(levelIdx + 1, false, true);
     }
+  }
+
+  function winLevel() {
+    if (clearAnim > 0) return;
+    const lv = LEVELS[levelIdx];
+    const t = Math.max(0.1, levelTime);
+    const prevBest = save.bestTimes[lv.id];
+    const newBest = !isNum(prevBest) || t < prevBest;
+    save.clearedIds[lv.id] = true;
+    if (levelDeaths === 0) save.perfectIds[lv.id] = true;
+    if (newBest) save.bestTimes[lv.id] = Math.round(t * 10) / 10;
+    persist();
+    sfxWin();
+    burst(door.x + 22, door.y + 28, '#D4A359', 26, 220);
+    burst(door.x + 22, door.y + 28, '#4F8A6B', 12, 160);
+    clearAnim = 0.62;
+    clearSummary = {
+      time: t,
+      deaths: levelDeaths,
+      flawless: levelDeaths === 0,
+      newBest: newBest && isNum(prevBest),
+    };
+    renderLevels();
   }
 
   const aabb = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
@@ -608,15 +671,35 @@
     tickBgm(dt);
     shake = Math.max(0, shake - dt * 36);
     flash = Math.max(0, flash - dt * 2.5);
+    irisIn = Math.max(0, irisIn - dt);
+    btnSquash = Math.max(0, btnSquash - dt * 5.2);
     if (quip.life > 0) quip.life -= dt;
     for (let i = particles.length - 1; i >= 0; i--) {
       const pt = particles[i]; pt.life -= dt;
       if (pt.life <= 0) { particles.splice(i, 1); continue; }
-      pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.vy += 420 * dt;
+      pt.x += pt.vx * dt; pt.y += pt.vy * dt;
+      if (pt.isDust) { pt.vx *= 0.92; pt.vy -= 12 * dt; }
+      else pt.vy += 420 * dt;
+    }
+    for (let i = jumpRings.length - 1; i >= 0; i--) {
+      const rg = jumpRings[i]; rg.life -= dt;
+      if (rg.life <= 0) jumpRings.splice(i, 1);
+      else rg.r += dt * 115;
     }
 
     if (mode !== 'play') return;
+    if (hitStop > 0) { hitStop -= dt; return; }
+    if (clearAnim > 0) {
+      clearAnim -= dt;
+      doorOpenAmt = Math.min(1, doorOpenAmt + dt * 5.5);
+      // Gently draw the hero toward the sunlit door center during clear beat
+      p.x += (door.x + 9 - p.x) * Math.min(1, dt * 10);
+      p.y += (door.y + 24 - p.y) * Math.min(1, dt * 8);
+      if (clearAnim <= 0) finishClear();
+      return;
+    }
     if (p.dead) { deathFreeze -= dt; if (deathFreeze <= 0) loadLevel(levelIdx, false, false); return; }
+    levelTime += dt;
 
     const lv = LEVELS[levelIdx];
     const movingInput = keys.L || keys.R || keys.J;
@@ -681,14 +764,14 @@
       const heard = eyes.some((e) => Math.hypot((p.x + p.w / 2) - e.x, (p.y + p.h / 2) - e.y) < e.radius && (Math.abs(p.vx) > 20 || !p.grounded));
       if (heard) {
         eyeAlert = Math.min(1, eyeAlert + dt * 3.8);
-        if (eyeAlert >= 1) { sfxAlarm(); kill('too loud.'); return; }
+        if (eyeAlert >= 1) { sfxAlarm(); kill(pickQuip(LOUD_QUIPS)); return; }
       } else eyeAlert = Math.max(0, eyeAlert - dt * 1.4);
     } else eyeAlert = Math.max(0, eyeAlert - dt * 3);
 
     if (redBtn) {
       redBtn.cd = Math.max(0, redBtn.cd - dt);
       if (redBtn.cd <= 0 && aabb(p, redBtn) && p.vy >= 0) {
-        redBtn.count++; redBtn.cd = 0.45; p.vy = -310; sfxClick(); shake = 5;
+        redBtn.count++; redBtn.cd = 0.45; p.vy = -310; btnSquash = 1.0; sfxClick(); shake = 5;
         burst(redBtn.x + redBtn.w / 2, redBtn.y, '#C8553D', 14, 150);
         if (redBtn.count >= redBtn.needed) {
           sfxWin(); say(isGateOpen() ? 'FINE. the gate is open. happy now?' : 'button done! now finish the blue plate too!');
@@ -707,17 +790,30 @@
 
     const dir = (keys.R ? 1 : 0) - (keys.L ? 1 : 0);
     if (dir !== 0) p.facing = dir;
-    p.vx = dir * MOVE_SPEED + (hasTilt(lv) ? roomTilt * 620 : 0);
+    const tiltBias = hasTilt(lv) ? roomTilt * 620 : 0;
+    const targetVx = dir * MOVE_SPEED + tiltBias;
+    const prevVx = p.vx;
+    const turning = dir !== 0 && Math.sign(prevVx - tiltBias) !== 0 && Math.sign(prevVx - tiltBias) !== dir;
+    const accel = p.grounded ? (dir !== 0 ? (turning ? 4200 : 2800) : 3200) : (dir !== 0 ? 2200 : 1400);
+    const dv = targetVx - p.vx;
+    const maxDv = accel * dt;
+    p.vx += Math.abs(dv) <= maxDv ? dv : Math.sign(dv) * maxDv;
+    if (p.grounded && turning && Math.abs(prevVx) > 130) {
+      puffDust(p.x + p.w / 2, gravDir === 1 ? p.y + p.h : p.y, 4, -dir);
+    }
 
     if (keys.JPressed) { p.jumpBuf = JUMP_BUF; keys.JPressed = false; }
     else p.jumpBuf = Math.max(0, p.jumpBuf - dt);
     if (p.grounded) p.coyote = COYOTE; else p.coyote = Math.max(0, p.coyote - dt);
 
-    const jumpPow = hasSuperJump(lv) ? JUMP_VEL * 1.48 : JUMP_VEL;
+    const isSuper = hasSuperJump(lv);
+    const jumpPow = isSuper ? JUMP_VEL * 1.48 : JUMP_VEL;
     if (p.jumpBuf > 0 && p.coyote > 0) {
-      p.vy = jumpPow * gravDir; p.grounded = false; p.coyote = 0; p.jumpBuf = 0; p.squash = -0.24;
-      sfxJump(hasSuperJump(lv));
-      burst(p.x + p.w / 2, gravDir === 1 ? p.y + p.h : p.y, '#D4A359', 5, 80);
+      p.vy = jumpPow * gravDir; p.grounded = false; p.coyote = 0; p.jumpBuf = 0; p.squash = -0.26;
+      sfxJump(isSuper);
+      const footY = gravDir === 1 ? p.y + p.h : p.y;
+      puffDust(p.x + p.w / 2, footY, isSuper ? 6 : 4, -dir * 0.5);
+      if (isSuper) jumpRings.push({ x: p.x + p.w / 2, y: footY, r: 8, life: 0.28, max: 0.28 });
       if (hasShrink(lv)) {
         roomShrink = Math.min(280, roomShrink + (lv.shrinkStep || 42));
         shake = 5;
@@ -743,28 +839,40 @@
     for (const s of cols) {
       if (aabb(p, s)) {
         if (gravDir === 1) {
-          if (p.vy >= 0) { p.y = s.y - p.h; p.vy = 0; p.grounded = true; if (!prevG) p.squash = 0.28; }
+          if (p.vy >= 0) { p.y = s.y - p.h; p.vy = 0; p.grounded = true; if (!prevG) p.squash = Math.min(0.32, 0.14 + landVel / 2200); }
           else if (p.vy < 0) { p.y = s.y + s.h; p.vy = 0; }
         } else {
-          if (p.vy <= 0) { p.y = s.y + s.h; p.vy = 0; p.grounded = true; if (!prevG) p.squash = 0.28; }
+          if (p.vy <= 0) { p.y = s.y + s.h; p.vy = 0; p.grounded = true; if (!prevG) p.squash = Math.min(0.32, 0.14 + landVel / 2200); }
           else if (p.vy > 0) { p.y = s.y - p.h; p.vy = 0; }
         }
       }
     }
     if (!prevG && p.grounded) {
-      if (spawnedLanded) sfxLand(landVel < 260);
+      if (spawnedLanded) {
+        sfxLand(landVel < 260);
+        puffDust(p.x + p.w / 2, gravDir === 1 ? p.y + p.h : p.y, landVel > 420 ? 6 : 3, 0);
+      }
       spawnedLanded = true;
     }
 
-    // Footstep SFX synced to the run cycle (~0.21s per step)
+    // Footstep SFX & subtle sandstone dust synced to the run cycle (~0.21s per step)
     if (p.grounded && Math.abs(p.vx) > 20) {
       stepTimer -= dt;
       if (stepTimer <= 0) { sfxStep(stepAlt); stepAlt = !stepAlt; stepTimer = 0.21; }
+      dustTimer -= dt;
+      if (dustTimer <= 0 && Math.abs(p.vx) > 150) {
+        puffDust(p.x + p.w / 2 - p.facing * 8, gravDir === 1 ? p.y + p.h : p.y, 1, -p.facing);
+        dustTimer = 0.14;
+      }
     } else {
       stepTimer = 0.06;
     }
 
-    if (p.y > H + 60 || p.y < -80) { kill('gravity wins.'); return; }
+    // Door subtly cracks open when unlocked & player gets close
+    const nearDoor = isGateOpen() && Math.hypot((p.x + p.w / 2) - (door.x + 22), (p.y + p.h / 2) - (door.y + 30)) < 145;
+    doorOpenAmt += ((nearDoor ? 0.52 : 0) - doorOpenAmt) * Math.min(1, dt * 8);
+
+    if (p.y > H + 60 || p.y < -80) { kill(pickQuip(FALL_QUIPS)); return; }
 
     if (spikesOn) {
       for (const sp of spikes) {
@@ -904,6 +1012,13 @@
       ctx.beginPath(); ctx.roundRect(dragPlate.x, dragPlate.y, dragPlate.w, dragPlate.h, 12); ctx.fill(); ctx.stroke(); ctx.restore();
       ctx.fillStyle = '#2B2D42'; ctx.font = '800 12.5px ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(dragPlate.label, dragPlate.x + dragPlate.w / 2, dragPlate.y + dragPlate.h / 2 + 0.5);
+      // Tactile brass grip dots on left/right edges
+      ctx.fillStyle = draggingPlate ? '#2B2D42' : 'rgba(212,163,89,0.75)';
+      for (const gx of [dragPlate.x + 10, dragPlate.x + dragPlate.w - 10]) {
+        for (const gy of [dragPlate.y + dragPlate.h / 2 - 5, dragPlate.y + dragPlate.h / 2, dragPlate.y + dragPlate.h / 2 + 5]) {
+          ctx.beginPath(); ctx.arc(gx, gy, 1.6, 0, Math.PI * 2); ctx.fill();
+        }
+      }
     }
 
     const gateSolid = solids.find((s) => s.isGate);
@@ -940,10 +1055,11 @@
 
     if (redBtn) {
       const done = redBtn.count >= redBtn.needed;
+      const sq = btnSquash * 9;
       ctx.save(); ctx.shadowColor = 'rgba(43,45,66,0.16)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 4;
       ctx.fillStyle = done ? '#4F8A6B' : '#C8553D';
-      ctx.beginPath(); ctx.roundRect(redBtn.x, redBtn.y, redBtn.w, redBtn.h, [10, 10, 2, 2]); ctx.fill(); ctx.restore();
-      ctx.fillStyle = 'rgba(255,255,255,0.28)'; ctx.fillRect(redBtn.x + 10, redBtn.y + 4, redBtn.w - 20, 4);
+      ctx.beginPath(); ctx.roundRect(redBtn.x, redBtn.y + sq, redBtn.w, redBtn.h - sq, [10, 10, 2, 2]); ctx.fill(); ctx.restore();
+      ctx.fillStyle = 'rgba(255,255,255,0.28)'; ctx.fillRect(redBtn.x + 10, redBtn.y + sq + 4, redBtn.w - 20, Math.max(2, 4 - sq * 0.25));
       ctx.fillStyle = '#2B2D42'; ctx.font = '800 11px ui-monospace, monospace'; ctx.textAlign = 'center';
       ctx.fillText(done ? 'OPENED' : `PRESS (${redBtn.count}/${redBtn.needed})`, redBtn.x + redBtn.w / 2, redBtn.y - 10);
     }
@@ -996,17 +1112,30 @@
       ctx.restore();
     }
 
-    const glow = ctx.createRadialGradient(door.x + 21, door.y + 30, 4, door.x + 21, door.y + 30, 54);
-    glow.addColorStop(0, 'rgba(212,163,89,0.42)'); glow.addColorStop(1, 'rgba(212,163,89,0)');
-    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(door.x + 21, door.y + 30, 54, 0, Math.PI * 2); ctx.fill();
+    const glowR = 54 + doorOpenAmt * 28;
+    const glow = ctx.createRadialGradient(door.x + 21, door.y + 30, 4, door.x + 21, door.y + 30, glowR);
+    glow.addColorStop(0, `rgba(212,163,89,${0.42 + doorOpenAmt * 0.34})`); glow.addColorStop(1, 'rgba(212,163,89,0)');
+    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(door.x + 21, door.y + 30, glowR, 0, Math.PI * 2); ctx.fill();
     ctx.save(); ctx.shadowColor = 'rgba(43,45,66,0.18)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 5;
-    ctx.fillStyle = '#2B2D42';
+    // Bright sunlit doorway interior behind the door leaf
+    ctx.fillStyle = doorOpenAmt > 0.04 ? '#FFF3D4' : '#2B2D42';
     ctx.beginPath(); ctx.arc(door.x + 22, door.y + 22, 22, Math.PI, 0);
     ctx.lineTo(door.x + 44, door.y + 58); ctx.lineTo(door.x, door.y + 58); ctx.closePath(); ctx.fill(); ctx.restore();
+    // Swinging charcoal door leaf clipped inside the arch
+    if (doorOpenAmt < 0.98) {
+      ctx.save();
+      ctx.beginPath(); ctx.arc(door.x + 22, door.y + 22, 22, Math.PI, 0);
+      ctx.lineTo(door.x + 44, door.y + 58); ctx.lineTo(door.x, door.y + 58); ctx.closePath(); ctx.clip();
+      const leafW = 44 * (1 - doorOpenAmt * 0.9);
+      ctx.fillStyle = '#2B2D42';
+      ctx.fillRect(door.x, door.y, leafW, 58);
+      ctx.fillStyle = '#D4A359';
+      ctx.beginPath(); ctx.arc(door.x + leafW - 11 * (1 - doorOpenAmt * 0.5), door.y + 34, 3.3, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
     ctx.strokeStyle = '#D4A359'; ctx.lineWidth = 3.5;
     ctx.beginPath(); ctx.arc(door.x + 22, door.y + 22, 22, Math.PI, 0);
     ctx.lineTo(door.x + 44, door.y + 58); ctx.lineTo(door.x, door.y + 58); ctx.closePath(); ctx.stroke();
-    ctx.fillStyle = '#D4A359'; ctx.beginPath(); ctx.arc(door.x + 33, door.y + 34, 3.5, 0, Math.PI * 2); ctx.fill();
 
     if (!p.dead) {
       const bodyCol = hasSuperJump(lv) ? '#3B3147' : '#2B2D42';
@@ -1256,15 +1385,52 @@
       }
     }
 
+    for (const rg of jumpRings) {
+      ctx.save(); ctx.globalAlpha = Math.max(0, rg.life / rg.max) * 0.65;
+      ctx.strokeStyle = '#D4A359'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.ellipse(rg.x, rg.y, rg.r, rg.r * 0.35, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
     for (const pt of particles) {
-      ctx.globalAlpha = Math.max(0, pt.life / pt.max); ctx.fillStyle = pt.col;
-      ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.s * 0.6, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = Math.max(0, pt.life / pt.max) * (pt.isDust ? 0.55 : 1);
+      ctx.fillStyle = pt.col;
+      const r = pt.isDust ? pt.s * (1.2 - (pt.life / pt.max) * 0.4) : pt.s * 0.6;
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, Math.max(0.8, r), 0, Math.PI * 2); ctx.fill();
     }
     ctx.globalAlpha = 1;
     if (quip.life > 0) {
       ctx.save(); ctx.globalAlpha = Math.min(1, quip.life * 2);
       ctx.fillStyle = '#C8553D'; ctx.font = '900 18px ui-sans-serif, system-ui, sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(quip.text, quip.x, quip.y - (1.05 - quip.life) * 24); ctx.restore();
+    }
+    if (clearAnim > 0 && clearSummary) {
+      const k = Math.min(1, (0.62 - clearAnim) / 0.14);
+      ctx.save();
+      ctx.translate(W / 2, 66 - (1 - k) * 14);
+      ctx.globalAlpha = k;
+      const label = clearSummary.flawless
+        ? `CLEAR!  ${clearSummary.time.toFixed(1)}s  ·  FLAWLESS 👑`
+        : `CLEAR!  ${clearSummary.time.toFixed(1)}s  ·  ${clearSummary.deaths}☠`;
+      const bw = Math.max(250, label.length * 9.5 + 32);
+      ctx.shadowColor = 'rgba(43,45,66,0.18)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+      ctx.fillStyle = '#FFF9F2'; ctx.strokeStyle = clearSummary.flawless ? '#D4A359' : '#4F8A6B'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.roundRect(-bw / 2, -22, bw, 44, 999); ctx.fill(); ctx.stroke();
+      ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+      ctx.fillStyle = clearSummary.flawless ? '#9F6F21' : '#3A6E53';
+      ctx.font = '900 14px ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(label, 0, clearSummary.newBest ? -4 : 1);
+      if (clearSummary.newBest) {
+        ctx.fillStyle = '#C8553D'; ctx.font = '800 9.5px ui-monospace, monospace';
+        ctx.fillText('NEW BEST TIME!', 0, 12);
+      }
+      ctx.restore();
+    }
+    if (irisIn > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, irisIn / 0.28) * 0.55;
+      ctx.fillStyle = '#EFE4D6';
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
     }
     if (flash > 0) { ctx.fillStyle = `rgba(200,85,61,${flash * 0.22})`; ctx.fillRect(0, 0, W, H); }
     ctx.strokeStyle = 'rgba(43,45,66,0.08)'; ctx.lineWidth = 2; ctx.strokeRect(1, 1, W - 2, H - 2);
@@ -1312,6 +1478,7 @@
   fakeCard.addEventListener('pointerup', () => { draggingFake = false; });
   document.getElementById('btnFakeNope').addEventListener('click', () => {
     say('nope. that button is just for show.'); sfxDie();
+    fakeCard.classList.remove('shake'); void fakeCard.offsetWidth; fakeCard.classList.add('shake');
   });
 
   chkSpikes.addEventListener('change', () => {
@@ -1346,6 +1513,7 @@
   padRBtn.addEventListener('click', () => { ensureAc(); spawnClone(); });
 
   window.addEventListener('keydown', (e) => {
+    if (clearAnim > 0 && (e.code === 'Space' || e.key === 'Enter')) { e.preventDefault(); finishClear(); return; }
     if (e.repeat && (e.code === 'Space' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W')) return;
     if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { keys.L = true; document.getElementById('padL').classList.add('held'); }
     else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { keys.R = true; document.getElementById('padR').classList.add('held'); }
@@ -1385,7 +1553,7 @@
   window.addEventListener('keydown', (e) => { if (e.key === 'Escape') levelsModal.classList.add('hidden'); });
   document.getElementById('btnCloseLevels').addEventListener('click', () => levelsModal.classList.add('hidden'));
   document.getElementById('btnCheckUpdates').addEventListener('click', () => { ensureAc(); syncLevelsOTA(true); });
-  document.getElementById('btnPlayAgain').addEventListener('click', () => { save.deaths = 0; save.clearedIds = {}; persist(); loadLevel(0, false, true); });
+  document.getElementById('btnPlayAgain').addEventListener('click', () => { save.deaths = 0; save.clearedIds = {}; save.perfectIds = {}; save.bestTimes = {}; persist(); loadLevel(0, false, true); });
 
   resize();
   loadLevel(0, true, true);

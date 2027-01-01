@@ -98,6 +98,14 @@ code { padding: 1px 5px; border-radius: 5px; background: #E6D7C7; color: #2B2D42
   z-index: 20; cursor: grab; touch-action: none;
 }
 .fake-card:active { cursor: grabbing; }
+.fake-card.shake { animation: nopeShake 0.34s ease; }
+@keyframes nopeShake {
+  0%, 100% { margin-left: 0; }
+  20% { margin-left: -10px; }
+  40% { margin-left: 9px; }
+  60% { margin-left: -6px; }
+  80% { margin-left: 5px; }
+}
 .fake-eyebrow { font-size: 12px; font-family: ui-monospace, monospace; font-weight: 800; color: #4F8A6B; letter-spacing: 0.2em; margin-bottom: 4px; }
 .fake-title { font-size: 24px; font-weight: 900; color: #2B2D42; margin-bottom: 8px; }
 .fake-sub { font-size: 11px; font-family: ui-monospace, monospace; color: #7C7167; margin-bottom: 14px; }
@@ -147,19 +155,22 @@ code { padding: 1px 5px; border-radius: 5px; background: #E6D7C7; color: #2B2D42
 .levels-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; max-height: 62vh; overflow-y: auto; }
 @media (max-width: 560px) { .levels-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sep { display: none; } }
 .lvl-card {
-  border-radius: 11px; padding: 8px 6px; text-align: center; border: 1.5px solid #DFD0C0;
+  border-radius: 11px; padding: 7px 6px; text-align: center; border: 1.5px solid #DFD0C0;
   background: #FFFFFF; cursor: pointer; transition: transform 0.08s ease, border-color 0.12s ease, background 0.12s ease;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 52px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 54px;
 }
 .lvl-card:hover:not(.locked) { border-color: #D4A359; transform: translateY(-1px); }
 .lvl-card.active { border-color: #C8553D; background: rgba(200,85,61,0.12); }
 .lvl-card.done { border-color: rgba(79,138,107,0.48); background: #F5EFE7; }
+.lvl-card.perfect { border-color: #D4A359; background: rgba(212,163,89,0.14); }
 .lvl-card.locked { opacity: 0.48; background: #EFE4D8; border-color: #D8C8B6; cursor: not-allowed; }
 .lvl-card-num { font-size: 13px; font-weight: 900; color: #2B2D42; line-height: 1.1; }
 .lvl-card.active .lvl-card-num { color: #C8553D; }
 .lvl-card.done .lvl-card-num { color: #4F8A6B; }
+.lvl-card.perfect .lvl-card-num { color: #9F6F21; }
 .lvl-card.locked .lvl-card-num { color: #8A7E74; font-size: 11px; }
 .lvl-card-name { font-size: 10px; color: #7C7167; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.lvl-card-time { font-size: 9.5px; font-family: ui-monospace, monospace; font-weight: 700; color: #4F8A6B; line-height: 1; }
 
 .ota-meta {
   margin-top: 12px; padding-top: 10px; border-top: 1px solid #E6D7C7;
