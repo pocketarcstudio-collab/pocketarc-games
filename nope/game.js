@@ -716,21 +716,41 @@
 
     for (const c of corpses) {
       ctx.save(); ctx.shadowColor = 'rgba(43,45,66,0.14)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3;
-      ctx.fillStyle = '#8F877F'; ctx.beginPath(); ctx.roundRect(c.x, c.y, c.w, c.h, 8); ctx.fill(); ctx.restore();
-      ctx.fillStyle = '#F7EFE6'; ctx.font = '900 10px ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.strokeStyle = '#7D756E'; ctx.lineWidth = 4.2; ctx.lineCap = 'round';
+      // Limp little arms and legs tucked inside the corpse block footprint
+      ctx.beginPath();
+      ctx.moveTo(c.x + 4, c.y + 14); ctx.lineTo(c.x - 2, c.y + 20);
+      ctx.moveTo(c.x + c.w - 4, c.y + 14); ctx.lineTo(c.x + c.w + 2, c.y + 19);
+      ctx.moveTo(c.x + 8, c.y + c.h - 7); ctx.lineTo(c.x + 6, c.y + c.h - 2);
+      ctx.moveTo(c.x + c.w - 8, c.y + c.h - 7); ctx.lineTo(c.x + c.w - 6, c.y + c.h - 2);
+      ctx.stroke();
+      ctx.fillStyle = '#8F877F'; ctx.beginPath(); ctx.roundRect(c.x + 2, c.y + 2, c.w - 4, c.h - 8, 7); ctx.fill(); ctx.restore();
+      ctx.fillStyle = '#F7EFE6'; ctx.font = '900 9.5px ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText('x x', c.x + c.w / 2, c.y + 12);
     }
 
     for (const c of clones) {
       const onPl = plates.some((pl) => aabb(c, pl));
-      ctx.fillStyle = onPl ? 'rgba(79,138,107,0.48)' : 'rgba(74,140,155,0.45)';
-      ctx.beginPath(); ctx.roundRect(c.x, c.y, c.w, c.h, 8); ctx.fill();
-      ctx.strokeStyle = onPl ? '#4F8A6B' : '#4A8C9B'; ctx.lineWidth = 2; ctx.setLineDash([4, 3]); ctx.stroke(); ctx.setLineDash([]);
+      const strokeCol = onPl ? '#4F8A6B' : '#4A8C9B';
+      const fillCol = onPl ? 'rgba(79,138,107,0.48)' : 'rgba(74,140,155,0.45)';
+      ctx.save();
+      ctx.strokeStyle = strokeCol; ctx.lineWidth = 4; ctx.lineCap = 'round';
+      // Little frozen legs & arms
+      ctx.beginPath();
+      ctx.moveTo(c.x + 8, c.y + 18); ctx.lineTo(c.x + 7, c.y + c.h - 2);
+      ctx.moveTo(c.x + c.w - 8, c.y + 18); ctx.lineTo(c.x + c.w - 7, c.y + c.h - 2);
+      ctx.moveTo(c.x + 3, c.y + 10); ctx.lineTo(c.x - 3, c.y + 15);
+      ctx.moveTo(c.x + c.w - 3, c.y + 10); ctx.lineTo(c.x + c.w + 3, c.y + 15);
+      ctx.stroke();
+      ctx.fillStyle = fillCol;
+      ctx.beginPath(); ctx.roundRect(c.x + 2, c.y, c.w - 4, 21, 8); ctx.fill();
+      ctx.lineWidth = 2; ctx.setLineDash([4, 3]); ctx.stroke(); ctx.setLineDash([]);
       ctx.fillStyle = '#FFF9F2';
-      ctx.beginPath(); ctx.arc(c.x + c.w / 2 - 4, c.y + 12, 2.3, 0, Math.PI * 2); ctx.arc(c.x + c.w / 2 + 5, c.y + 12, 2.3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(c.x + c.w / 2 - 4, c.y + 9, 2.2, 0, Math.PI * 2); ctx.arc(c.x + c.w / 2 + 5, c.y + 9, 2.2, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = onPl ? '#3A6E53' : '#2F6A78';
       ctx.font = '800 9.5px ui-monospace, monospace'; ctx.textAlign = 'center';
       ctx.fillText('COPY', c.x + c.w / 2, c.y - 6);
+      ctx.restore();
     }
 
     const glow = ctx.createRadialGradient(door.x + 21, door.y + 30, 4, door.x + 21, door.y + 30, 54);
@@ -746,19 +766,167 @@
     ctx.fillStyle = '#D4A359'; ctx.beginPath(); ctx.arc(door.x + 33, door.y + 34, 3.5, 0, Math.PI * 2); ctx.fill();
 
     if (!p.dead) {
+      const bodyCol = hasSuperJump(lv) ? '#3B3147' : '#2B2D42';
+      const moving = Math.abs(p.vx) > 18;
+      const inAir = !p.grounded;
+      const funnyIdle = p.grounded && !moving && idleTime > 2.0;
+      const gag = funnyIdle ? Math.floor((idleTime - 2.0) / 3.2) % 4 : -1;
+      const gagT = funnyIdle ? (idleTime - 2.0) % 3.2 : 0;
+
+      // Ground contact shadow
       if (p.grounded && gravDir === 1) {
+        const shScale = gag === 3 ? 1 + Math.sin(time * 9) * 0.08 : 1;
         ctx.fillStyle = 'rgba(43,45,66,0.18)';
-        ctx.beginPath(); ctx.ellipse(p.x + p.w / 2, p.y + p.h + 1, 13, 3.5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(p.x + p.w / 2, p.y + p.h + 1, 13 * shScale, 3.5, 0, 0, Math.PI * 2); ctx.fill();
       }
-      ctx.save(); ctx.translate(p.x + p.w / 2, p.y + p.h / 2);
+
+      // Limb & expression pose (keeping exact 26x30 hitbox; feet sit at local y = +15)
+      let bob = 0, swayX = 0, tilt = 0;
+      let lFootX = -5, lFootY = 12.5, rFootX = 5, rFootY = 12.5;
+      let lHandX = -14.5, lHandY = 2.5, rHandX = 14.5, rHandY = 2.5;
+      let lElbowX = -12, lElbowY = -1, rElbowX = 12, rElbowY = -1;
+      let lookX = p.facing * 3.5, lookY = -7;
+      let blink = (Math.sin(time * 1.1) > 0.985 && !inAir);
+      let brows = false, doodle = '';
+
+      if (inAir) {
+        if (p.vy * gravDir < 0) {
+          // Rising jump cheer!
+          bob = -1;
+          lElbowX = -13; lElbowY = -10; lHandX = -14.5; lHandY = -16.5;
+          rElbowX = 13; rElbowY = -10; rHandX = 14.5; rHandY = -16.5;
+          lFootX = -6; lFootY = 10.5; rFootX = 6; rFootY = 13.5;
+        } else {
+          // Falling arm flail!
+          const fl = Math.sin(time * 24) * 3.5;
+          lElbowX = -13; lElbowY = -8; lHandX = -16; lHandY = -14 + fl;
+          rElbowX = 13; rElbowY = -8; rHandX = 16; rHandY = -14 - fl;
+          lFootX = -6 + fl * 0.4; lFootY = 13; rFootX = 6 - fl * 0.4; rFootY = 11.5;
+          lookY = -5;
+        }
+      } else if (moving) {
+        // Energetic run cycle
+        const cyc = time * 15;
+        const swing = Math.sin(cyc);
+        bob = -Math.abs(Math.cos(cyc)) * 2.4;
+        tilt = p.facing * 0.09;
+        lFootX = -5 + swing * 6.5; lFootY = 12.5 - Math.max(0, Math.cos(cyc)) * 3.5;
+        rFootX = 5 - swing * 6.5; rFootY = 12.5 - Math.max(0, -Math.cos(cyc)) * 3.5;
+        lElbowX = -11 - swing * 2.5; lElbowY = -1 + bob;
+        lHandX = -13.5 - swing * 5.5; lHandY = 3.5 + bob - Math.abs(swing) * 1.5;
+        rElbowX = 11 + swing * 2.5; rElbowY = -1 + bob;
+        rHandX = 13.5 + swing * 5.5; rHandY = 3.5 + bob - Math.abs(swing) * 1.5;
+      } else if (funnyIdle) {
+        if (gag === 0) {
+          // Gag 1: Impatient foot tap + hands on hips!
+          const tap = Math.abs(Math.sin(time * 13));
+          bob = Math.sin(time * 4) * 0.7;
+          rFootY = 12.5 - tap * 4.2;
+          lElbowX = -15; lElbowY = -2; lHandX = -10.5; lHandY = 2.5;
+          rElbowX = 15; rElbowY = -2; rHandX = 10.5; rHandY = 2.5;
+          lookX = 0; lookY = -7; brows = true;
+          doodle = tap > 0.75 ? 'tap' : '';
+        } else if (gag === 1) {
+          // Gag 2: Big goofy wave straight at the player!
+          const wv = Math.sin(time * 14);
+          bob = Math.sin(time * 6) * 1.1;
+          tilt = -0.06 + wv * 0.05;
+          lElbowX = -12; lElbowY = -1; lHandX = -14; lHandY = 3.5;
+          rElbowX = 14; rElbowY = -9; rHandX = 16.5 + wv * 4.5; rHandY = -16.5 + Math.abs(wv) * 2;
+          lookX = 0; lookY = -7.5; blink = gagT > 2.4 && gagT < 2.55;
+          doodle = 'hi?';
+        } else if (gag === 2) {
+          // Gag 3: Suspicious look-around + scratching head!
+          const sc = Math.sin(time * 16);
+          lookX = Math.sin(gagT * 3.1) * 4.5;
+          lookY = gagT > 1.8 ? -9.5 : -6.5;
+          lElbowX = -12; lElbowY = -1; lHandX = -13.5; lHandY = 3.5;
+          rElbowX = 15; rElbowY = -12; rHandX = 7 + sc * 2.5; rHandY = -16.5;
+          tilt = -0.07;
+          doodle = '?';
+        } else {
+          // Gag 4: Silly disco wiggle dance!
+          const d = Math.sin(time * 11);
+          swayX = d * 3;
+          bob = -Math.abs(Math.sin(time * 11)) * 2.5;
+          tilt = d * 0.14;
+          lFootX = -5 - d * 2; rFootX = 5 - d * 2;
+          lElbowX = -14; lElbowY = -6 + d * 4; lHandX = -17.5; lHandY = -11 + d * 7;
+          rElbowX = 14; rElbowY = -6 - d * 4; rHandX = 17.5; rHandY = -11 - d * 7;
+          lookX = d * 2.5; lookY = -7.5;
+          doodle = '♪';
+        }
+      } else {
+        // Gentle relaxed breathing idle
+        bob = Math.sin(time * 3.4) * 1.1;
+        lHandY = 2.5 + bob * 0.8;
+        rHandY = 2.5 + bob * 0.8;
+      }
+
+      ctx.save();
+      ctx.translate(p.x + p.w / 2 + swayX, p.y + p.h / 2);
       ctx.scale(1 + p.squash, 1 - p.squash);
       if (gravDir === -1) ctx.scale(1, -1);
-      ctx.fillStyle = hasSuperJump(lv) ? '#3B3147' : '#2B2D42';
-      ctx.beginPath(); ctx.roundRect(-p.w / 2, -p.h / 2, p.w, p.h, 9); ctx.fill();
+      ctx.rotate(tilt);
+
+      // Legs & stubby feet
+      ctx.strokeStyle = bodyCol; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-4.5, 4 + bob * 0.4); ctx.lineTo(lFootX, lFootY);
+      ctx.moveTo(4.5, 4 + bob * 0.4); ctx.lineTo(rFootX, rFootY);
+      ctx.stroke();
+      ctx.fillStyle = bodyCol;
+      ctx.beginPath();
+      ctx.ellipse(lFootX + (moving ? p.facing * 1.5 : 0), lFootY, 3.6, 2.5, 0, 0, Math.PI * 2);
+      ctx.ellipse(rFootX + (moving ? p.facing * 1.5 : 0), rFootY, 3.6, 2.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Arms & little round hands
+      ctx.strokeStyle = bodyCol; ctx.lineWidth = 4.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-9.5, -4.5 + bob); ctx.lineTo(lElbowX, lElbowY); ctx.lineTo(lHandX, lHandY);
+      ctx.moveTo(9.5, -4.5 + bob); ctx.lineTo(rElbowX, rElbowY); ctx.lineTo(rHandX, rHandY);
+      ctx.stroke();
+      ctx.fillStyle = bodyCol;
+      ctx.beginPath();
+      ctx.arc(lHandX, lHandY, 2.5, 0, Math.PI * 2);
+      ctx.arc(rHandX, rHandY, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Torso (slightly rounded clay block)
+      ctx.fillStyle = bodyCol;
+      ctx.beginPath(); ctx.roundRect(-11, -15 + bob, 22, 21, 8); ctx.fill();
       if (hasSuperJump(lv)) { ctx.strokeStyle = '#D4A359'; ctx.lineWidth = 2; ctx.stroke(); }
-      ctx.fillStyle = '#F7EFE6'; const ex = p.facing * 4;
-      ctx.beginPath(); ctx.arc(ex - 4, -3, 2.6, 0, Math.PI * 2); ctx.arc(ex + 5, -3, 2.6, 0, Math.PI * 2); ctx.fill();
+
+      // Expressive eyes + blink + impatient brows
+      ctx.fillStyle = '#F7EFE6';
+      if (blink) {
+        ctx.fillRect(lookX - 6.5, lookY, 5, 1.8);
+        ctx.fillRect(lookX + 2.5, lookY, 5, 1.8);
+      } else {
+        ctx.beginPath();
+        ctx.arc(lookX - 4, lookY, 2.4, 0, Math.PI * 2);
+        ctx.arc(lookX + 4.8, lookY, 2.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (brows) {
+        ctx.strokeStyle = '#F7EFE6'; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(lookX - 6.5, lookY - 4.2); ctx.lineTo(lookX - 1.8, lookY - 2.6);
+        ctx.moveTo(lookX + 7.2, lookY - 4.2); ctx.lineTo(lookX + 2.6, lookY - 2.6);
+        ctx.stroke();
+      }
       ctx.restore();
+
+      // Tiny playful idle doodle floating above head
+      if (doodle && !inAir && !moving) {
+        ctx.save();
+        ctx.fillStyle = gag === 1 ? '#4F8A6B' : '#A93F2A';
+        ctx.font = '800 10px ui-monospace, monospace'; ctx.textAlign = 'center';
+        const dy = gravDir === 1 ? p.y - 8 - Math.sin(time * 6) * 2 : p.y + p.h + 16;
+        ctx.fillText(doodle, p.x + p.w / 2 + swayX, dy);
+        ctx.restore();
+      }
     }
 
     for (const pt of particles) {
