@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "packVersion": 4,
+  "packVersion": 5,
   "updatedAt": "2027-01-01",
   "minEngineVersion": 1,
   "levels": [
@@ -281,7 +281,7 @@
     },
     {
       "id": "lv_06",
-      "minEngineVersion": 1,
+      "minEngineVersion": 3,
       "name": "06 · OFF BALANCE",
       "sys": "does this room feel slightly downhill to you?",
       "hint": "Lean against the room before it decides where you go.",
@@ -322,10 +322,12 @@
           "h": 28
         },
         {
-          "x": 650,
+          "x": 670,
           "y": 362,
           "w": 32,
-          "h": 28
+          "h": 28,
+          "dx": 42,
+          "speed": 1.9
         }
       ]
     },
@@ -390,7 +392,7 @@
     },
     {
       "id": "lv_08",
-      "minEngineVersion": 1,
+      "minEngineVersion": 3,
       "name": "08 · MISSING FLOOR",
       "sys": "the builders ran out of sandstone.",
       "hint": "You’re pointing right at the solution.",
@@ -419,25 +421,27 @@
       ],
       "spikes": [
         {
-          "x": 345,
+          "x": 340,
           "y": 362,
           "w": 32,
           "h": 28
         },
         {
-          "x": 540,
+          "x": 530,
           "y": 362,
           "w": 32,
-          "h": 28
+          "h": 28,
+          "dx": 44,
+          "speed": 1.9
         }
       ]
     },
     {
       "id": "lv_09",
-      "minEngineVersion": 1,
+      "minEngineVersion": 3,
       "name": "09 · CONGRATS!",
-      "sys": "oh, already done? really?",
-      "hint": "If a celebration feels too early, move it aside — and stay quiet.",
+      "sys": "oh, already done? really? (and yes, speakers reset.)",
+      "hint": "Move the celebration aside, hush the room again, and watch the patrol.",
       "mode": "fakeCard",
       "spawn": {
         "x": 74,
@@ -468,19 +472,21 @@
           "h": 28
         },
         {
-          "x": 560,
+          "x": 585,
           "y": 362,
           "w": 32,
-          "h": 28
+          "h": 28,
+          "dx": 42,
+          "speed": 2.0
         }
       ]
     },
     {
       "id": "lv_10",
-      "minEngineVersion": 1,
+      "minEngineVersion": 3,
       "name": "10 · DO NOT TOUCH",
       "sys": "definitely leave that red thing alone.",
-      "hint": "It won’t stay put once you bother it. Watch your volume too.",
+      "hint": "It won’t stay put once you bother it. Notice the watcher changed color.",
       "mode": "redBtn",
       "spawn": {
         "x": 74,
@@ -514,7 +520,8 @@
       "eye": {
         "x": 345,
         "y": 230,
-        "radius": 200
+        "radius": 200,
+        "needsSound": true
       },
       "redButton": {
         "x": 240,
@@ -545,10 +552,12 @@
       },
       "spikes": [
         {
-          "x": 400,
+          "x": 405,
           "y": 362,
           "w": 32,
-          "h": 28
+          "h": 28,
+          "dx": 24,
+          "speed": 2.0
         }
       ]
     },
@@ -604,10 +613,10 @@
     },
     {
       "id": "lv_12",
-      "minEngineVersion": 1,
+      "minEngineVersion": 3,
       "name": "12 · MIDTERM EXAM",
       "sys": "nothing new here — just old habits at once.",
-      "hint": "Silence, a spare, a switch, and a second thought before the gap.",
+      "hint": "Silence, a spare, a switch, and a moving guard before the door.",
       "mode": "finale",
       "altLabel": "GRAVITY = DOWN",
       "spawn": {
@@ -685,19 +694,21 @@
           "h": 28
         },
         {
-          "x": 640,
+          "x": 642,
           "y": 362,
           "w": 32,
-          "h": 28
+          "h": 28,
+          "dx": 38,
+          "speed": 2.0
         }
       ]
     },
     {
       "id": "lv_13",
-      "minEngineVersion": 2,
+      "minEngineVersion": 3,
       "name": "13 · ALL EARS",
-      "sys": "company doubled. patience didn’t.",
-      "hint": "Same silence, sharper timing.",
+      "sys": "two watchers. opposite taste.",
+      "hint": "Not every eye wants the same volume — flip the switch in the middle.",
       "mode": "soundSensor",
       "spawn": {
         "x": 64,
@@ -717,14 +728,15 @@
       ],
       "eyes": [
         {
-          "x": 300,
+          "x": 215,
           "y": 235,
-          "radius": 205
+          "radius": 195
         },
         {
-          "x": 605,
+          "x": 685,
           "y": 235,
-          "radius": 205
+          "radius": 195,
+          "needsSound": true
         }
       ],
       "spikes": [
@@ -738,7 +750,9 @@
           "x": 435,
           "y": 362,
           "w": 32,
-          "h": 28
+          "h": 28,
+          "dx": 45,
+          "speed": 2.1
         },
         {
           "x": 635,
@@ -750,10 +764,10 @@
     },
     {
       "id": "lv_14",
-      "minEngineVersion": 2,
+      "minEngineVersion": 3,
       "name": "14 · LONG WAY UP",
-      "sys": "even taller than last time.",
-      "hint": "Two tries won’t reach this ledge.",
+      "sys": "even taller than last time. floor feels nervous too.",
+      "hint": "Wait for the sweep, then stack four careful steps.",
       "mode": "corpseLadder",
       "minCorpses": 4,
       "corpseSlots": [
@@ -798,13 +812,23 @@
       ],
       "spikes": [
         {
-          "x": 315,
+          "x": 205,
           "y": 362,
           "w": 32,
-          "h": 28
+          "h": 28,
+          "dy": 14,
+          "speed": 2.4
         },
         {
-          "x": 455,
+          "x": 335,
+          "y": 362,
+          "w": 32,
+          "h": 28,
+          "dx": 58,
+          "speed": 2.0
+        },
+        {
+          "x": 485,
           "y": 362,
           "w": 32,
           "h": 28
@@ -813,10 +837,10 @@
     },
     {
       "id": "lv_15",
-      "minEngineVersion": 2,
+      "minEngineVersion": 3,
       "name": "15 · NOW YOU SEE IT",
-      "sys": "one toggle fixes half a problem.",
-      "hint": "Pause after the low ceiling and reconsider what you turned off.",
+      "sys": "one toggle fixes half a problem. the colors disagree too.",
+      "hint": "Pause after the low ceiling — reconsider both switches before crossing.",
       "mode": "cfgBox",
       "altLabel": "TUNNEL FLOOR",
       "spawn": {
@@ -861,11 +885,6 @@
           "h": 120
         }
       ],
-      "eye": {
-        "x": 465,
-        "y": 225,
-        "radius": 220
-      },
       "spikes": [
         {
           "x": 190,
@@ -886,25 +905,43 @@
           "h": 28
         },
         {
-          "x": 470,
+          "x": 465,
           "y": 362,
           "w": 32,
-          "h": 28
+          "h": 28,
+          "dx": 36,
+          "speed": 2.0
         },
         {
-          "x": 610,
+          "x": 615,
           "y": 362,
           "w": 32,
-          "h": 28
+          "h": 28,
+          "dx": 36,
+          "speed": 2.0,
+          "phase": 1.5
+        }
+      ],
+      "eyes": [
+        {
+          "x": 235,
+          "y": 225,
+          "radius": 190
+        },
+        {
+          "x": 720,
+          "y": 225,
+          "radius": 185,
+          "needsSound": true
         }
       ]
     },
     {
       "id": "lv_16",
-      "minEngineVersion": 2,
+      "minEngineVersion": 3,
       "name": "16 · TINY FERRY",
-      "sys": "smaller ride. worse neighborhood.",
-      "hint": "Keep quiet, stay low, and steer carefully.",
+      "sys": "smaller ride. moving neighbors.",
+      "hint": "Quiet down, ride between the swings, and mind the landing.",
       "mode": "dragTitle",
       "spawn": {
         "x": 66,
@@ -935,40 +972,55 @@
       },
       "spikes": [
         {
-          "x": 350,
-          "y": 272,
+          "x": 310,
+          "y": 265,
           "w": 32,
           "h": 28,
-          "inverted": true
+          "inverted": true,
+          "dy": 38,
+          "speed": 2.0
         },
         {
-          "x": 545,
+          "x": 465,
           "y": 258,
           "w": 32,
           "h": 28,
-          "inverted": true
+          "inverted": true,
+          "dy": 34,
+          "speed": 2.2,
+          "phase": 1.2
         },
         {
-          "x": 730,
+          "x": 605,
+          "y": 270,
+          "w": 32,
+          "h": 28,
+          "inverted": true,
+          "dx": 34,
+          "speed": 1.9,
+          "phase": 0.7
+        },
+        {
+          "x": 736,
           "y": 362,
           "w": 32,
           "h": 28
         }
       ],
       "dragPlate": {
-        "x": 365,
+        "x": 375,
         "y": 112,
-        "w": 160,
+        "w": 140,
         "h": 34,
         "label": "16 · TINY FERRY"
       }
     },
     {
       "id": "lv_17",
-      "minEngineVersion": 2,
+      "minEngineVersion": 3,
       "name": "17 · LOW CEILING",
-      "sys": "still bouncy. even less headroom.",
-      "hint": "Barely brush the jump — and mind who’s listening.",
+      "sys": "still bouncy. this one wants to hear you jump.",
+      "hint": "Tiny taps, steady nerves, and keep the volume alive.",
       "mode": "superJump",
       "spawn": {
         "x": 56,
@@ -995,7 +1047,8 @@
       "eye": {
         "x": 450,
         "y": 310,
-        "radius": 190
+        "radius": 190,
+        "needsSound": true
       },
       "spikes": [
         {
@@ -1008,13 +1061,18 @@
           "x": 365,
           "y": 362,
           "w": 32,
-          "h": 28
+          "h": 28,
+          "dy": 12,
+          "speed": 2.3
         },
         {
           "x": 525,
           "y": 362,
           "w": 32,
-          "h": 28
+          "h": 28,
+          "dy": 12,
+          "speed": 2.3,
+          "phase": 1.6
         },
         {
           "x": 685,
@@ -1047,12 +1105,12 @@
     },
     {
       "id": "lv_18",
-      "minEngineVersion": 2,
+      "minEngineVersion": 3,
       "name": "18 · STEEP DROP",
-      "sys": "gravity took a personal grudge.",
-      "hint": "Check your speed early, and hush before the middle.",
+      "sys": "gravity holds a grudge — and the middle clay is cracked.",
+      "hint": "Don’t linger in the center. Silence early, land clean.",
       "mode": "tiltRoom",
-      "tiltStrength": 0.00034,
+      "tiltStrength": 0.00037,
       "spawn": {
         "x": 60,
         "y": 360
@@ -1072,7 +1130,10 @@
           "x": 375,
           "y": 390,
           "w": 215,
-          "h": 120
+          "h": 120,
+          "crumble": true,
+          "crumbleDelay": 0.56,
+          "respawnDelay": 2.1
         },
         {
           "x": 675,
@@ -1094,25 +1155,21 @@
           "h": 28
         },
         {
-          "x": 470,
+          "x": 730,
           "y": 362,
           "w": 32,
-          "h": 28
-        },
-        {
-          "x": 725,
-          "y": 362,
-          "w": 32,
-          "h": 28
+          "h": 28,
+          "dx": 30,
+          "speed": 2.1
         }
       ]
     },
     {
       "id": "lv_19",
-      "minEngineVersion": 2,
+      "minEngineVersion": 3,
       "name": "19 · CROWDED",
-      "sys": "still only one of you?",
-      "hint": "You can keep a couple of stand-ins — just mind the noise and spikes.",
+      "sys": "two stand-ins, two opinions on noise.",
+      "hint": "Watch both colors as you carry your copies toward the gate.",
       "mode": "cloneR",
       "allowClone": true,
       "spawn": {
@@ -1138,11 +1195,6 @@
           "isGate": true
         }
       ],
-      "eye": {
-        "x": 430,
-        "y": 225,
-        "radius": 230
-      },
       "plates": [
         {
           "x": 165,
@@ -1159,31 +1211,43 @@
       ],
       "spikes": [
         {
-          "x": 275,
+          "x": 325,
           "y": 362,
           "w": 32,
-          "h": 28
+          "h": 28,
+          "dx": 48,
+          "speed": 2.1
         },
         {
-          "x": 365,
+          "x": 582,
           "y": 362,
           "w": 32,
-          "h": 28
+          "h": 28,
+          "dx": 28,
+          "speed": 2.1,
+          "phase": 1.1
+        }
+      ],
+      "eyes": [
+        {
+          "x": 205,
+          "y": 230,
+          "radius": 180
         },
         {
-          "x": 575,
-          "y": 362,
-          "w": 32,
-          "h": 28
+          "x": 695,
+          "y": 230,
+          "radius": 180,
+          "needsSound": true
         }
       ]
     },
     {
       "id": "lv_20",
-      "minEngineVersion": 2,
+      "minEngineVersion": 3,
       "name": "20 · SKETCHBOOK",
-      "sys": "draw fast, step light.",
-      "hint": "Stay quiet and keep your pointer beneath your feet.",
+      "sys": "draw fast, keep the speakers alive.",
+      "hint": "The watcher likes company — just don’t let your pointer miss.",
       "mode": "cursorFloor",
       "spawn": {
         "x": 62,
@@ -1210,42 +1274,54 @@
       "eye": {
         "x": 465,
         "y": 220,
-        "radius": 225
+        "radius": 220,
+        "needsSound": true
       },
       "spikes": [
         {
           "x": 270,
           "y": 362,
           "w": 32,
-          "h": 28
+          "h": 28,
+          "dx": 28,
+          "speed": 2.0
         },
         {
           "x": 445,
           "y": 362,
           "w": 32,
-          "h": 28
+          "h": 28,
+          "dy": 30,
+          "speed": 2.1,
+          "phase": 1.0
         },
         {
           "x": 615,
           "y": 362,
           "w": 32,
-          "h": 28
+          "h": 28,
+          "dx": 28,
+          "speed": 2.0,
+          "phase": 2.1
         },
         {
           "x": 445,
-          "y": 255,
+          "y": 252,
           "w": 32,
           "h": 28,
-          "inverted": true
+          "inverted": true,
+          "dy": 26,
+          "speed": 1.9,
+          "phase": 0.4
         }
       ]
     },
     {
       "id": "lv_21",
-      "minEngineVersion": 2,
+      "minEngineVersion": 3,
       "name": "21 · NICE TRY",
-      "sys": "it’s lying again.",
-      "hint": "Clear the banner, cut the noise, and look behind the curtain.",
+      "sys": "it’s lying again — and that shelf looks fragile.",
+      "hint": "Clear the card, mind the blue watcher, and bounce off before it breaks.",
       "mode": "fakeCard",
       "spawn": {
         "x": 64,
@@ -1266,7 +1342,10 @@
           "x": 470,
           "y": 322,
           "w": 110,
-          "h": 20
+          "h": 20,
+          "crumble": true,
+          "crumbleDelay": 0.62,
+          "respawnDelay": 2.0
         },
         {
           "x": 715,
@@ -1279,7 +1358,8 @@
       "eye": {
         "x": 385,
         "y": 225,
-        "radius": 220
+        "radius": 215,
+        "needsSound": true
       },
       "redButton": {
         "x": 225,
@@ -1306,25 +1386,29 @@
       },
       "spikes": [
         {
-          "x": 355,
+          "x": 358,
           "y": 362,
           "w": 32,
-          "h": 28
+          "h": 28,
+          "dx": 36,
+          "speed": 2.1
         },
         {
-          "x": 565,
+          "x": 555,
           "y": 362,
           "w": 32,
-          "h": 28
+          "h": 28,
+          "dy": 12,
+          "speed": 2.4
         }
       ]
     },
     {
       "id": "lv_22",
-      "minEngineVersion": 2,
+      "minEngineVersion": 3,
       "name": "22 · TAG",
-      "sys": "stop poking it. (actually, don’t.)",
-      "hint": "Up, down, left, right — it remembers where you haven’t looked.",
+      "sys": "stop poking it. especially on cracked clay.",
+      "hint": "Time your hops between sweeps — those shelves won’t wait.",
       "mode": "redBtn",
       "spawn": {
         "x": 60,
@@ -1345,13 +1429,19 @@
           "x": 230,
           "y": 322,
           "w": 105,
-          "h": 20
+          "h": 20,
+          "crumble": true,
+          "crumbleDelay": 0.62,
+          "respawnDelay": 2.0
         },
         {
           "x": 505,
           "y": 322,
           "w": 110,
-          "h": 20
+          "h": 20,
+          "crumble": true,
+          "crumbleDelay": 0.62,
+          "respawnDelay": 2.0
         },
         {
           "x": 725,
@@ -1364,7 +1454,7 @@
       "eye": {
         "x": 445,
         "y": 225,
-        "radius": 235
+        "radius": 230
       },
       "redButton": {
         "x": 155,
@@ -1399,25 +1489,30 @@
       },
       "spikes": [
         {
-          "x": 345,
+          "x": 340,
           "y": 362,
           "w": 32,
-          "h": 28
+          "h": 28,
+          "dx": 20,
+          "speed": 2.1
         },
         {
-          "x": 580,
+          "x": 555,
           "y": 362,
           "w": 32,
-          "h": 28
+          "h": 28,
+          "dx": 22,
+          "speed": 2.1,
+          "phase": 1.6
         }
       ]
     },
     {
       "id": "lv_23",
-      "minEngineVersion": 2,
+      "minEngineVersion": 3,
       "name": "23 · TIGHT FIT",
-      "sys": "the walls are getting impatient.",
-      "hint": "Quiet feet, zero spare hops.",
+      "sys": "the walls are closing — and the door ledge won’t hold.",
+      "hint": "Quiet feet, zero spare hops, and don’t hesitate at the top.",
       "mode": "shrinkRoom",
       "shrinkStep": 36,
       "spawn": {
@@ -1439,7 +1534,10 @@
           "x": 705,
           "y": 338,
           "w": 135,
-          "h": 60
+          "h": 60,
+          "crumble": true,
+          "crumbleDelay": 0.78,
+          "respawnDelay": 2.0
         }
       ],
       "eye": {
@@ -1458,7 +1556,9 @@
           "x": 345,
           "y": 362,
           "w": 32,
-          "h": 28
+          "h": 28,
+          "dx": 28,
+          "speed": 2.0
         },
         {
           "x": 495,
@@ -1470,16 +1570,19 @@
           "x": 630,
           "y": 362,
           "w": 32,
-          "h": 28
+          "h": 28,
+          "dx": 20,
+          "speed": 2.1,
+          "phase": 1.4
         }
       ]
     },
     {
       "id": "lv_24",
-      "minEngineVersion": 2,
+      "minEngineVersion": 3,
       "name": "24 · THE GAUNTLET",
-      "sys": "you already know every trick in here.",
-      "hint": "Two weights behind you, one careful flip ahead.",
+      "sys": "every trick you met, now arguing with itself.",
+      "hint": "Two weights behind you, opposite watchers ahead, one bridge timing.",
       "mode": "finale",
       "altLabel": "TUNNEL FLOOR",
       "spawn": {
@@ -1538,11 +1641,6 @@
           "h": 12
         }
       ],
-      "eye": {
-        "x": 470,
-        "y": 225,
-        "radius": 235
-      },
       "spikes": [
         {
           "x": 384,
@@ -1566,16 +1664,31 @@
           "x": 635,
           "y": 362,
           "w": 32,
-          "h": 28
+          "h": 28,
+          "dx": 36,
+          "speed": 2.1
+        }
+      ],
+      "eyes": [
+        {
+          "x": 215,
+          "y": 235,
+          "radius": 195
+        },
+        {
+          "x": 695,
+          "y": 235,
+          "radius": 195,
+          "needsSound": true
         }
       ]
     },
     {
       "id": "lv_25",
-      "minEngineVersion": 2,
+      "minEngineVersion": 3,
       "name": "25 · GRAND FINALE",
-      "sys": "last door. no mercy.",
-      "hint": "Everything you learned belongs in one run — quiet, copy, carry, tap, and toggle.",
+      "sys": "last door. no mercy. no freebies.",
+      "hint": "Copy, tap, ferry, silence, un-silence, and flip the bridge.",
       "mode": "finale",
       "altLabel": "GRAVITY = DOWN",
       "spawn": {
@@ -1648,7 +1761,7 @@
             "y": 368
           },
           {
-            "x": 722,
+            "x": 726,
             "y": 368
           }
         ]
@@ -1660,12 +1773,16 @@
         "h": 34,
         "label": "25 · NOPE."
       },
-      "eye": {
-        "x": 455,
-        "y": 225,
-        "radius": 245
-      },
       "spikes": [
+        {
+          "x": 332,
+          "y": 258,
+          "w": 32,
+          "h": 28,
+          "inverted": true,
+          "dy": 34,
+          "speed": 2.0
+        },
         {
           "x": 486,
           "y": 362,
@@ -1685,10 +1802,25 @@
           "h": 28
         },
         {
-          "x": 676,
+          "x": 670,
           "y": 362,
           "w": 32,
-          "h": 28
+          "h": 28,
+          "dx": 14,
+          "speed": 2.1
+        }
+      ],
+      "eyes": [
+        {
+          "x": 215,
+          "y": 235,
+          "radius": 190
+        },
+        {
+          "x": 695,
+          "y": 235,
+          "radius": 190,
+          "needsSound": true
         }
       ]
     }
