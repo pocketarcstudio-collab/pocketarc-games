@@ -310,6 +310,8 @@
 
     const isCloneLvl = hasClone(lv);
     padRBtn.classList.toggle('hidden', !isCloneLvl);
+    padRBtn.classList.remove('btn-pulse');
+    document.getElementById('btnReset').classList.remove('btn-pulse');
     resetHint.textContent = isCloneLvl ? 'CLONE' : 'R';
 
     lvlTitleEl.textContent = lv.name;
@@ -332,12 +334,20 @@
   function spawnClone() {
     const lv = LEVELS[levelIdx];
     if (!hasClone(lv)) return;
+    const onPlate = plates.findIndex((pl) => aabb(p, pl));
     clones.push({ x: p.x, y: p.y, w: PW, h: PH });
     if (clones.length > 2) clones.shift();
-    burst(p.x + PW / 2, p.y + PH / 2, '#4A8C9B', 12, 140);
+    burst(p.x + PW / 2, p.y + PH / 2, '#4A8C9B', 14, 150);
     p.x = lv.spawn.x; p.y = lv.spawn.y; p.vx = 0; p.vy = 0;
     sfxClick();
-    say('cloned instead of resetting! nice move.');
+    if (plates.length && onPlate === -1) {
+      say('copy dropped! walk onto a blue plate first, then tap CLONE.');
+    } else if (platePressed()) {
+      say(isGateOpen() ? 'ALL PLATES HELD! the gate is open — walk out →' : 'all plates held! now hit the red button to open the gate.');
+    } else {
+      const held = plates.filter((pl) => singlePlateOn(pl)).length;
+      say(`copy left on plate ${onPlate + 1}! (${held}/${plates.length} held) — head to the next plate!`);
+    }
   }
 
   function kill(reason = 'nope.') {
@@ -526,6 +536,10 @@
       }
     }
     if (aabb(p, { x: door.x + 2, y: door.y + 2, w: 38, h: 54 })) winLevel();
+
+    const standingOnUnclonedPlate = hasClone(lv) && plates.some((pl) => aabb(p, pl) && !clones.some((c) => aabb(c, pl)));
+    padRBtn.classList.toggle('btn-pulse', standingOnUnclonedPlate);
+    document.getElementById('btnReset').classList.toggle('btn-pulse', standingOnUnclonedPlate);
   }
 
   // --- Rendering (Warm Clay / Terracotta) ---
@@ -656,10 +670,36 @@
       ctx.fillText(dragPlate.label, dragPlate.x + dragPlate.w / 2, dragPlate.y + dragPlate.h / 2 + 0.5);
     }
 
-    for (const pl of plates) {
+    const gateSolid = solids.find((s) => s.isGate);
+    for (let i = 0; i < plates.length; i++) {
+      const pl = plates[i];
       const on = singlePlateOn(pl);
+      const hasCopy = clones.some((c) => aabb(c, pl));
+      if (gateSolid) {
+        const yWire = 406 + i * 7;
+        ctx.save();
+        ctx.strokeStyle = on ? '#4F8A6B' : 'rgba(74,140,155,0.48)';
+        ctx.lineWidth = on ? 3 : 2;
+        if (!on) ctx.setLineDash([5, 6]);
+        ctx.beginPath();
+        ctx.moveTo(pl.x + pl.w / 2, pl.y + pl.h);
+        ctx.lineTo(pl.x + pl.w / 2, yWire);
+        ctx.lineTo(gateSolid.x + gateSolid.w / 2, yWire);
+        ctx.lineTo(gateSolid.x + gateSolid.w / 2, gateSolid.y + gateSolid.h);
+        ctx.stroke();
+        ctx.restore();
+      }
       ctx.fillStyle = on ? '#4F8A6B' : '#4A8C9B';
       ctx.beginPath(); ctx.roundRect(pl.x, pl.y + (on ? 5 : 0), pl.w, pl.h - (on ? 5 : 0), 4); ctx.fill();
+      ctx.fillStyle = on ? '#3A6E53' : '#2F6A78';
+      ctx.font = '800 10px ui-monospace, monospace'; ctx.textAlign = 'center';
+      ctx.fillText(hasCopy ? 'HELD ✓' : on ? 'TAP CLONE!' : `PLATE ${i + 1}`, pl.x + pl.w / 2, pl.y - 8);
+    }
+    if (gateSolid && plates.length > 0 && !isGateOpen()) {
+      const held = plates.filter((pl) => singlePlateOn(pl)).length;
+      ctx.fillStyle = '#2F6A78';
+      ctx.font = '900 10px ui-monospace, monospace'; ctx.textAlign = 'center';
+      ctx.fillText(`${held}/${plates.length} HELD`, gateSolid.x + gateSolid.w / 2, gateSolid.y - 8);
     }
 
     if (redBtn) {
@@ -689,8 +729,15 @@
     }
 
     for (const c of clones) {
-      ctx.fillStyle = 'rgba(74,140,155,0.42)'; ctx.beginPath(); ctx.roundRect(c.x, c.y, c.w, c.h, 8); ctx.fill();
-      ctx.strokeStyle = '#4A8C9B'; ctx.lineWidth = 2; ctx.setLineDash([4, 3]); ctx.stroke(); ctx.setLineDash([]);
+      const onPl = plates.some((pl) => aabb(c, pl));
+      ctx.fillStyle = onPl ? 'rgba(79,138,107,0.48)' : 'rgba(74,140,155,0.45)';
+      ctx.beginPath(); ctx.roundRect(c.x, c.y, c.w, c.h, 8); ctx.fill();
+      ctx.strokeStyle = onPl ? '#4F8A6B' : '#4A8C9B'; ctx.lineWidth = 2; ctx.setLineDash([4, 3]); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#FFF9F2';
+      ctx.beginPath(); ctx.arc(c.x + c.w / 2 - 4, c.y + 12, 2.3, 0, Math.PI * 2); ctx.arc(c.x + c.w / 2 + 5, c.y + 12, 2.3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = onPl ? '#3A6E53' : '#2F6A78';
+      ctx.font = '800 9.5px ui-monospace, monospace'; ctx.textAlign = 'center';
+      ctx.fillText('COPY', c.x + c.w / 2, c.y - 6);
     }
 
     const glow = ctx.createRadialGradient(door.x + 21, door.y + 30, 4, door.x + 21, door.y + 30, 54);
@@ -817,7 +864,7 @@
     else if (e.code === 'Space' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') { e.preventDefault(); ensureAc(); keys.J = true; keys.JPressed = true; document.getElementById('padJ').classList.add('held'); }
     else if (e.key === 'r' || e.key === 'R') {
       ensureAc(); const lv = LEVELS[levelIdx];
-      if (hasClone(lv)) spawnClone(); else loadLevel(levelIdx, false, false);
+      if (hasClone(lv)) spawnClone(); else { sfxClick(); loadLevel(levelIdx, false, false); showOtaToast('Room reset'); }
     } else if (e.key === 'm' || e.key === 'M') {
       muted = !muted; persist(); updateMuteUI();
       if (muted && eye) say('rude. fine, the eye is deaf now.');
@@ -832,7 +879,7 @@
   document.getElementById('btnPlay').addEventListener('click', () => { ensureAc(); loadLevel(nextPlayableIdx(), false, true); });
   document.getElementById('btnReset').addEventListener('click', () => {
     ensureAc(); const lv = LEVELS[levelIdx];
-    if (hasClone(lv)) spawnClone(); else loadLevel(levelIdx, false, true);
+    if (hasClone(lv)) spawnClone(); else { sfxClick(); loadLevel(levelIdx, false, true); showOtaToast('Room reset'); }
   });
   document.getElementById('btnMute').addEventListener('click', () => {
     muted = !muted; persist(); updateMuteUI();
