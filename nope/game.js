@@ -75,10 +75,88 @@
 
   // --- Audio Synth (100% procedural Web Audio, respects Mute) ---
   let ac = null, muted = false, noiseBuf = null;
+  let bgmBus = null, bgmFilter = null, bgmTimer = 0, bgmStep = 0, tabHidden = false;
+  const BGM_STEP_SEC = 0.36; // ~83 BPM gentle eighth-note pulse
+  const BGM_CHORDS = [
+    { bass: 87.31,  pad: [174.61, 220.00, 261.63, 329.63], arp: [261.63, 329.63, 392.00, 440.00, 523.25] }, // Fmaj7
+    { bass: 73.42,  pad: [146.83, 174.61, 220.00, 261.63], arp: [329.63, 349.23, 440.00, 523.25, 587.33] }, // Dm9
+    { bass: 116.54, pad: [233.08, 293.66, 349.23, 440.00], arp: [293.66, 349.23, 392.00, 440.00, 523.25] }, // Bbmaj7
+    { bass: 130.81, pad: [130.81, 164.81, 196.00, 220.00], arp: [329.63, 392.00, 440.00, 523.25, 587.33] }, // C6
+  ];
+  function ensureBgmBus(a) {
+    if (bgmBus) return bgmBus;
+    bgmFilter = a.createBiquadFilter();
+    bgmFilter.type = 'lowpass';
+    bgmFilter.frequency.setValueAtTime(1150, a.currentTime);
+    bgmFilter.Q.setValueAtTime(0.6, a.currentTime);
+    bgmBus = a.createGain();
+    bgmBus.gain.setValueAtTime(muted || tabHidden ? 0.0001 : 1.0, a.currentTime);
+    bgmFilter.connect(bgmBus);
+    bgmBus.connect(a.destination);
+    return bgmBus;
+  }
+  function syncBgmGain() {
+    if (!ac || !bgmBus) return;
+    const target = (muted || tabHidden) ? 0.0001 : (mode === 'play' ? 1.0 : 0.72);
+    bgmBus.gain.cancelScheduledValues(ac.currentTime);
+    bgmBus.gain.setTargetAtTime(target, ac.currentTime, muted || tabHidden ? 0.06 : 0.22);
+  }
+  function bgmTone(f, d, type, vol, attack = 0.02, dl = 0) {
+    if (!ac || muted || tabHidden) return;
+    ensureBgmBus(ac);
+    const now = ac.currentTime + dl;
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(f, now);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(vol, now + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + d);
+    o.connect(g); g.connect(bgmFilter);
+    o.start(now); o.stop(now + d + 0.04);
+  }
+  function tickBgm(dt) {
+    if (!ac || ac.state !== 'running' || muted || tabHidden) return;
+    bgmTimer -= dt;
+    if (bgmTimer > 0) return;
+    bgmTimer = BGM_STEP_SEC;
+    const bar = Math.floor(bgmStep / 8) % BGM_CHORDS.length;
+    const beat = bgmStep % 8;
+    const ch = BGM_CHORDS[bar];
+    if (beat === 0) {
+      // Soft sustained warm pad + gentle root bass
+      ch.pad.forEach((f, i) => bgmTone(f, BGM_STEP_SEC * 8.4, 'sine', 0.011, 0.55, i * 0.025));
+      bgmTone(ch.bass, BGM_STEP_SEC * 4.5, 'triangle', 0.02, 0.08);
+      if (Math.random() < 0.65) {
+        const note = ch.arp[Math.floor(Math.random() * 3)];
+        bgmTone(note, 0.72, 'sine', 0.019, 0.018);
+      }
+    } else if (beat === 4) {
+      if (Math.random() < 0.45) bgmTone(ch.bass * 1.5, BGM_STEP_SEC * 3.0, 'sine', 0.012, 0.06);
+      if (Math.random() < 0.62) {
+        const note = ch.arp[1 + Math.floor(Math.random() * 3)];
+        bgmTone(note, 0.68, 'triangle', 0.013, 0.016);
+      }
+    } else if ((beat === 2 && Math.random() < 0.55) || (beat === 6 && Math.random() < 0.5)) {
+      const note = ch.arp[Math.floor(Math.random() * ch.arp.length)];
+      bgmTone(note, 0.58, 'sine', 0.015, 0.015);
+    } else if ((beat === 3 && Math.random() < 0.28) || (beat === 7 && Math.random() < 0.25)) {
+      const note = ch.arp[2 + Math.floor(Math.random() * (ch.arp.length - 2))];
+      bgmTone(note, 0.52, 'sine', 0.011, 0.014);
+    }
+    bgmStep = (bgmStep + 1) % (BGM_CHORDS.length * 8);
+  }
+  document.addEventListener('visibilitychange', () => {
+    tabHidden = document.hidden;
+    syncBgmGain();
+  });
   function ensureAc() {
     if (muted) return null;
     if (!ac) { const C = window.AudioContext || window.webkitAudioContext; if (C) ac = new C(); }
-    if (ac && ac.state === 'suspended') ac.resume().catch(() => {});
+    if (ac) {
+      ensureBgmBus(ac);
+      if (ac.state === 'suspended') ac.resume().catch(() => {});
+      syncBgmGain();
+    }
     return ac;
   }
   function getNoiseBuf(a) {
@@ -290,6 +368,7 @@
   const updateMuteUI = () => {
     btnMute.textContent = muted ? '🔇' : '🔊';
     btnMute.classList.toggle('btn-pulse', mode === 'play' && !muted && !!eye);
+    syncBgmGain();
   };
 
   function getLevelsUrl() {
@@ -526,6 +605,7 @@
 
   function update(dt) {
     time += dt;
+    tickBgm(dt);
     shake = Math.max(0, shake - dt * 36);
     flash = Math.max(0, flash - dt * 2.5);
     if (quip.life > 0) quip.life -= dt;
