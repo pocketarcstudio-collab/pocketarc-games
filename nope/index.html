@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NOPE. — PocketArc Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand-wrap">
+      <span class="brand">NOPE<span class="brand-dot">.</span></span>
+      <span class="sep">·</span>
+      <span id="lvlTitle" class="lvl-title">01 · SHHH...</span>
+    </div>
+    <div class="hud-actions">
+      <span class="death-pill">☠ <span id="deathCount">0</span></span>
+      <button id="btnReset" class="btn-ui" title="Restart / Clone (R)">↻ <span id="resetHint">R</span></button>
+      <button id="btnMute" class="btn-ui" title="Mute Sound (M)">🔊</button>
+      <button id="btnLevels" class="btn-ui">LEVELS</button>
+    </div>
+  </header>
+
+  <div class="narrator-bar">
+    <div class="narrator-left">
+      <span class="narrator-dot"></span>
+      <span id="narrator" class="narrator-text">walking makes noise. that eye hears everything.</span>
+    </div>
+    <button id="btnNudge" class="hint-link">hint?</button>
+  </div>
+
+  <main class="stage">
+    <canvas id="game"></canvas>
+
+    <!-- Live System Switches (Levels 03 & 12) -->
+    <div id="sysPanel" class="sys-panel hidden">
+      <div class="sys-head">SYSTEM.CFG</div>
+      <label class="sys-row">
+        <input id="chkSpikes" type="checkbox" checked />
+        <span>SPIKES = ON</span>
+      </label>
+      <label class="sys-row sage">
+        <input id="chkFloor" type="checkbox" checked />
+        <span id="chkAltLabel">TUNNEL FLOOR</span>
+      </label>
+      <div class="sys-note">max 1 can be OFF</div>
+    </div>
+
+    <div id="hotfixToast" class="hotfix-toast hidden">OOPS: SUPER JUMP IS ON!</div>
+    <div id="otaToast" class="ota-toast hidden"></div>
+
+    <!-- Draggable Fake Victory Card (Level 09) -->
+    <div id="fakeCard" class="fake-card hidden">
+      <div class="fake-eyebrow">STAGE CLEAR!</div>
+      <div class="fake-title">YOU WON!</div>
+      <div class="fake-sub">drag me out of the way :)</div>
+      <button id="btnFakeNope" class="btn-ui btn-brass btn-md">NEXT →</button>
+    </div>
+
+    <!-- Touch Controls -->
+    <div class="touch-row">
+      <div class="touch-group">
+        <button id="padL" class="pad-btn" aria-label="Left">←</button>
+        <button id="padR" class="pad-btn" aria-label="Right">→</button>
+      </div>
+      <div class="touch-group">
+        <button id="padRBtn" class="pad-btn pad-clone hidden" title="Clone (R)">CLONE</button>
+        <button id="padJ" class="pad-btn pad-jump" aria-label="Jump">JUMP</button>
+      </div>
+    </div>
+
+    <!-- Title Overlay -->
+    <div id="titleOverlay" class="overlay">
+      <div class="hero-icon">
+        <span class="hero-eye"></span>
+        <span class="hero-eye"></span>
+      </div>
+      <h1 class="title-big">NOPE<span class="brand-dot">.</span></h1>
+      <div class="title-sub">BREAK THE GAME TO WIN</div>
+      <p class="title-desc">
+        Every chamber breaks a <strong>different rule</strong> — mute the audio, stack your mistakes, toggle the switches, drag the title, clone yourself with <code>R</code>, or paint your own floor.
+      </p>
+      <button id="btnPlay" class="btn-ui btn-brass btn-lg">PLAY (12)</button>
+      <div class="title-foot">← / → · Space / ↑ Jump · M Mute · R Reset / Clone</div>
+    </div>
+
+    <!-- Final Victory Overlay -->
+    <div id="winOverlay" class="overlay hidden">
+      <div class="modal-card win">
+        <div class="modal-eyebrow">ALL CHAMBERS CLEARED</div>
+        <div class="win-title">YOU OUTSMARTED ME.</div>
+        <div id="winStats" class="win-stats">Deaths: 0</div>
+        <div id="winRank" class="win-rank">QA Menace</div>
+        <button id="btnPlayAgain" class="btn-ui btn-brass btn-md">PLAY AGAIN</button>
+      </div>
+    </div>
+
+    <!-- Level Picker + OTA Status -->
+    <div id="levelsModal" class="overlay dim hidden">
+      <div class="modal-card">
+        <div class="modal-head">
+          <span id="levelsHeader" class="modal-eyebrow">12 CHAMBERS</span>
+          <button id="btnCloseLevels" class="btn-ui">✕</button>
+        </div>
+        <div id="levelsGrid" class="levels-grid"></div>
+        <div class="ota-meta">
+          <span id="otaStatus">Pack v1 · Local</span>
+          <button id="btnCheckUpdates" class="btn-ui" style="padding:3px 9px;font-size:11px;">Check for levels</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-strip">
+    <div id="lvlStrip" class="lvl-strip"></div>
+    <div class="footer-note">Everything on screen might be usable.</div>
+  </footer>
+
+  <script src="game.js"></script>
+</body>
+</html>
