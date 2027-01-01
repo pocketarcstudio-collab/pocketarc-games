@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "packVersion": 6,
+  "packVersion": 8,
   "updatedAt": "2027-01-01",
   "minEngineVersion": 1,
   "levels": [
@@ -1622,7 +1622,7 @@
       "sys": "every trick you met, now arguing with itself.",
       "hint": "Two weights behind you, opposite watchers ahead, one bridge timing.",
       "mode": "finale",
-      "altLabel": "TUNNEL FLOOR",
+      "altLabel": "GRAVITY = DOWN",
       "spawn": {
         "x": 44,
         "y": 360
