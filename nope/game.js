@@ -19,95 +19,8 @@
     'tiltRoom', 'cloneR', 'cursorFloor', 'fakeCard', 'redBtn', 'shrinkRoom', 'finale',
   ]);
 
-  // --- Story Chapter Color Themes (OTA-friendly via optional lv.theme) ---
-  const THEMES = {
-    foyer: {
-      chapter: 'WARM-UP', label: 'The Foyer', story: 'fresh paper & chalk rules', motif: 'arches',
-      skyTop: '#F7EFE6', skyBot: '#E7D8C7', stage: '#E6D7C7', topbar: '#F7EFE6', narrator: '#EFE4D6',
-      border: '#D8C8B6', borderSoft: '#DFD1C1', ink: '#2B2D42', inkSoft: '#6A635D', inkNarr: '#3D3C4A',
-      btnBg: '#FFF9F2', btnBorder: '#D3C2B0', progEmpty: '#DAC9B7',
-      clay: '#C9B8A6', clayTop: '#DED0C0', arch: 'rgba(182,160,139,0.16)',
-      sun: 'rgba(212,163,89,0.28)', particle: 'rgba(212,163,89,0.28)',
-      accent: '#C8553D', accentDark: '#A93F2A', accentSoft: 'rgba(200,85,61,0.12)',
-      hero: '#2B2D42', heroEye: '#F7EFE6', labelColor: '#2B2D42', dark: false,
-    },
-    atelier: {
-      chapter: 'ACT I', label: 'Sunlit Atelier', story: 'the studio plays nice... mostly', motif: 'arches',
-      skyTop: '#F8ECE0', skyBot: '#E6D1BE', stage: '#E5CFC0', topbar: '#F8ECE0', narrator: '#EFE1D3',
-      border: '#D8C1AE', borderSoft: '#DFCBB9', ink: '#2B2D42', inkSoft: '#6A5E56', inkNarr: '#3D3842',
-      btnBg: '#FFF9F2', btnBorder: '#D3BBA6', progEmpty: '#D9C3B0',
-      clay: '#C9B29E', clayTop: '#DECBC0', arch: 'rgba(186,154,132,0.18)',
-      sun: 'rgba(222,160,82,0.3)', particle: 'rgba(212,155,78,0.3)',
-      accent: '#C8553D', accentDark: '#A93F2A', accentSoft: 'rgba(200,85,61,0.12)',
-      hero: '#2B2D42', heroEye: '#F7EFE6', labelColor: '#2B2D42', dark: false,
-    },
-    greenhouse: {
-      chapter: 'ACT II', label: 'Mint Greenhouse', story: 'overgrown drafts & cheeky clones', motif: 'greenhouse',
-      skyTop: '#ECF4EE', skyBot: '#CFE0D4', stage: '#CBE0D1', topbar: '#EEF5F0', narrator: '#E1ECE4',
-      border: '#BDD1C3', borderSoft: '#C9DBC9', ink: '#23352D', inkSoft: '#526B5F', inkNarr: '#31473C',
-      btnBg: '#F8FCF9', btnBorder: '#B4CBB9', progEmpty: '#BFD4C5',
-      clay: '#9AB0A1', clayTop: '#B8CCBE', arch: 'rgba(92,135,112,0.14)',
-      sun: 'rgba(143,196,158,0.28)', particle: 'rgba(89,148,108,0.28)',
-      accent: '#3E8A75', accentDark: '#2A6655', accentSoft: 'rgba(62,138,117,0.13)',
-      hero: '#263830', heroEye: '#EEF6F0', labelColor: '#23352D', dark: false,
-    },
-    observatory: {
-      chapter: 'ACT III', label: 'Coastal Observatory', story: 'shifting tides & twin watchers', motif: 'observatory',
-      skyTop: '#E9F2F5', skyBot: '#C7DCE3', stage: '#C5DAE2', topbar: '#EDF5F8', narrator: '#DEECF0',
-      border: '#B8CFD8', borderSoft: '#C4D9E1', ink: '#213440', inkSoft: '#4E6775', inkNarr: '#2E4552',
-      btnBg: '#F7FBFD', btnBorder: '#AFC7D2', progEmpty: '#BBD2DC',
-      clay: '#98AEB9', clayTop: '#B8CBD5', arch: 'rgba(72,118,138,0.13)',
-      sun: 'rgba(116,178,198,0.26)', particle: 'rgba(74,140,155,0.26)',
-      accent: '#2F6F82', accentDark: '#1F5160', accentSoft: 'rgba(47,111,130,0.13)',
-      hero: '#233742', heroEye: '#EDF6F8', labelColor: '#213440', dark: false,
-    },
-    kiln: {
-      chapter: 'ACT IV', label: 'Amber Kiln', story: 'the clay gets hot & starts cracking', motif: 'kiln',
-      skyTop: '#F6E8D8', skyBot: '#E2C3A3', stage: '#DFC09F', topbar: '#F6E9DA', narrator: '#EDD8C1',
-      border: '#D4B494', borderSoft: '#DCC0A3', ink: '#3B2820', inkSoft: '#735648', inkNarr: '#4A342A',
-      btnBg: '#FDF6EE', btnBorder: '#CEA987', progEmpty: '#D6B799',
-      clay: '#B79172', clayTop: '#CFAF93', arch: 'rgba(168,108,68,0.16)',
-      sun: 'rgba(222,130,62,0.3)', particle: 'rgba(204,98,42,0.34)',
-      accent: '#C4472F', accentDark: '#99301C', accentSoft: 'rgba(196,71,47,0.13)',
-      hero: '#36241C', heroEye: '#FAF0E4', labelColor: '#3B2820', dark: false,
-    },
-    vault: {
-      chapter: 'ACT V', label: 'Twilight Vault', story: 'the architect’s final desk', motif: 'vault',
-      skyTop: '#2E3349', skyBot: '#1E2232', stage: '#1A1E2D', topbar: '#262B3E', narrator: '#212638',
-      border: '#3E4560', borderSoft: '#343A52', ink: '#F3EAE0', inkSoft: '#B9B2C4', inkNarr: '#DDD5E4',
-      btnBg: '#32384F', btnBorder: '#4A5270', progEmpty: '#39405B',
-      clay: '#49506B', clayTop: '#606888', arch: 'rgba(230,185,100,0.09)',
-      sun: 'rgba(230,185,100,0.2)', particle: 'rgba(242,208,130,0.45)',
-      accent: '#E6B964', accentDark: '#F2C97B', accentSoft: 'rgba(230,185,100,0.16)',
-      hero: '#EAE0D2', heroEye: '#24293B', labelColor: '#F3EAE0', dark: true,
-    },
-  };
-  let activeThemeKey = '';
-  let activeTheme = THEMES.foyer;
-  let chapterBanner = null; // { chapter, label, story, color, t }
-  const getThemeKey = (lv) => (lv && THEMES[lv.theme]) ? lv.theme : 'atelier';
-  const getTheme = (lv) => THEMES[getThemeKey(lv)];
-  function applyTheme(th) {
-    activeTheme = th;
-    const rs = document.documentElement.style;
-    rs.setProperty('--bg-topbar', th.topbar);
-    rs.setProperty('--bg-narrator', th.narrator);
-    rs.setProperty('--bg-stage', th.stage);
-    rs.setProperty('--border-ui', th.border);
-    rs.setProperty('--border-soft', th.borderSoft);
-    rs.setProperty('--ink', th.ink);
-    rs.setProperty('--ink-soft', th.inkSoft);
-    rs.setProperty('--ink-narr', th.inkNarr);
-    rs.setProperty('--accent', th.accent);
-    rs.setProperty('--accent-dark', th.accentDark);
-    rs.setProperty('--accent-soft', th.accentSoft);
-    rs.setProperty('--btn-bg', th.btnBg);
-    rs.setProperty('--btn-border', th.btnBorder);
-    rs.setProperty('--prog-empty', th.progEmpty);
-  }
-
   // Bundled offline fallback (identical to www/levels.json)
-  const DEFAULT_PACK = {"schemaVersion":1,"packVersion":7,"updatedAt":"2027-01-01","minEngineVersion":1,"levels":[{"id":"lv_00","minEngineVersion":4,"name":"00 · WARM UP","sys":"welcome! walk right, hop the bump, reach the door.","hint":"When normal jumping stops working later, look outside the room — the top bar isn’t just decoration.","mode":"tutorial","spawn":{"x":68,"y":360},"door":{"x":794,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":310,"y":344,"w":125,"h":46}],"spikes":[{"x":545,"y":362,"w":32,"h":28}],"theme":"foyer"},{"id":"lv_01","minEngineVersion":1,"name":"01 · SHHH...","sys":"someone in here hates footsteps.","hint":"Maybe the problem isn’t inside the room. Check the top bar.","mode":"soundSensor","spawn":{"x":80,"y":360},"door":{"x":790,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120}],"spikes":[],"eye":{"x":470,"y":235,"radius":220},"theme":"atelier"},{"id":"lv_02","minEngineVersion":1,"name":"02 · HIGHER GROUND","sys":"looks a little tall for one hop.","hint":"Failure doesn’t always vanish here. Try putting it to work.","mode":"corpseLadder","spawn":{"x":92,"y":360},"door":{"x":792,"y":214},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":640,"y":272,"w":260,"h":128}],"spikes":[{"x":500,"y":362,"w":32,"h":28}],"theme":"atelier"},{"id":"lv_03","minEngineVersion":1,"name":"03 · FINE PRINT","sys":"power comes with a trade-off.","hint":"Turning trouble off helps in the tunnel — not everywhere.","mode":"cfgBox","altLabel":"TUNNEL FLOOR","spawn":{"x":78,"y":360},"door":{"x":792,"y":332},"solids":[{"x":0,"y":390,"w":205,"h":120},{"x":205,"y":390,"w":225,"h":120,"toggleableFloor":true},{"x":220,"y":278,"w":170,"h":58},{"x":430,"y":390,"w":260,"h":28,"requiresSpikes":true},{"x":690,"y":390,"w":210,"h":120}],"spikes":[{"x":242,"y":362,"w":34,"h":28},{"x":294,"y":362,"w":34,"h":28},{"x":346,"y":362,"w":34,"h":28},{"x":544,"y":362,"w":34,"h":28}],"theme":"atelier"},{"id":"lv_04","minEngineVersion":1,"name":"04 · LOOSE DECOR","sys":"nobody nailed that sign down properly.","hint":"Everything on screen counts as scenery... unless it doesn’t.","mode":"dragTitle","spawn":{"x":80,"y":360},"door":{"x":794,"y":332},"solids":[{"x":0,"y":390,"w":225,"h":120},{"x":675,"y":390,"w":225,"h":120}],"spikes":[{"x":435,"y":270,"w":32,"h":28,"inverted":true},{"x":695,"y":362,"w":32,"h":28}],"dragPlate":{"x":325,"y":120,"w":205,"h":36,"label":"04 · LOOSE DECOR"},"theme":"atelier"},{"id":"lv_05","minEngineVersion":1,"name":"05 · TOO BOUNCY","sys":"your shoes feel weirdly energetic today.","hint":"Less pressure, shorter flight.","mode":"superJump","spawn":{"x":66,"y":360},"door":{"x":804,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":180,"y":0,"w":540,"h":222}],"spikes":[{"x":240,"y":362,"w":32,"h":28},{"x":425,"y":362,"w":32,"h":28},{"x":610,"y":362,"w":32,"h":28},{"x":230,"y":222,"w":32,"h":28,"inverted":true},{"x":350,"y":222,"w":32,"h":28,"inverted":true},{"x":470,"y":222,"w":32,"h":28,"inverted":true},{"x":590,"y":222,"w":32,"h":28,"inverted":true}],"theme":"atelier"},{"id":"lv_06","minEngineVersion":3,"name":"06 · OFF BALANCE","sys":"does this room feel slightly downhill to you?","hint":"Lean against the room before it decides where you go.","mode":"tiltRoom","spawn":{"x":74,"y":360},"door":{"x":794,"y":332},"solids":[{"x":0,"y":390,"w":430,"h":120},{"x":525,"y":390,"w":375,"h":120}],"spikes":[{"x":245,"y":362,"w":32,"h":28},{"x":375,"y":362,"w":32,"h":28},{"x":670,"y":362,"w":32,"h":28,"dx":42,"speed":1.9}],"theme":"greenhouse"},{"id":"lv_07","minEngineVersion":1,"name":"07 · TWO PLACES","sys":"one door. two weights. one you.","hint":"Look at the button that usually erases your progress. It changed jobs.","mode":"cloneR","spawn":{"x":74,"y":360},"door":{"x":796,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":660,"y":245,"w":28,"h":145,"isGate":true}],"plates":[{"x":205,"y":380,"w":62,"h":12},{"x":455,"y":380,"w":62,"h":12}],"spikes":[{"x":332,"y":362,"w":32,"h":28},{"x":560,"y":362,"w":32,"h":28}],"theme":"greenhouse"},{"id":"lv_08","minEngineVersion":3,"name":"08 · MISSING FLOOR","sys":"the builders ran out of sandstone.","hint":"You’re pointing right at the solution.","mode":"cursorFloor","spawn":{"x":72,"y":360},"door":{"x":796,"y":332},"solids":[{"x":0,"y":390,"w":185,"h":120},{"x":715,"y":390,"w":185,"h":120}],"spikes":[{"x":340,"y":362,"w":32,"h":28},{"x":530,"y":362,"w":32,"h":28,"dx":44,"speed":1.9}],"theme":"greenhouse"},{"id":"lv_09","minEngineVersion":3,"name":"09 · CONGRATS!","sys":"oh, already done? really? (and yes, speakers reset.)","hint":"Move the celebration aside, hush the room again, and watch the patrol.","mode":"fakeCard","spawn":{"x":74,"y":360},"door":{"x":796,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120}],"eye":{"x":470,"y":230,"radius":225},"spikes":[{"x":330,"y":362,"w":32,"h":28},{"x":585,"y":362,"w":32,"h":28,"dx":42,"speed":2.0}],"theme":"greenhouse"},{"id":"lv_10","minEngineVersion":3,"name":"10 · DO NOT TOUCH","sys":"definitely leave that red thing alone.","hint":"It won’t stay put once you bother it. Notice the watcher changed color.","mode":"redBtn","spawn":{"x":74,"y":360},"door":{"x":798,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":480,"y":322,"w":120,"h":20},{"x":710,"y":245,"w":28,"h":145,"isGate":true}],"eye":{"x":345,"y":230,"radius":200,"needsSound":true},"redButton":{"x":240,"y":368,"w":58,"h":22,"count":0,"needed":4,"cd":0,"spots":[{"x":240,"y":368},{"x":590,"y":368},{"x":511,"y":300},{"x":315,"y":368}]},"spikes":[{"x":405,"y":362,"w":32,"h":28,"dx":24,"speed":2.0}],"theme":"greenhouse"},{"id":"lv_11","minEngineVersion":1,"name":"11 · NO WASTING","sys":"this room has personal space issues.","hint":"Every jump costs breathing room. Count before you leap.","mode":"shrinkRoom","spawn":{"x":96,"y":360},"door":{"x":758,"y":280},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":695,"y":338,"w":145,"h":60}],"spikes":[{"x":245,"y":362,"w":32,"h":28},{"x":425,"y":362,"w":32,"h":28},{"x":600,"y":362,"w":32,"h":28}],"theme":"observatory"},{"id":"lv_12","minEngineVersion":3,"name":"12 · MIDTERM EXAM","sys":"nothing new here — just old habits at once.","hint":"Silence, a spare, a switch, and a moving guard before the door.","mode":"finale","altLabel":"GRAVITY = DOWN","spawn":{"x":64,"y":360},"door":{"x":806,"y":332},"solids":[{"x":0,"y":390,"w":560,"h":120},{"x":315,"y":245,"w":24,"h":145,"isGate":true},{"x":365,"y":278,"w":155,"h":58},{"x":560,"y":390,"w":195,"h":28,"requiresSpikes":true},{"x":755,"y":390,"w":145,"h":120}],"plates":[{"x":175,"y":380,"w":62,"h":12}],"eye":{"x":490,"y":225,"radius":220},"spikes":[{"x":385,"y":362,"w":32,"h":28},{"x":435,"y":362,"w":32,"h":28},{"x":485,"y":362,"w":32,"h":28},{"x":642,"y":362,"w":32,"h":28,"dx":38,"speed":2.0}],"theme":"observatory"},{"id":"lv_13","minEngineVersion":3,"name":"13 · ALL EARS","sys":"two watchers. opposite taste.","hint":"Not every eye wants the same volume — flip the switch in the middle.","mode":"soundSensor","spawn":{"x":64,"y":360},"door":{"x":804,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120}],"eyes":[{"x":215,"y":235,"radius":195},{"x":685,"y":235,"radius":195,"needsSound":true}],"spikes":[{"x":240,"y":362,"w":32,"h":28},{"x":435,"y":362,"w":32,"h":28,"dx":45,"speed":2.1},{"x":635,"y":362,"w":32,"h":28}],"theme":"observatory"},{"id":"lv_14","minEngineVersion":3,"name":"14 · LONG WAY UP","sys":"even taller than last time. floor feels nervous too.","hint":"Wait for the sweep, then stack four careful steps.","mode":"corpseLadder","minCorpses":4,"corpseSlots":[{"x":558,"y":360},{"x":586,"y":330},{"x":614,"y":300},{"x":642,"y":270}],"spawn":{"x":64,"y":360},"door":{"x":794,"y":144},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":670,"y":202,"w":230,"h":198}],"spikes":[{"x":205,"y":362,"w":32,"h":28,"dy":14,"speed":2.4},{"x":335,"y":362,"w":32,"h":28,"dx":58,"speed":2.0},{"x":485,"y":362,"w":32,"h":28}],"theme":"observatory"},{"id":"lv_15","minEngineVersion":3,"name":"15 · NOW YOU SEE IT","sys":"one toggle fixes half a problem. the colors disagree too.","hint":"Pause after the low ceiling — reconsider both switches before crossing.","mode":"cfgBox","altLabel":"TUNNEL FLOOR","spawn":{"x":60,"y":360},"door":{"x":804,"y":332},"solids":[{"x":0,"y":390,"w":165,"h":120},{"x":165,"y":390,"w":215,"h":120,"toggleableFloor":true},{"x":180,"y":278,"w":160,"h":58},{"x":380,"y":390,"w":345,"h":28,"requiresSpikes":true},{"x":725,"y":390,"w":175,"h":120}],"spikes":[{"x":190,"y":362,"w":32,"h":28},{"x":240,"y":362,"w":32,"h":28},{"x":290,"y":362,"w":32,"h":28},{"x":465,"y":362,"w":32,"h":28,"dx":36,"speed":2.0},{"x":615,"y":362,"w":32,"h":28,"dx":36,"speed":2.0,"phase":1.5}],"eyes":[{"x":235,"y":225,"radius":190},{"x":720,"y":225,"radius":185,"needsSound":true}],"theme":"observatory"},{"id":"lv_16","minEngineVersion":3,"name":"16 · TINY FERRY","sys":"smaller ride. moving neighbors.","hint":"Quiet down, ride between the swings, and mind the landing.","mode":"dragTitle","spawn":{"x":66,"y":360},"door":{"x":802,"y":332},"solids":[{"x":0,"y":390,"w":185,"h":120},{"x":715,"y":390,"w":185,"h":120}],"eye":{"x":455,"y":220,"radius":225},"spikes":[{"x":310,"y":265,"w":32,"h":28,"inverted":true,"dy":38,"speed":2.0},{"x":465,"y":258,"w":32,"h":28,"inverted":true,"dy":34,"speed":2.2,"phase":1.2},{"x":605,"y":270,"w":32,"h":28,"inverted":true,"dx":34,"speed":1.9,"phase":0.7},{"x":736,"y":362,"w":32,"h":28}],"dragPlate":{"x":375,"y":112,"w":140,"h":34,"label":"16 · TINY FERRY"},"theme":"kiln"},{"id":"lv_17","minEngineVersion":3,"name":"17 · LOW CEILING","sys":"still bouncy. this one wants to hear you jump.","hint":"Tiny taps, steady nerves, and keep the volume alive.","mode":"superJump","spawn":{"x":56,"y":360},"door":{"x":814,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":155,"y":0,"w":590,"h":242}],"eye":{"x":450,"y":310,"radius":190,"needsSound":true},"spikes":[{"x":205,"y":362,"w":32,"h":28},{"x":365,"y":362,"w":32,"h":28,"dy":12,"speed":2.3},{"x":525,"y":362,"w":32,"h":28,"dy":12,"speed":2.3,"phase":1.6},{"x":685,"y":362,"w":32,"h":28},{"x":285,"y":242,"w":32,"h":28,"inverted":true},{"x":445,"y":242,"w":32,"h":28,"inverted":true},{"x":605,"y":242,"w":32,"h":28,"inverted":true}],"theme":"kiln"},{"id":"lv_18","minEngineVersion":3,"name":"18 · STEEP DROP","sys":"gravity holds a grudge — and the middle clay is cracked.","hint":"Don’t linger in the center. Silence early, land clean.","mode":"tiltRoom","tiltStrength":0.00037,"spawn":{"x":60,"y":360},"door":{"x":808,"y":332},"solids":[{"x":0,"y":390,"w":285,"h":120},{"x":375,"y":390,"w":215,"h":120,"crumble":true,"crumbleDelay":0.56,"respawnDelay":2.1},{"x":675,"y":390,"w":225,"h":120}],"eye":{"x":485,"y":230,"radius":220},"spikes":[{"x":205,"y":362,"w":32,"h":28},{"x":730,"y":362,"w":32,"h":28,"dx":30,"speed":2.1}],"theme":"kiln"},{"id":"lv_19","minEngineVersion":3,"name":"19 · CROWDED","sys":"two stand-ins, two opinions on noise.","hint":"Watch both colors as you carry your copies toward the gate.","mode":"cloneR","allowClone":true,"spawn":{"x":48,"y":360},"door":{"x":814,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":690,"y":245,"w":28,"h":145,"isGate":true}],"plates":[{"x":165,"y":380,"w":58,"h":12},{"x":455,"y":380,"w":58,"h":12}],"spikes":[{"x":325,"y":362,"w":32,"h":28,"dx":48,"speed":2.1},{"x":582,"y":362,"w":32,"h":28,"dx":28,"speed":2.1,"phase":1.1}],"eyes":[{"x":205,"y":230,"radius":180},{"x":695,"y":230,"radius":180,"needsSound":true}],"theme":"kiln"},{"id":"lv_20","minEngineVersion":3,"name":"20 · SKETCHBOOK","sys":"draw fast, keep the speakers alive.","hint":"The watcher likes company — just don’t let your pointer miss.","mode":"cursorFloor","spawn":{"x":62,"y":360},"door":{"x":804,"y":332},"solids":[{"x":0,"y":390,"w":165,"h":120},{"x":735,"y":390,"w":165,"h":120}],"eye":{"x":465,"y":220,"radius":220,"needsSound":true},"spikes":[{"x":270,"y":362,"w":32,"h":28,"dx":28,"speed":2.0},{"x":445,"y":362,"w":32,"h":28,"dy":30,"speed":2.1,"phase":1.0},{"x":615,"y":362,"w":32,"h":28,"dx":28,"speed":2.0,"phase":2.1},{"x":445,"y":252,"w":32,"h":28,"inverted":true,"dy":26,"speed":1.9,"phase":0.4}],"theme":"kiln"},{"id":"lv_21","minEngineVersion":3,"name":"21 · NICE TRY","sys":"it’s lying again — and that shelf looks fragile.","hint":"Clear the card, mind the blue watcher, and bounce off before it breaks.","mode":"fakeCard","spawn":{"x":64,"y":360},"door":{"x":804,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":470,"y":322,"w":110,"h":20,"crumble":true,"crumbleDelay":0.62,"respawnDelay":2.0},{"x":715,"y":245,"w":28,"h":145,"isGate":true}],"eye":{"x":385,"y":225,"radius":215,"needsSound":true},"redButton":{"x":225,"y":368,"w":58,"h":22,"count":0,"needed":3,"cd":0,"spots":[{"x":225,"y":368},{"x":496,"y":300},{"x":615,"y":368}]},"spikes":[{"x":358,"y":362,"w":32,"h":28,"dx":36,"speed":2.1},{"x":555,"y":362,"w":32,"h":28,"dy":12,"speed":2.4}],"theme":"vault"},{"id":"lv_22","minEngineVersion":3,"name":"22 · TAG","sys":"stop poking it. especially on cracked clay.","hint":"Time your hops between sweeps — those shelves won’t wait.","mode":"redBtn","spawn":{"x":60,"y":360},"door":{"x":808,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":230,"y":322,"w":105,"h":20,"crumble":true,"crumbleDelay":0.62,"respawnDelay":2.0},{"x":505,"y":322,"w":110,"h":20,"crumble":true,"crumbleDelay":0.62,"respawnDelay":2.0},{"x":725,"y":245,"w":28,"h":145,"isGate":true}],"eye":{"x":445,"y":225,"radius":230},"redButton":{"x":155,"y":368,"w":58,"h":22,"count":0,"needed":5,"cd":0,"spots":[{"x":155,"y":368},{"x":531,"y":300},{"x":645,"y":368},{"x":253,"y":300},{"x":410,"y":368}]},"spikes":[{"x":340,"y":362,"w":32,"h":28,"dx":20,"speed":2.1},{"x":555,"y":362,"w":32,"h":28,"dx":22,"speed":2.1,"phase":1.6}],"theme":"vault"},{"id":"lv_23","minEngineVersion":3,"name":"23 · TIGHT FIT","sys":"the walls are closing — and the door ledge won’t hold.","hint":"Quiet feet, zero spare hops, and don’t hesitate at the top.","mode":"shrinkRoom","shrinkStep":36,"spawn":{"x":78,"y":360},"door":{"x":766,"y":280},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":705,"y":338,"w":135,"h":60,"crumble":true,"crumbleDelay":0.78,"respawnDelay":2.0}],"eye":{"x":455,"y":230,"radius":230},"spikes":[{"x":195,"y":362,"w":32,"h":28},{"x":345,"y":362,"w":32,"h":28,"dx":28,"speed":2.0},{"x":495,"y":362,"w":32,"h":28},{"x":630,"y":362,"w":32,"h":28,"dx":20,"speed":2.1,"phase":1.4}],"theme":"vault"},{"id":"lv_24","minEngineVersion":3,"name":"24 · THE GAUNTLET","sys":"every trick you met, now arguing with itself.","hint":"Two weights behind you, opposite watchers ahead, one bridge timing.","mode":"finale","altLabel":"TUNNEL FLOOR","spawn":{"x":44,"y":360},"door":{"x":812,"y":332},"solids":[{"x":0,"y":390,"w":545,"h":120},{"x":335,"y":245,"w":24,"h":145,"isGate":true},{"x":375,"y":278,"w":130,"h":58},{"x":545,"y":390,"w":205,"h":28,"requiresSpikes":true},{"x":750,"y":390,"w":150,"h":120}],"plates":[{"x":125,"y":380,"w":54,"h":12},{"x":240,"y":380,"w":54,"h":12}],"spikes":[{"x":384,"y":362,"w":32,"h":28},{"x":424,"y":362,"w":32,"h":28},{"x":464,"y":362,"w":32,"h":28},{"x":635,"y":362,"w":32,"h":28,"dx":36,"speed":2.1}],"eyes":[{"x":215,"y":235,"radius":195},{"x":695,"y":235,"radius":195,"needsSound":true}],"theme":"vault"},{"id":"lv_25","minEngineVersion":3,"name":"25 · GRAND FINALE","sys":"last door. no mercy. no freebies.","hint":"Copy, tap, ferry, silence, un-silence, and flip the bridge.","mode":"finale","altLabel":"GRAVITY = DOWN","spawn":{"x":30,"y":360},"door":{"x":834,"y":332},"solids":[{"x":0,"y":390,"w":225,"h":120},{"x":465,"y":390,"w":190,"h":120},{"x":475,"y":278,"w":140,"h":58},{"x":655,"y":390,"w":140,"h":28,"requiresSpikes":true},{"x":795,"y":390,"w":105,"h":120},{"x":792,"y":245,"w":22,"h":145,"isGate":true}],"plates":[{"x":96,"y":380,"w":54,"h":12}],"redButton":{"x":162,"y":368,"w":58,"h":22,"count":0,"needed":2,"cd":0,"spots":[{"x":162,"y":368},{"x":726,"y":368}]},"dragPlate":{"x":270,"y":150,"w":148,"h":34,"label":"25 · NOPE."},"spikes":[{"x":332,"y":258,"w":32,"h":28,"inverted":true,"dy":34,"speed":2.0},{"x":486,"y":362,"w":32,"h":28},{"x":528,"y":362,"w":32,"h":28},{"x":570,"y":362,"w":32,"h":28},{"x":670,"y":362,"w":32,"h":28,"dx":14,"speed":2.1}],"eyes":[{"x":215,"y":235,"radius":190},{"x":695,"y":235,"radius":190,"needsSound":true}],"theme":"vault"}]};
+  const DEFAULT_PACK = {"schemaVersion":1,"packVersion":6,"updatedAt":"2027-01-01","minEngineVersion":1,"levels":[{"id":"lv_00","minEngineVersion":4,"name":"00 · WARM UP","sys":"welcome! walk right, hop the bump, reach the door.","hint":"When normal jumping stops working later, look outside the room — the top bar isn’t just decoration.","mode":"tutorial","spawn":{"x":68,"y":360},"door":{"x":794,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":310,"y":344,"w":125,"h":46}],"spikes":[{"x":545,"y":362,"w":32,"h":28}]},{"id":"lv_01","minEngineVersion":1,"name":"01 · SHHH...","sys":"someone in here hates footsteps.","hint":"Maybe the problem isn’t inside the room. Check the top bar.","mode":"soundSensor","spawn":{"x":80,"y":360},"door":{"x":790,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120}],"spikes":[],"eye":{"x":470,"y":235,"radius":220}},{"id":"lv_02","minEngineVersion":1,"name":"02 · HIGHER GROUND","sys":"looks a little tall for one hop.","hint":"Failure doesn’t always vanish here. Try putting it to work.","mode":"corpseLadder","spawn":{"x":92,"y":360},"door":{"x":792,"y":214},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":640,"y":272,"w":260,"h":128}],"spikes":[{"x":500,"y":362,"w":32,"h":28}]},{"id":"lv_03","minEngineVersion":1,"name":"03 · FINE PRINT","sys":"power comes with a trade-off.","hint":"Turning trouble off helps in the tunnel — not everywhere.","mode":"cfgBox","altLabel":"TUNNEL FLOOR","spawn":{"x":78,"y":360},"door":{"x":792,"y":332},"solids":[{"x":0,"y":390,"w":205,"h":120},{"x":205,"y":390,"w":225,"h":120,"toggleableFloor":true},{"x":220,"y":278,"w":170,"h":58},{"x":430,"y":390,"w":260,"h":28,"requiresSpikes":true},{"x":690,"y":390,"w":210,"h":120}],"spikes":[{"x":242,"y":362,"w":34,"h":28},{"x":294,"y":362,"w":34,"h":28},{"x":346,"y":362,"w":34,"h":28},{"x":544,"y":362,"w":34,"h":28}]},{"id":"lv_04","minEngineVersion":1,"name":"04 · LOOSE DECOR","sys":"nobody nailed that sign down properly.","hint":"Everything on screen counts as scenery... unless it doesn’t.","mode":"dragTitle","spawn":{"x":80,"y":360},"door":{"x":794,"y":332},"solids":[{"x":0,"y":390,"w":225,"h":120},{"x":675,"y":390,"w":225,"h":120}],"spikes":[{"x":435,"y":270,"w":32,"h":28,"inverted":true},{"x":695,"y":362,"w":32,"h":28}],"dragPlate":{"x":325,"y":120,"w":205,"h":36,"label":"04 · LOOSE DECOR"}},{"id":"lv_05","minEngineVersion":1,"name":"05 · TOO BOUNCY","sys":"your shoes feel weirdly energetic today.","hint":"Less pressure, shorter flight.","mode":"superJump","spawn":{"x":66,"y":360},"door":{"x":804,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":180,"y":0,"w":540,"h":222}],"spikes":[{"x":240,"y":362,"w":32,"h":28},{"x":425,"y":362,"w":32,"h":28},{"x":610,"y":362,"w":32,"h":28},{"x":230,"y":222,"w":32,"h":28,"inverted":true},{"x":350,"y":222,"w":32,"h":28,"inverted":true},{"x":470,"y":222,"w":32,"h":28,"inverted":true},{"x":590,"y":222,"w":32,"h":28,"inverted":true}]},{"id":"lv_06","minEngineVersion":3,"name":"06 · OFF BALANCE","sys":"does this room feel slightly downhill to you?","hint":"Lean against the room before it decides where you go.","mode":"tiltRoom","spawn":{"x":74,"y":360},"door":{"x":794,"y":332},"solids":[{"x":0,"y":390,"w":430,"h":120},{"x":525,"y":390,"w":375,"h":120}],"spikes":[{"x":245,"y":362,"w":32,"h":28},{"x":375,"y":362,"w":32,"h":28},{"x":670,"y":362,"w":32,"h":28,"dx":42,"speed":1.9}]},{"id":"lv_07","minEngineVersion":1,"name":"07 · TWO PLACES","sys":"one door. two weights. one you.","hint":"Look at the button that usually erases your progress. It changed jobs.","mode":"cloneR","spawn":{"x":74,"y":360},"door":{"x":796,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":660,"y":245,"w":28,"h":145,"isGate":true}],"plates":[{"x":205,"y":380,"w":62,"h":12},{"x":455,"y":380,"w":62,"h":12}],"spikes":[{"x":332,"y":362,"w":32,"h":28},{"x":560,"y":362,"w":32,"h":28}]},{"id":"lv_08","minEngineVersion":3,"name":"08 · MISSING FLOOR","sys":"the builders ran out of sandstone.","hint":"You’re pointing right at the solution.","mode":"cursorFloor","spawn":{"x":72,"y":360},"door":{"x":796,"y":332},"solids":[{"x":0,"y":390,"w":185,"h":120},{"x":715,"y":390,"w":185,"h":120}],"spikes":[{"x":340,"y":362,"w":32,"h":28},{"x":530,"y":362,"w":32,"h":28,"dx":44,"speed":1.9}]},{"id":"lv_09","minEngineVersion":3,"name":"09 · CONGRATS!","sys":"oh, already done? really? (and yes, speakers reset.)","hint":"Move the celebration aside, hush the room again, and watch the patrol.","mode":"fakeCard","spawn":{"x":74,"y":360},"door":{"x":796,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120}],"eye":{"x":470,"y":230,"radius":225},"spikes":[{"x":330,"y":362,"w":32,"h":28},{"x":585,"y":362,"w":32,"h":28,"dx":42,"speed":2.0}]},{"id":"lv_10","minEngineVersion":3,"name":"10 · DO NOT TOUCH","sys":"definitely leave that red thing alone.","hint":"It won’t stay put once you bother it. Notice the watcher changed color.","mode":"redBtn","spawn":{"x":74,"y":360},"door":{"x":798,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":480,"y":322,"w":120,"h":20},{"x":710,"y":245,"w":28,"h":145,"isGate":true}],"eye":{"x":345,"y":230,"radius":200,"needsSound":true},"redButton":{"x":240,"y":368,"w":58,"h":22,"count":0,"needed":4,"cd":0,"spots":[{"x":240,"y":368},{"x":590,"y":368},{"x":511,"y":300},{"x":315,"y":368}]},"spikes":[{"x":405,"y":362,"w":32,"h":28,"dx":24,"speed":2.0}]},{"id":"lv_11","minEngineVersion":1,"name":"11 · NO WASTING","sys":"this room has personal space issues.","hint":"Every jump costs breathing room. Count before you leap.","mode":"shrinkRoom","spawn":{"x":96,"y":360},"door":{"x":758,"y":280},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":695,"y":338,"w":145,"h":60}],"spikes":[{"x":245,"y":362,"w":32,"h":28},{"x":425,"y":362,"w":32,"h":28},{"x":600,"y":362,"w":32,"h":28}]},{"id":"lv_12","minEngineVersion":3,"name":"12 · MIDTERM EXAM","sys":"nothing new here — just old habits at once.","hint":"Silence, a spare, a switch, and a moving guard before the door.","mode":"finale","altLabel":"GRAVITY = DOWN","spawn":{"x":64,"y":360},"door":{"x":806,"y":332},"solids":[{"x":0,"y":390,"w":560,"h":120},{"x":315,"y":245,"w":24,"h":145,"isGate":true},{"x":365,"y":278,"w":155,"h":58},{"x":560,"y":390,"w":195,"h":28,"requiresSpikes":true},{"x":755,"y":390,"w":145,"h":120}],"plates":[{"x":175,"y":380,"w":62,"h":12}],"eye":{"x":490,"y":225,"radius":220},"spikes":[{"x":385,"y":362,"w":32,"h":28},{"x":435,"y":362,"w":32,"h":28},{"x":485,"y":362,"w":32,"h":28},{"x":642,"y":362,"w":32,"h":28,"dx":38,"speed":2.0}]},{"id":"lv_13","minEngineVersion":3,"name":"13 · ALL EARS","sys":"two watchers. opposite taste.","hint":"Not every eye wants the same volume — flip the switch in the middle.","mode":"soundSensor","spawn":{"x":64,"y":360},"door":{"x":804,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120}],"eyes":[{"x":215,"y":235,"radius":195},{"x":685,"y":235,"radius":195,"needsSound":true}],"spikes":[{"x":240,"y":362,"w":32,"h":28},{"x":435,"y":362,"w":32,"h":28,"dx":45,"speed":2.1},{"x":635,"y":362,"w":32,"h":28}]},{"id":"lv_14","minEngineVersion":3,"name":"14 · LONG WAY UP","sys":"even taller than last time. floor feels nervous too.","hint":"Wait for the sweep, then stack four careful steps.","mode":"corpseLadder","minCorpses":4,"corpseSlots":[{"x":558,"y":360},{"x":586,"y":330},{"x":614,"y":300},{"x":642,"y":270}],"spawn":{"x":64,"y":360},"door":{"x":794,"y":144},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":670,"y":202,"w":230,"h":198}],"spikes":[{"x":205,"y":362,"w":32,"h":28,"dy":14,"speed":2.4},{"x":335,"y":362,"w":32,"h":28,"dx":58,"speed":2.0},{"x":485,"y":362,"w":32,"h":28}]},{"id":"lv_15","minEngineVersion":3,"name":"15 · NOW YOU SEE IT","sys":"one toggle fixes half a problem. the colors disagree too.","hint":"Pause after the low ceiling — reconsider both switches before crossing.","mode":"cfgBox","altLabel":"TUNNEL FLOOR","spawn":{"x":60,"y":360},"door":{"x":804,"y":332},"solids":[{"x":0,"y":390,"w":165,"h":120},{"x":165,"y":390,"w":215,"h":120,"toggleableFloor":true},{"x":180,"y":278,"w":160,"h":58},{"x":380,"y":390,"w":345,"h":28,"requiresSpikes":true},{"x":725,"y":390,"w":175,"h":120}],"spikes":[{"x":190,"y":362,"w":32,"h":28},{"x":240,"y":362,"w":32,"h":28},{"x":290,"y":362,"w":32,"h":28},{"x":465,"y":362,"w":32,"h":28,"dx":36,"speed":2.0},{"x":615,"y":362,"w":32,"h":28,"dx":36,"speed":2.0,"phase":1.5}],"eyes":[{"x":235,"y":225,"radius":190},{"x":720,"y":225,"radius":185,"needsSound":true}]},{"id":"lv_16","minEngineVersion":3,"name":"16 · TINY FERRY","sys":"smaller ride. moving neighbors.","hint":"Quiet down, ride between the swings, and mind the landing.","mode":"dragTitle","spawn":{"x":66,"y":360},"door":{"x":802,"y":332},"solids":[{"x":0,"y":390,"w":185,"h":120},{"x":715,"y":390,"w":185,"h":120}],"eye":{"x":455,"y":220,"radius":225},"spikes":[{"x":310,"y":265,"w":32,"h":28,"inverted":true,"dy":38,"speed":2.0},{"x":465,"y":258,"w":32,"h":28,"inverted":true,"dy":34,"speed":2.2,"phase":1.2},{"x":605,"y":270,"w":32,"h":28,"inverted":true,"dx":34,"speed":1.9,"phase":0.7},{"x":736,"y":362,"w":32,"h":28}],"dragPlate":{"x":375,"y":112,"w":140,"h":34,"label":"16 · TINY FERRY"}},{"id":"lv_17","minEngineVersion":3,"name":"17 · LOW CEILING","sys":"still bouncy. this one wants to hear you jump.","hint":"Tiny taps, steady nerves, and keep the volume alive.","mode":"superJump","spawn":{"x":56,"y":360},"door":{"x":814,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":155,"y":0,"w":590,"h":242}],"eye":{"x":450,"y":310,"radius":190,"needsSound":true},"spikes":[{"x":205,"y":362,"w":32,"h":28},{"x":365,"y":362,"w":32,"h":28,"dy":12,"speed":2.3},{"x":525,"y":362,"w":32,"h":28,"dy":12,"speed":2.3,"phase":1.6},{"x":685,"y":362,"w":32,"h":28},{"x":285,"y":242,"w":32,"h":28,"inverted":true},{"x":445,"y":242,"w":32,"h":28,"inverted":true},{"x":605,"y":242,"w":32,"h":28,"inverted":true}]},{"id":"lv_18","minEngineVersion":3,"name":"18 · STEEP DROP","sys":"gravity holds a grudge — and the middle clay is cracked.","hint":"Don’t linger in the center. Silence early, land clean.","mode":"tiltRoom","tiltStrength":0.00037,"spawn":{"x":60,"y":360},"door":{"x":808,"y":332},"solids":[{"x":0,"y":390,"w":285,"h":120},{"x":375,"y":390,"w":215,"h":120,"crumble":true,"crumbleDelay":0.56,"respawnDelay":2.1},{"x":675,"y":390,"w":225,"h":120}],"eye":{"x":485,"y":230,"radius":220},"spikes":[{"x":205,"y":362,"w":32,"h":28},{"x":730,"y":362,"w":32,"h":28,"dx":30,"speed":2.1}]},{"id":"lv_19","minEngineVersion":3,"name":"19 · CROWDED","sys":"two stand-ins, two opinions on noise.","hint":"Watch both colors as you carry your copies toward the gate.","mode":"cloneR","allowClone":true,"spawn":{"x":48,"y":360},"door":{"x":814,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":690,"y":245,"w":28,"h":145,"isGate":true}],"plates":[{"x":165,"y":380,"w":58,"h":12},{"x":455,"y":380,"w":58,"h":12}],"spikes":[{"x":325,"y":362,"w":32,"h":28,"dx":48,"speed":2.1},{"x":582,"y":362,"w":32,"h":28,"dx":28,"speed":2.1,"phase":1.1}],"eyes":[{"x":205,"y":230,"radius":180},{"x":695,"y":230,"radius":180,"needsSound":true}]},{"id":"lv_20","minEngineVersion":3,"name":"20 · SKETCHBOOK","sys":"draw fast, keep the speakers alive.","hint":"The watcher likes company — just don’t let your pointer miss.","mode":"cursorFloor","spawn":{"x":62,"y":360},"door":{"x":804,"y":332},"solids":[{"x":0,"y":390,"w":165,"h":120},{"x":735,"y":390,"w":165,"h":120}],"eye":{"x":465,"y":220,"radius":220,"needsSound":true},"spikes":[{"x":270,"y":362,"w":32,"h":28,"dx":28,"speed":2.0},{"x":445,"y":362,"w":32,"h":28,"dy":30,"speed":2.1,"phase":1.0},{"x":615,"y":362,"w":32,"h":28,"dx":28,"speed":2.0,"phase":2.1},{"x":445,"y":252,"w":32,"h":28,"inverted":true,"dy":26,"speed":1.9,"phase":0.4}]},{"id":"lv_21","minEngineVersion":3,"name":"21 · NICE TRY","sys":"it’s lying again — and that shelf looks fragile.","hint":"Clear the card, mind the blue watcher, and bounce off before it breaks.","mode":"fakeCard","spawn":{"x":64,"y":360},"door":{"x":804,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":470,"y":322,"w":110,"h":20,"crumble":true,"crumbleDelay":0.62,"respawnDelay":2.0},{"x":715,"y":245,"w":28,"h":145,"isGate":true}],"eye":{"x":385,"y":225,"radius":215,"needsSound":true},"redButton":{"x":225,"y":368,"w":58,"h":22,"count":0,"needed":3,"cd":0,"spots":[{"x":225,"y":368},{"x":496,"y":300},{"x":615,"y":368}]},"spikes":[{"x":358,"y":362,"w":32,"h":28,"dx":36,"speed":2.1},{"x":555,"y":362,"w":32,"h":28,"dy":12,"speed":2.4}]},{"id":"lv_22","minEngineVersion":3,"name":"22 · TAG","sys":"stop poking it. especially on cracked clay.","hint":"Time your hops between sweeps — those shelves won’t wait.","mode":"redBtn","spawn":{"x":60,"y":360},"door":{"x":808,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":230,"y":322,"w":105,"h":20,"crumble":true,"crumbleDelay":0.62,"respawnDelay":2.0},{"x":505,"y":322,"w":110,"h":20,"crumble":true,"crumbleDelay":0.62,"respawnDelay":2.0},{"x":725,"y":245,"w":28,"h":145,"isGate":true}],"eye":{"x":445,"y":225,"radius":230},"redButton":{"x":155,"y":368,"w":58,"h":22,"count":0,"needed":5,"cd":0,"spots":[{"x":155,"y":368},{"x":531,"y":300},{"x":645,"y":368},{"x":253,"y":300},{"x":410,"y":368}]},"spikes":[{"x":340,"y":362,"w":32,"h":28,"dx":20,"speed":2.1},{"x":555,"y":362,"w":32,"h":28,"dx":22,"speed":2.1,"phase":1.6}]},{"id":"lv_23","minEngineVersion":3,"name":"23 · TIGHT FIT","sys":"the walls are closing — and the door ledge won’t hold.","hint":"Quiet feet, zero spare hops, and don’t hesitate at the top.","mode":"shrinkRoom","shrinkStep":36,"spawn":{"x":78,"y":360},"door":{"x":766,"y":280},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":705,"y":338,"w":135,"h":60,"crumble":true,"crumbleDelay":0.78,"respawnDelay":2.0}],"eye":{"x":455,"y":230,"radius":230},"spikes":[{"x":195,"y":362,"w":32,"h":28},{"x":345,"y":362,"w":32,"h":28,"dx":28,"speed":2.0},{"x":495,"y":362,"w":32,"h":28},{"x":630,"y":362,"w":32,"h":28,"dx":20,"speed":2.1,"phase":1.4}]},{"id":"lv_24","minEngineVersion":3,"name":"24 · THE GAUNTLET","sys":"every trick you met, now arguing with itself.","hint":"Two weights behind you, opposite watchers ahead, one bridge timing.","mode":"finale","altLabel":"TUNNEL FLOOR","spawn":{"x":44,"y":360},"door":{"x":812,"y":332},"solids":[{"x":0,"y":390,"w":545,"h":120},{"x":335,"y":245,"w":24,"h":145,"isGate":true},{"x":375,"y":278,"w":130,"h":58},{"x":545,"y":390,"w":205,"h":28,"requiresSpikes":true},{"x":750,"y":390,"w":150,"h":120}],"plates":[{"x":125,"y":380,"w":54,"h":12},{"x":240,"y":380,"w":54,"h":12}],"spikes":[{"x":384,"y":362,"w":32,"h":28},{"x":424,"y":362,"w":32,"h":28},{"x":464,"y":362,"w":32,"h":28},{"x":635,"y":362,"w":32,"h":28,"dx":36,"speed":2.1}],"eyes":[{"x":215,"y":235,"radius":195},{"x":695,"y":235,"radius":195,"needsSound":true}]},{"id":"lv_25","minEngineVersion":3,"name":"25 · GRAND FINALE","sys":"last door. no mercy. no freebies.","hint":"Copy, tap, ferry, silence, un-silence, and flip the bridge.","mode":"finale","altLabel":"GRAVITY = DOWN","spawn":{"x":30,"y":360},"door":{"x":834,"y":332},"solids":[{"x":0,"y":390,"w":225,"h":120},{"x":465,"y":390,"w":190,"h":120},{"x":475,"y":278,"w":140,"h":58},{"x":655,"y":390,"w":140,"h":28,"requiresSpikes":true},{"x":795,"y":390,"w":105,"h":120},{"x":792,"y":245,"w":22,"h":145,"isGate":true}],"plates":[{"x":96,"y":380,"w":54,"h":12}],"redButton":{"x":162,"y":368,"w":58,"h":22,"count":0,"needed":2,"cd":0,"spots":[{"x":162,"y":368},{"x":726,"y":368}]},"dragPlate":{"x":270,"y":150,"w":148,"h":34,"label":"25 · NOPE."},"spikes":[{"x":332,"y":258,"w":32,"h":28,"inverted":true,"dy":34,"speed":2.0},{"x":486,"y":362,"w":32,"h":28},{"x":528,"y":362,"w":32,"h":28},{"x":570,"y":362,"w":32,"h":28},{"x":670,"y":362,"w":32,"h":28,"dx":14,"speed":2.1}],"eyes":[{"x":215,"y":235,"radius":190},{"x":695,"y":235,"radius":190,"needsSound":true}]}]};
 
   // --- OTA Schema Validator (pure data only — zero remote code execution!) ---
   const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
@@ -524,32 +437,14 @@
 
   function renderLevels() {
     lvlStripEl.innerHTML = ''; levelsGridEl.innerHTML = '';
-    let lastThemeKey = '';
     LEVELS.forEach((lv, i) => {
       const done = !!save.clearedIds[lv.id];
       const perfect = !!save.perfectIds[lv.id];
       const best = save.bestTimes[lv.id];
       const unlocked = isUnlocked(i);
-      const tKey = getThemeKey(lv);
-      const th = THEMES[tKey];
       const seg = document.createElement('span');
       seg.className = 'prog-seg' + (i === levelIdx ? ' active' : done ? ' done' : '');
-      seg.style.borderBottom = `2px solid ${th.accent}55`;
       lvlStripEl.appendChild(seg);
-
-      if (lv.mode !== 'tutorial' && tKey !== lastThemeKey) {
-        const ch = document.createElement('div');
-        ch.className = 'chapter-tag';
-        const dot = document.createElement('span');
-        dot.className = 'ch-dot'; dot.style.background = th.accent;
-        const ttl = document.createElement('span');
-        ttl.textContent = `${th.chapter} · ${th.label}`;
-        const sub = document.createElement('span');
-        sub.className = 'ch-sub'; sub.textContent = th.story;
-        ch.append(dot, ttl, sub);
-        levelsGridEl.appendChild(ch);
-      }
-      lastThemeKey = tKey;
 
       const card = document.createElement('button');
       card.className = 'lvl-card' + (lv.mode === 'tutorial' ? ' tutorial' : '') + (i === levelIdx ? ' active' : perfect ? ' perfect' : done ? ' done' : '') + (!unlocked ? ' locked' : '');
@@ -557,9 +452,7 @@
       const numLabel = numMatch ? numMatch[1] : String(i + 1).padStart(2, '0');
       const numEl = document.createElement('div');
       numEl.className = 'lvl-card-num';
-      const sw = document.createElement('span');
-      sw.className = 'lvl-theme-dot'; sw.style.background = th.accent;
-      numEl.append(sw, unlocked ? numLabel + (perfect ? ' 👑' : done ? ' ✓' : '') : `🔒 ${numLabel}`);
+      numEl.textContent = unlocked ? numLabel + (perfect ? ' 👑' : done ? ' ✓' : '') : `🔒 ${numLabel}`;
       const nameEl = document.createElement('div');
       nameEl.className = 'lvl-card-name';
       nameEl.textContent = unlocked ? lv.name.replace(/^\d+\s*[·.-]\s*/, '') : 'Locked';
@@ -593,13 +486,6 @@
     if (freshLevel || isNewLevel) { corpses = []; levelDeaths = 0; levelTime = 0; }
     levelIdx = target;
     const lv = LEVELS[levelIdx];
-    const nextThemeKey = getThemeKey(lv);
-    const nextTheme = THEMES[nextThemeKey];
-    if (!keepTitle && nextThemeKey !== activeThemeKey) {
-      chapterBanner = { chapter: nextTheme.chapter, label: nextTheme.label, story: nextTheme.story, accent: nextTheme.accent, t: 2.6, max: 2.6 };
-    }
-    activeThemeKey = nextThemeKey;
-    applyTheme(nextTheme);
     solids = lv.solids.map((s) => ({ ...s, crumbleTimer: 0, goneTimer: 0, crumbling: false }));
     spikes = lv.spikes.map((s) => ({ ...s, bx: s.x, by: s.y }));
     door = { ...lv.door };
@@ -801,7 +687,6 @@
     shake = Math.max(0, shake - dt * 36);
     flash = Math.max(0, flash - dt * 2.5);
     irisIn = Math.max(0, irisIn - dt);
-    if (chapterBanner) { chapterBanner.t -= dt; if (chapterBanner.t <= 0) chapterBanner = null; }
     btnSquash = Math.max(0, btnSquash - dt * 5.2);
     if (quip.life > 0) quip.life -= dt;
     for (let i = particles.length - 1; i >= 0; i--) {
@@ -1080,10 +965,9 @@
   };
 
   function draw() {
-    const th = activeTheme;
     ctx.save();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = th.stage; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#E6D7C7'; ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     const sx = shake ? (Math.random() - 0.5) * shake : 0, sy = shake ? (Math.random() - 0.5) * shake : 0;
     ctx.translate(viewX + sx * viewScale, viewY + sy * viewScale);
@@ -1095,92 +979,22 @@
 
     ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
     const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
-    bgGrad.addColorStop(0, th.skyTop); bgGrad.addColorStop(1, th.skyBot);
+    bgGrad.addColorStop(0, '#F7EFE6'); bgGrad.addColorStop(1, '#E7D8C7');
     ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
 
-    // Theme celestial glow (warm sun / sea halo / golden lantern moon)
-    const gx = th.motif === 'vault' ? 740 : 148, gy = th.motif === 'vault' ? 96 : 118;
-    const sunG = ctx.createRadialGradient(gx, gy, 10, gx, gy, 145);
-    sunG.addColorStop(0, th.sun); sunG.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = sunG; ctx.beginPath(); ctx.arc(gx, gy, 145, 0, Math.PI * 2); ctx.fill();
+    const sunG = ctx.createRadialGradient(148, 118, 10, 148, 118, 130);
+    sunG.addColorStop(0, 'rgba(212, 163, 89, 0.28)'); sunG.addColorStop(1, 'rgba(212, 163, 89, 0)');
+    ctx.fillStyle = sunG; ctx.beginPath(); ctx.arc(148, 118, 130, 0, Math.PI * 2); ctx.fill();
 
-    // Distinct architectural background motif per story chapter
-    ctx.save();
-    if (th.motif === 'greenhouse') {
-      // Botanical arched conservatory panes + soft leaf fronds
-      ctx.strokeStyle = th.arch; ctx.lineWidth = 3;
-      for (const bx of [150, 450, 750]) {
-        ctx.beginPath(); ctx.arc(bx, 220, 120, Math.PI, 0); ctx.lineTo(bx + 120, 395); ctx.moveTo(bx - 120, 220); ctx.lineTo(bx - 120, 395); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(bx, 100); ctx.lineTo(bx, 395); ctx.moveTo(bx - 120, 250); ctx.lineTo(bx + 120, 250); ctx.stroke();
-      }
-      ctx.fillStyle = th.arch;
-      for (const lx of [100, 445, 790]) {
-        ctx.beginPath(); ctx.ellipse(lx, 360, 28, 56, -0.35, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(lx + 26, 368, 22, 44, 0.42, 0, Math.PI * 2); ctx.fill();
-      }
-    } else if (th.motif === 'observatory') {
-      // Concentric astrolabe rings & horizon ticks
-      ctx.strokeStyle = th.arch; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(450, 240, 175, 0, Math.PI * 2); ctx.stroke();
-      ctx.beginPath(); ctx.arc(450, 240, 240, 0, Math.PI * 2); ctx.stroke();
-      ctx.setLineDash([4, 10]);
-      ctx.beginPath(); ctx.arc(450, 240, 208, 0, Math.PI * 2); ctx.stroke();
-      ctx.setLineDash([]);
-      for (let i = 0; i < 12; i++) {
-        const a = i * (Math.PI / 6);
-        ctx.beginPath(); ctx.moveTo(450 + Math.cos(a) * 165, 240 + Math.sin(a) * 165);
-        ctx.lineTo(450 + Math.cos(a) * 185, 240 + Math.sin(a) * 185); ctx.stroke();
-      }
-      ctx.fillStyle = th.arch;
-      for (const px of [120, 780]) { ctx.beginPath(); ctx.arc(px, 390, 58, Math.PI, 0); ctx.fill(); }
-    } else if (th.motif === 'kiln') {
-      // Warm kiln rafters + recessed furnace arches
-      ctx.strokeStyle = th.arch; ctx.lineWidth = 5;
-      ctx.beginPath();
-      ctx.moveTo(0, 110); ctx.lineTo(450, -10); ctx.lineTo(900, 110);
-      ctx.moveTo(150, 0); ctx.lineTo(150, 395); ctx.moveTo(750, 0); ctx.lineTo(750, 395);
-      ctx.stroke();
-      ctx.fillStyle = th.arch;
-      for (const ax of [260, 450, 640]) { ctx.beginPath(); ctx.arc(ax, 390, 68, Math.PI, 0); ctx.fill(); }
-    } else if (th.motif === 'vault') {
-      // Crescent moon + hanging brass lanterns + subtle starfield
-      ctx.fillStyle = 'rgba(242,216,158,0.82)';
-      ctx.beginPath(); ctx.arc(740, 96, 26, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = th.skyTop;
-      ctx.beginPath(); ctx.arc(750, 89, 23, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = 'rgba(242,216,158,0.5)';
-      for (let i = 0; i < 18; i++) {
-        const stx = (i * 173 + 41) % (W - 40) + 20;
-        const sty = (i * 67 + 23) % 210 + 18;
-        const tw = 1.1 + Math.sin(time * 2 + i * 1.7) * 0.6;
-        ctx.beginPath(); ctx.arc(stx, sty, tw, 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.strokeStyle = 'rgba(230,185,100,0.22)'; ctx.lineWidth = 1.5;
-      for (const [lx, ll] of [[180, 90], [340, 62], [560, 74]]) {
-        const sw = Math.sin(time * 1.3 + lx) * 4;
-        ctx.beginPath(); ctx.moveTo(lx, 0); ctx.lineTo(lx + sw, ll); ctx.stroke();
-        ctx.fillStyle = 'rgba(230,185,100,0.45)';
-        ctx.beginPath(); ctx.arc(lx + sw, ll + 6, 6, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = 'rgba(230,185,100,0.12)';
-        ctx.beginPath(); ctx.arc(lx + sw, ll + 6, 22, 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.fillStyle = th.arch;
-      for (const ax of [190, 480, 740]) { ctx.beginPath(); ctx.arc(ax, 390, 66, Math.PI, 0); ctx.fill(); }
-    } else {
-      ctx.fillStyle = th.arch;
-      for (const ax of [190, 480, 740]) { ctx.beginPath(); ctx.arc(ax, 390, 62, Math.PI, 0); ctx.fill(); }
-    }
-    ctx.restore();
-
-    // Ambient theme particles (embers rise in kiln; dust/pollen/mist/sparkles drift elsewhere)
-    ctx.fillStyle = th.particle;
+    ctx.fillStyle = 'rgba(212, 163, 89, 0.26)';
     for (let i = 0; i < 14; i++) {
-      const mx = (i * 157 + time * (th.motif === 'kiln' ? 11 : 8) * ((i % 2) ? 1 : -0.6)) % W;
-      const my = th.motif === 'kiln'
-        ? (390 - ((i * 73 + time * (16 + (i % 4) * 5)) % 350))
-        : (50 + ((i * 97 + Math.sin(time * 0.7 + i) * 14) % 290));
-      ctx.beginPath(); ctx.arc((mx + W) % W, my, (th.motif === 'kiln' ? 2.1 : 1.8) + (i % 2), 0, Math.PI * 2); ctx.fill();
+      const mx = (i * 157 + time * 8 * ((i % 2) ? 1 : -0.6)) % W;
+      const my = 50 + ((i * 97 + Math.sin(time * 0.7 + i) * 14) % 290);
+      ctx.beginPath(); ctx.arc((mx + W) % W, my, 1.8 + (i % 2), 0, Math.PI * 2); ctx.fill();
     }
+
+    ctx.fillStyle = 'rgba(182, 160, 139, 0.16)';
+    for (const ax of [190, 480, 740]) { ctx.beginPath(); ctx.arc(ax, 390, 62, Math.PI, 0); ctx.fill(); }
 
     if (lv.mode === 'tutorial') {
       const drawKey = (kx, ky, kw, label) => {
@@ -1267,7 +1081,7 @@
           ctx.beginPath(); ctx.moveTo(e.x, e.y); ctx.lineTo(p.x + p.w / 2, p.y + p.h / 2); ctx.stroke();
         }
       }
-      ctx.fillStyle = th.dark ? (safe ? '#8FD0AE' : (e.needsSound ? '#7FD0E0' : '#FF9680')) : (safe ? '#4F8A6B' : darkCol);
+      ctx.fillStyle = safe ? '#4F8A6B' : darkCol;
       ctx.font = '800 10.5px ui-monospace, monospace'; ctx.textAlign = 'center';
       ctx.fillText(safe ? 'SAFE' : (e.needsSound ? 'NOISE ONLY!' : 'LISTENING'), e.x, e.y + 40);
       ctx.restore();
@@ -1296,9 +1110,9 @@
       const jx = (s.crumble && s.crumbling) ? Math.sin(time * 55) * 2.5 : 0;
       const jy = (s.crumble && s.crumbling) ? Math.cos(time * 48) * 1.2 : 0;
       ctx.save(); ctx.shadowColor = 'rgba(43,45,66,0.14)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 5;
-      ctx.fillStyle = s.isGate ? '#4A8C9B' : (s.requiresSpikes ? '#D58F79' : (s.crumble ? '#BA9075' : (s.toggleableFloor ? '#9AB8A5' : th.clay)));
+      ctx.fillStyle = s.isGate ? '#4A8C9B' : (s.requiresSpikes ? '#D58F79' : (s.crumble ? '#BA9075' : (s.toggleableFloor ? '#9AB8A5' : '#C9B8A6')));
       ctx.beginPath(); ctx.roundRect(s.x + jx, s.y + jy, s.w, s.h, s.y >= 385 && s.h > 80 ? 0 : 10); ctx.fill(); ctx.restore();
-      ctx.fillStyle = s.isGate ? '#79B1BE' : (s.requiresSpikes ? '#E4AF9D' : (s.crumble ? '#CFA990' : (s.toggleableFloor ? '#B8D0C0' : th.clayTop)));
+      ctx.fillStyle = s.isGate ? '#79B1BE' : (s.requiresSpikes ? '#E4AF9D' : (s.crumble ? '#CFA990' : (s.toggleableFloor ? '#B8D0C0' : '#DED0C0')));
       ctx.fillRect(s.x + jx + 2, s.y + jy, s.w - 4, 8);
       if (s.crumble) {
         ctx.save();
@@ -1365,13 +1179,13 @@
       }
       ctx.fillStyle = on ? '#4F8A6B' : '#4A8C9B';
       ctx.beginPath(); ctx.roundRect(pl.x, pl.y + (on ? 5 : 0), pl.w, pl.h - (on ? 5 : 0), 4); ctx.fill();
-      ctx.fillStyle = th.dark ? (on ? '#8FD0AE' : '#8AD0DF') : (on ? '#3A6E53' : '#2F6A78');
+      ctx.fillStyle = on ? '#3A6E53' : '#2F6A78';
       ctx.font = '800 10px ui-monospace, monospace'; ctx.textAlign = 'center';
       ctx.fillText(hasCopy ? 'HELD ✓' : on ? 'WAIT...' : `PLATE ${i + 1}`, pl.x + pl.w / 2, pl.y - 8);
     }
     if (gateSolid && plates.length > 0 && !isGateOpen()) {
       const held = plates.filter((pl) => singlePlateOn(pl)).length;
-      ctx.fillStyle = th.dark ? '#8AD0DF' : '#2F6A78';
+      ctx.fillStyle = '#2F6A78';
       ctx.font = '900 10px ui-monospace, monospace'; ctx.textAlign = 'center';
       ctx.fillText(`${held}/${plates.length} HELD`, gateSolid.x + gateSolid.w / 2, gateSolid.y - 8);
     }
@@ -1383,7 +1197,7 @@
       ctx.fillStyle = done ? '#4F8A6B' : '#C8553D';
       ctx.beginPath(); ctx.roundRect(redBtn.x, redBtn.y + sq, redBtn.w, redBtn.h - sq, [10, 10, 2, 2]); ctx.fill(); ctx.restore();
       ctx.fillStyle = 'rgba(255,255,255,0.28)'; ctx.fillRect(redBtn.x + 10, redBtn.y + sq + 4, redBtn.w - 20, Math.max(2, 4 - sq * 0.25));
-      ctx.fillStyle = th.labelColor; ctx.font = '800 11px ui-monospace, monospace'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#2B2D42'; ctx.font = '800 11px ui-monospace, monospace'; ctx.textAlign = 'center';
       ctx.fillText(done ? 'OPENED' : `PRESS (${redBtn.count}/${redBtn.needed})`, redBtn.x + redBtn.w / 2, redBtn.y - 10);
     }
 
@@ -1471,7 +1285,7 @@
     ctx.lineTo(door.x + 44, door.y + 58); ctx.lineTo(door.x, door.y + 58); ctx.closePath(); ctx.stroke();
 
     if (!p.dead) {
-      const bodyCol = hasSuperJump(lv) ? '#3B3147' : th.hero;
+      const bodyCol = hasSuperJump(lv) ? '#3B3147' : '#2B2D42';
       const moving = Math.abs(p.vx) > 18;
       const inAir = !p.grounded;
       const funnyIdle = p.grounded && !moving && currentGag !== -1;
@@ -1679,8 +1493,7 @@
       if (hasSuperJump(lv)) { ctx.strokeStyle = '#D4A359'; ctx.lineWidth = 2; ctx.stroke(); }
 
       // Expressive eyes + blink + impatient brows + tiny mouth
-      const eyeInk = hasSuperJump(lv) ? '#F7EFE6' : th.heroEye;
-      ctx.fillStyle = eyeInk;
+      ctx.fillStyle = '#F7EFE6';
       if (blink) {
         ctx.fillRect(lookX - 6.5, lookY, 5, 1.8);
         ctx.fillRect(lookX + 2.5, lookY, 5, 1.8);
@@ -1691,17 +1504,17 @@
         ctx.fill();
       }
       if (brows) {
-        ctx.strokeStyle = eyeInk; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+        ctx.strokeStyle = '#F7EFE6'; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.moveTo(lookX - 6.5, lookY - 4.2); ctx.lineTo(lookX - 1.8, lookY - 2.6);
         ctx.moveTo(lookX + 7.2, lookY - 4.2); ctx.lineTo(lookX + 2.6, lookY - 2.6);
         ctx.stroke();
       }
       if (mouth === 'o') {
-        ctx.fillStyle = eyeInk;
+        ctx.fillStyle = '#F7EFE6';
         ctx.beginPath(); ctx.ellipse(lookX + 0.4, lookY + 5.2, 2.1, 2.4, 0, 0, Math.PI * 2); ctx.fill();
       } else if (mouth === 'flat') {
-        ctx.fillStyle = eyeInk;
+        ctx.fillStyle = '#F7EFE6';
         ctx.fillRect(lookX - 2.5, lookY + 4.8, 6, 1.6);
       }
 
@@ -1759,32 +1572,10 @@
       }
       ctx.restore();
     }
-    if (chapterBanner && clearAnim <= 0) {
-      const elapsed = chapterBanner.max - chapterBanner.t;
-      const alpha = Math.min(1, elapsed / 0.28, chapterBanner.t / 0.45);
-      const slideY = elapsed < 0.28 ? (1 - elapsed / 0.28) * -10 : 0;
-      ctx.save();
-      ctx.translate(W / 2, 34 + slideY);
-      ctx.globalAlpha = Math.max(0, alpha);
-      const titleTxt = `${chapterBanner.chapter}  ·  ${chapterBanner.label.toUpperCase()}`;
-      const bw = Math.max(230, Math.max(titleTxt.length * 8.2, chapterBanner.story.length * 6.5) + 42);
-      ctx.shadowColor = 'rgba(0,0,0,0.16)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 5;
-      ctx.fillStyle = th.dark ? '#282D42' : '#FFF9F2';
-      ctx.strokeStyle = chapterBanner.accent; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.roundRect(-bw / 2, -20, bw, 42, 999); ctx.fill(); ctx.stroke();
-      ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-      ctx.fillStyle = chapterBanner.accent;
-      ctx.font = '900 11px ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(titleTxt, 0, -6);
-      ctx.fillStyle = th.inkSoft;
-      ctx.font = '700 10px ui-sans-serif, system-ui, sans-serif';
-      ctx.fillText(chapterBanner.story, 0, 9);
-      ctx.restore();
-    }
     if (irisIn > 0) {
       ctx.save();
       ctx.globalAlpha = Math.min(1, irisIn / 0.28) * 0.55;
-      ctx.fillStyle = th.skyBot;
+      ctx.fillStyle = '#EFE4D6';
       ctx.fillRect(0, 0, W, H);
       ctx.restore();
     }
