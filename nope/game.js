@@ -73,13 +73,21 @@
   const canvas = document.getElementById('game');
   const ctx = canvas.getContext('2d');
 
-  // --- Audio Synth ---
-  let ac = null, muted = false;
+  // --- Audio Synth (100% procedural Web Audio, respects Mute) ---
+  let ac = null, muted = false, noiseBuf = null;
   function ensureAc() {
     if (muted) return null;
     if (!ac) { const C = window.AudioContext || window.webkitAudioContext; if (C) ac = new C(); }
     if (ac && ac.state === 'suspended') ac.resume().catch(() => {});
     return ac;
+  }
+  function getNoiseBuf(a) {
+    if (noiseBuf) return noiseBuf;
+    const len = Math.floor(a.sampleRate * 0.12);
+    noiseBuf = a.createBuffer(1, len, a.sampleRate);
+    const ch = noiseBuf.getChannelData(0);
+    for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+    return noiseBuf;
   }
   function beep(f, d = 0.08, t = 'square', v = 0.05, ef = null, dl = 0) {
     const a = ensureAc(); if (!a) return;
@@ -90,7 +98,61 @@
     g.gain.exponentialRampToValueAtTime(0.0001, now + d);
     o.connect(g); g.connect(a.destination); o.start(now); o.stop(now + d + 0.02);
   }
-  const sfxJump = () => beep(240, 0.09, 'triangle', 0.06, 460);
+  function noisePuff(freq = 900, d = 0.035, v = 0.025, q = 2.2, dl = 0) {
+    const a = ensureAc(); if (!a) return;
+    const now = a.currentTime + dl;
+    const src = a.createBufferSource(); src.buffer = getNoiseBuf(a);
+    const flt = a.createBiquadFilter(); flt.type = 'bandpass';
+    flt.frequency.setValueAtTime(freq, now); flt.Q.setValueAtTime(q, now);
+    const g = a.createGain();
+    g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(v, now + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + d);
+    src.connect(flt); flt.connect(g); g.connect(a.destination);
+    src.start(now); src.stop(now + d + 0.015);
+  }
+  const sfxStep = (alt) => {
+    const base = (alt ? 182 : 148) + (Math.random() - 0.5) * 18;
+    beep(base, 0.042, 'triangle', 0.032, 72);
+    noisePuff(alt ? 1050 : 860, 0.028, 0.018, 2.5);
+  };
+  const sfxJump = (isSuper = false) => {
+    if (isSuper) {
+      beep(220, 0.16, 'triangle', 0.065, 720);
+      beep(420, 0.12, 'sine', 0.038, 860, 0.03);
+    } else {
+      beep(240, 0.095, 'triangle', 0.058, 490);
+      noisePuff(680, 0.03, 0.016, 1.8);
+    }
+  };
+  const sfxLand = (soft = false) => {
+    const vol = soft ? 0.028 : 0.048;
+    beep(soft ? 120 : 138, 0.065, 'triangle', vol, 54);
+    noisePuff(520, 0.04, vol * 0.45, 1.6);
+  };
+  const sfxClone = () => {
+    beep(420, 0.07, 'triangle', 0.05, 650);
+    beep(650, 0.09, 'sine', 0.036, 480, 0.055);
+  };
+  const sfxFootTap = () => {
+    beep(290 + Math.random() * 25, 0.03, 'triangle', 0.022, 130);
+    noisePuff(1350, 0.02, 0.012, 3.2);
+  };
+  const sfxWave = () => {
+    beep(523.25, 0.07, 'sine', 0.032, 587.33);
+    beep(659.25, 0.1, 'sine', 0.032, 739.99, 0.085);
+  };
+  const sfxScratch = () => {
+    beep(360, 0.14, 'triangle', 0.024, 520);
+    noisePuff(1800, 0.032, 0.014, 4.0, 0.16);
+    noisePuff(2000, 0.032, 0.014, 4.0, 0.27);
+    noisePuff(1700, 0.032, 0.012, 4.0, 0.38);
+  };
+  const sfxDiscoBeat = (step) => {
+    const notes = [261.63, 329.63, 392.0, 329.63];
+    const f = notes[step % notes.length];
+    beep(f, 0.09, 'triangle', 0.024, f * 0.94);
+    if (step % 2 === 0) noisePuff(1500, 0.022, 0.009, 3.5);
+  };
   const sfxClick = () => beep(640, 0.05, 'triangle', 0.05);
   const sfxDie = () => { beep(190, 0.14, 'sawtooth', 0.08, 65); beep(110, 0.18, 'square', 0.05, 42, 0.06); haptic(40); };
   const sfxWin = () => { [392, 523.25, 659.25, 783.99].forEach((f, i) => beep(f, 0.18, 'triangle', 0.07, null, i * 0.06)); haptic([15, 25, 30]); };
@@ -118,6 +180,7 @@
   let fakeCardOpen = false, particles = [];
   let quip = { text: '', x: 0, y: 0, life: 0 };
   let idleTime = 0, levelDeaths = 0, otaToastTimer = null;
+  let stepTimer = 0, stepAlt = false, lastGag = -1, tapCooldown = 0, discoTimer = 0, discoStep = 0, spawnedLanded = false;
 
   const p = { x: 80, y: 360, vx: 0, vy: 0, w: PW, h: PH, grounded: false, coyote: 0, jumpBuf: 0, facing: 1, squash: 0, dead: false };
   const keys = { L: false, R: false, J: false, JPressed: false };
@@ -284,6 +347,7 @@
     redBtn = lv.redButton ? { ...lv.redButton, spots: lv.redButton.spots ? lv.redButton.spots.map((sp) => ({ ...sp })) : null } : null;
     dragPlate = lv.dragPlate ? { ...lv.dragPlate } : null;
     clones = []; roomShrink = 0; roomTilt = 0; eyeAlert = 0; idleTime = 0;
+    stepTimer = 0; stepAlt = false; lastGag = -1; tapCooldown = 0; discoTimer = 0; discoStep = 0; spawnedLanded = false;
     draggingPlate = false; deathFreeze = 0; particles = [];
 
     p.x = lv.spawn.x; p.y = lv.spawn.y; p.vx = 0; p.vy = 0;
@@ -332,7 +396,7 @@
     if (clones.length > 2) clones.shift();
     burst(p.x + PW / 2, p.y + PH / 2, '#4A8C9B', 14, 150);
     p.x = lv.spawn.x; p.y = lv.spawn.y; p.vx = 0; p.vy = 0;
-    sfxClick();
+    sfxClone();
     if (plates.length && onPlate === -1) {
       say('copy dropped! try leaving it on something blue.');
     } else if (platePressed()) {
@@ -437,10 +501,28 @@
 
     const lv = LEVELS[levelIdx];
     const movingInput = keys.L || keys.R || keys.J;
-    if (!movingInput) {
+    if (!movingInput && p.grounded) {
       idleTime += dt;
       if (idleTime > 5 && idleTime < 5.05) say('take your time, i’m paid hourly.');
-    } else idleTime = 0;
+      if (idleTime > 2.0) {
+        const gag = Math.floor((idleTime - 2.0) / 3.2) % 4;
+        if (gag !== lastGag) {
+          lastGag = gag;
+          tapCooldown = 0; discoTimer = 0; discoStep = 0;
+          if (gag === 1) sfxWave();
+          else if (gag === 2) sfxScratch();
+        }
+        if (gag === 0) {
+          tapCooldown -= dt;
+          if (tapCooldown <= 0) { sfxFootTap(); tapCooldown = 0.48; }
+        } else if (gag === 3) {
+          discoTimer -= dt;
+          if (discoTimer <= 0) { sfxDiscoBeat(discoStep++); discoTimer = 0.285; }
+        }
+      }
+    } else {
+      idleTime = 0; lastGag = -1; tapCooldown = 0; discoTimer = 0; discoStep = 0;
+    }
 
     if (hasTilt(lv)) {
       const tiltGain = lv.tiltStrength || 0.00028;
@@ -487,7 +569,7 @@
     const jumpPow = hasSuperJump(lv) ? JUMP_VEL * 1.48 : JUMP_VEL;
     if (p.jumpBuf > 0 && p.coyote > 0) {
       p.vy = jumpPow * gravDir; p.grounded = false; p.coyote = 0; p.jumpBuf = 0; p.squash = -0.24;
-      sfxJump();
+      sfxJump(hasSuperJump(lv));
       burst(p.x + p.w / 2, gravDir === 1 ? p.y + p.h : p.y, '#D4A359', 5, 80);
       if (hasShrink(lv)) {
         roomShrink = Math.min(280, roomShrink + (lv.shrinkStep || 42));
@@ -508,7 +590,9 @@
       if (aabb(p, s)) { if (p.vx > 0) p.x = s.x - p.w; else if (p.vx < 0) p.x = s.x + s.w; }
     }
 
-    const prevG = p.grounded; p.grounded = false; p.y += p.vy * dt;
+    const prevG = p.grounded;
+    const landVel = Math.abs(p.vy);
+    p.grounded = false; p.y += p.vy * dt;
     for (const s of cols) {
       if (aabb(p, s)) {
         if (gravDir === 1) {
@@ -519,6 +603,18 @@
           else if (p.vy > 0) { p.y = s.y - p.h; p.vy = 0; }
         }
       }
+    }
+    if (!prevG && p.grounded) {
+      if (spawnedLanded) sfxLand(landVel < 260);
+      spawnedLanded = true;
+    }
+
+    // Footstep SFX synced to the run cycle (~0.21s per step)
+    if (p.grounded && Math.abs(p.vx) > 20) {
+      stepTimer -= dt;
+      if (stepTimer <= 0) { sfxStep(stepAlt); stepAlt = !stepAlt; stepTimer = 0.21; }
+    } else {
+      stepTimer = 0.06;
     }
 
     if (p.y > H + 60 || p.y < -80) { kill('gravity wins.'); return; }
