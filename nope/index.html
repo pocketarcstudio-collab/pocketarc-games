@@ -81,7 +81,7 @@
       <p class="title-desc">
         Every chamber breaks a <strong>different rule</strong> — mute the audio, stack your mistakes, toggle the switches, drag the title, clone yourself with <code>R</code>, or paint your own floor.
       </p>
-      <button id="btnPlay" class="btn-ui btn-brass btn-lg">PLAY (12)</button>
+      <button id="btnPlay" class="btn-ui btn-brass btn-lg">PLAY (25)</button>
       <div class="title-foot">← / → · Space / ↑ Jump · M Mute · R Reset / Clone</div>
     </div>
 
@@ -92,7 +92,14 @@
         <div class="win-title">YOU OUTSMARTED ME.</div>
         <div id="winStats" class="win-stats">Deaths: 0</div>
         <div id="winRank" class="win-rank">QA Menace</div>
-        <button id="btnPlayAgain" class="btn-ui btn-brass btn-md">PLAY AGAIN</button>
+        <p class="win-feedback">
+          Want us to add more levels? <strong>Rate NOPE.</strong> and share your feedback — new chambers arrive over the air!
+        </p>
+        <div class="win-actions">
+          <a id="btnRate" class="btn-ui btn-brass btn-md" href="https://play.google.com/store/apps/details?id=com.pocketarcstudio.nope" target="_blank" rel="noopener noreferrer">★ RATE GAME</a>
+          <a id="btnFeedback" class="btn-ui btn-md" href="mailto:pocketarcstudio@gmail.com?subject=NOPE.%20Feedback%20%26%20More%20Levels">SHARE FEEDBACK</a>
+        </div>
+        <button id="btnPlayAgain" class="btn-ui btn-sm-link">Play again from 01</button>
       </div>
     </div>
 
@@ -100,12 +107,12 @@
     <div id="levelsModal" class="overlay dim hidden">
       <div class="modal-card">
         <div class="modal-head">
-          <span id="levelsHeader" class="modal-eyebrow">12 CHAMBERS</span>
+          <span id="levelsHeader" class="modal-eyebrow">25 CHAMBERS</span>
           <button id="btnCloseLevels" class="btn-ui">✕</button>
         </div>
         <div id="levelsGrid" class="levels-grid"></div>
         <div class="ota-meta">
-          <span id="otaStatus">Pack v1 · Local</span>
+          <span id="otaStatus">Pack v2 · Local</span>
           <button id="btnCheckUpdates" class="btn-ui" style="padding:3px 9px;font-size:11px;">Check for levels</button>
         </div>
       </div>

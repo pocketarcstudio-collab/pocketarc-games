@@ -152,9 +152,12 @@ code { padding: 1px 5px; border-radius: 5px; background: #E6D7C7; color: #2B2D42
 .lvl-card:hover { border-color: #D4A359; }
 .lvl-card.active { border-color: #C8553D; background: rgba(200,85,61,0.12); }
 .lvl-card.done { border-color: rgba(79,138,107,0.45); background: #F7EFE6; }
+.lvl-card.locked { opacity: 0.52; background: #EFE4D8; border-color: #D8C8B6; cursor: not-allowed; }
+.lvl-card.locked:hover { border-color: #D8C8B6; }
 .lvl-card-num { font-size: 12px; font-weight: 900; color: #2B2D42; }
 .lvl-card.active .lvl-card-num { color: #C8553D; }
 .lvl-card.done .lvl-card-num { color: #4F8A6B; }
+.lvl-card.locked .lvl-card-num { color: #8A7E74; }
 .lvl-card-name { font-size: 11px; color: #6E655D; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .ota-meta {
@@ -164,7 +167,16 @@ code { padding: 1px 5px; border-radius: 5px; background: #E6D7C7; color: #2B2D42
 }
 .win-title { font-size: 28px; font-weight: 900; color: #2B2D42; margin: 6px 0 8px; }
 .win-stats { font-size: 14px; font-family: ui-monospace, monospace; font-weight: 700; color: #C8553D; margin-bottom: 4px; }
-.win-rank { font-size: 12px; font-weight: 800; color: #4F8A6B; text-transform: uppercase; letter-spacing: 0.16em; margin-bottom: 20px; }
+.win-rank { font-size: 12px; font-weight: 800; color: #4F8A6B; text-transform: uppercase; letter-spacing: 0.16em; margin-bottom: 14px; }
+.win-feedback { font-size: 13px; line-height: 1.5; color: #5C534C; margin: 0 0 18px; }
+.win-feedback strong { color: #2B2D42; }
+.win-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 12px; }
+.win-actions a { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.btn-sm-link {
+  background: transparent; border: none; color: #7C7167; font-size: 12px;
+  font-weight: 700; text-decoration: underline; cursor: pointer; padding: 4px 8px;
+}
+.btn-sm-link:hover { color: #2B2D42; }
 
 /* Footer Strip */
 .footer-strip {
@@ -179,5 +191,6 @@ code { padding: 1px 5px; border-radius: 5px; background: #E6D7C7; color: #2B2D42
 }
 .lvl-dot.active { border-color: #C8553D; color: #FFF9F2; background: #C8553D; }
 .lvl-dot.done:not(.active) { border-color: #4F8A6B; color: #4F8A6B; background: rgba(79,138,107,0.1); }
+.lvl-dot.locked { opacity: 0.45; background: #EAE0D5; color: #8A7E74; cursor: not-allowed; }
 .footer-note { font-size: 12px; font-family: ui-monospace, monospace; color: #7C7167; flex-shrink: 0; }
 @media (max-width: 720px) { .footer-note { display: none; } }

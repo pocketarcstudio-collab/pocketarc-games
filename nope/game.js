@@ -10,7 +10,7 @@
   const JUMP_BUF = 0.12;
 
   // --- OTA Level Pack Configuration ---
-  const ENGINE_VERSION = 1;
+  const ENGINE_VERSION = 2;
   const REMOTE_LEVELS_URL = 'https://pocketarcstudio-collab.github.io/pocketarc-games/nope/levels.json';
   const PACK_CACHE_KEY = 'pocketarc_nope_pack_v1';
   const SAVE_KEY = 'pocketarc_nope_save_v1';
@@ -20,7 +20,7 @@
   ]);
 
   // Bundled offline fallback (identical to www/levels.json)
-  const DEFAULT_PACK = {"schemaVersion":1,"packVersion":1,"updatedAt":"2027-01-01","minEngineVersion":1,"levels":[{"id":"lv_01","minEngineVersion":1,"name":"01 · SHHH...","sys":"walking makes noise. that eye hears everything. know any way to stay quiet?","hint":"Tap the Mute button (🔊) at the top (or press M) so the Eye cannot hear you!","mode":"soundSensor","spawn":{"x":80,"y":360},"door":{"x":790,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120}],"spikes":[],"eye":{"x":470,"y":235,"radius":220}},{"id":"lv_02","minEngineVersion":1,"name":"02 · STACK YOUR MISTAKES","sys":"that ledge is way too high for one jump... maybe your past tries can help?","hint":"Hit the spike twice — your fallen selves stack into stairs right beside the wall!","mode":"corpseLadder","spawn":{"x":92,"y":360},"door":{"x":792,"y":214},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":640,"y":272,"w":260,"h":128}],"spikes":[{"x":500,"y":362,"w":32,"h":28}]},{"id":"lv_03","minEngineVersion":1,"name":"03 · SYSTEM.CFG","sys":"turn SPIKES off to pass the tunnel — wait, what happened to the bridge?","hint":"Uncheck SPIKES to slip under the spikes, stop before the gap, then turn SPIKES back ON to rebuild the bridge!","mode":"cfgBox","altLabel":"TUNNEL FLOOR","spawn":{"x":78,"y":360},"door":{"x":792,"y":332},"solids":[{"x":0,"y":390,"w":205,"h":120},{"x":205,"y":390,"w":225,"h":120,"toggleableFloor":true},{"x":220,"y":278,"w":170,"h":58},{"x":430,"y":390,"w":260,"h":28,"requiresSpikes":true},{"x":690,"y":390,"w":210,"h":120}],"spikes":[{"x":242,"y":362,"w":34,"h":28},{"x":294,"y":362,"w":34,"h":28},{"x":346,"y":362,"w":34,"h":28},{"x":544,"y":362,"w":34,"h":28}]},{"id":"lv_04","minEngineVersion":1,"name":"04 · DRAG THE TITLE","sys":"that gap is way wider than the sign. good thing you can ride it like a raft!","hint":"Drop the sign in front of the gap, hop on, then drag it sideways (while standing on it!) past the spike!","mode":"dragTitle","spawn":{"x":80,"y":360},"door":{"x":794,"y":332},"solids":[{"x":0,"y":390,"w":225,"h":120},{"x":675,"y":390,"w":225,"h":120}],"spikes":[{"x":435,"y":270,"w":32,"h":28,"inverted":true},{"x":695,"y":362,"w":32,"h":28}],"dragPlate":{"x":325,"y":120,"w":205,"h":36,"label":"04 · DRAG & RIDE ME"}},{"id":"lv_05","minEngineVersion":1,"name":"05 · SUPER JUMP","sys":"your jump got way stronger. try three light taps under the spiky ceiling.","hint":"Give Jump tiny quick taps (don’t hold!) to chain three short hops between floor and ceiling spikes.","mode":"superJump","spawn":{"x":66,"y":360},"door":{"x":804,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":180,"y":0,"w":540,"h":222}],"spikes":[{"x":240,"y":362,"w":32,"h":28},{"x":425,"y":362,"w":32,"h":28},{"x":610,"y":362,"w":32,"h":28},{"x":230,"y":222,"w":32,"h":28,"inverted":true},{"x":350,"y":222,"w":32,"h":28,"inverted":true},{"x":470,"y":222,"w":32,"h":28,"inverted":true},{"x":590,"y":222,"w":32,"h":28,"inverted":true}]},{"id":"lv_06","minEngineVersion":1,"name":"06 · TILTED ROOM","sys":"walking right tilts the whole floor downhill — and watch the gap in the middle.","hint":"Control your slide while fighting the lean, jump the gap and all three spikes!","mode":"tiltRoom","spawn":{"x":74,"y":360},"door":{"x":794,"y":332},"solids":[{"x":0,"y":390,"w":430,"h":120},{"x":525,"y":390,"w":375,"h":120}],"spikes":[{"x":245,"y":362,"w":32,"h":28},{"x":375,"y":362,"w":32,"h":28},{"x":650,"y":362,"w":32,"h":28}]},{"id":"lv_07","minEngineVersion":1,"name":"07 · PRESS R TO CLONE","sys":"one gate, TWO blue plates. guess one person isn’t enough...","hint":"Press R (or CLONE) on Plate 1, jump the spike, press R on Plate 2, then walk right out!","mode":"cloneR","spawn":{"x":74,"y":360},"door":{"x":796,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":660,"y":245,"w":28,"h":145,"isGate":true}],"plates":[{"x":205,"y":380,"w":62,"h":12},{"x":455,"y":380,"w":62,"h":12}],"spikes":[{"x":332,"y":362,"w":32,"h":28},{"x":560,"y":362,"w":32,"h":28}]},{"id":"lv_08","minEngineVersion":1,"name":"08 · PAINT YOUR FLOOR","sys":"the floor is gone AND spikes are floating in the gap. keep moving that hand!","hint":"Sweep your mouse or finger under your feet across the gap and jump cleanly over both floating spikes.","mode":"cursorFloor","spawn":{"x":72,"y":360},"door":{"x":796,"y":332},"solids":[{"x":0,"y":390,"w":185,"h":120},{"x":715,"y":390,"w":185,"h":120}],"spikes":[{"x":345,"y":362,"w":32,"h":28},{"x":540,"y":362,"w":32,"h":28}]},{"id":"lv_09","minEngineVersion":1,"name":"09 · FAKE VICTORY","sys":"congrats, you won! (also that eye is awake and there are spikes behind this card.)","hint":"1) Mute (M) to silence the Eye  2) Drag the \"YOU WON!\" card away  3) Jump both spikes to the real door!","mode":"fakeCard","spawn":{"x":74,"y":360},"door":{"x":796,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120}],"eye":{"x":470,"y":230,"radius":225},"spikes":[{"x":330,"y":362,"w":32,"h":28},{"x":560,"y":362,"w":32,"h":28}]},{"id":"lv_10","minEngineVersion":1,"name":"10 · DO NOT PRESS","sys":"okay fine, press the red button 4 times — if you can catch it!","hint":"The red button moves after every hit! Press it 4 times (quietly near the Eye!) to drop the exit gate.","mode":"redBtn","spawn":{"x":74,"y":360},"door":{"x":798,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":480,"y":322,"w":120,"h":20},{"x":710,"y":245,"w":28,"h":145,"isGate":true}],"eye":{"x":345,"y":230,"radius":200},"redButton":{"x":240,"y":368,"w":58,"h":22,"count":0,"needed":4,"cd":0,"spots":[{"x":240,"y":368},{"x":590,"y":368},{"x":511,"y":300},{"x":315,"y":368}]},"spikes":[{"x":400,"y":362,"w":32,"h":28}]},{"id":"lv_11","minEngineVersion":1,"name":"11 · SHRINKING ROOM","sys":"every jump squeezes the room tighter — three spikes and a raised exit. waste nothing!","hint":"Clear all 3 spikes and hop onto the raised ledge in as few jumps as possible before the walls close in!","mode":"shrinkRoom","spawn":{"x":96,"y":360},"door":{"x":758,"y":280},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":695,"y":338,"w":145,"h":60}],"spikes":[{"x":245,"y":362,"w":32,"h":28},{"x":425,"y":362,"w":32,"h":28},{"x":600,"y":362,"w":32,"h":28}]},{"id":"lv_12","minEngineVersion":1,"name":"12 · FINAL ESCAPE","sys":"the final test: quiet the eye, leave a clone, flip the switches, and cross the chasm!","hint":"1) Mute (M)  2) Press R on the blue plate  3) Turn SPIKES OFF through the tunnel  4) Turn SPIKES back ON to rebuild the bridge & hop out!","mode":"finale","altLabel":"GRAVITY = DOWN","spawn":{"x":64,"y":360},"door":{"x":806,"y":332},"solids":[{"x":0,"y":390,"w":560,"h":120},{"x":315,"y":245,"w":24,"h":145,"isGate":true},{"x":365,"y":278,"w":155,"h":58},{"x":560,"y":390,"w":195,"h":28,"requiresSpikes":true},{"x":755,"y":390,"w":145,"h":120}],"plates":[{"x":175,"y":380,"w":62,"h":12}],"eye":{"x":490,"y":225,"radius":220},"spikes":[{"x":385,"y":362,"w":32,"h":28},{"x":435,"y":362,"w":32,"h":28},{"x":485,"y":362,"w":32,"h":28},{"x":640,"y":362,"w":32,"h":28}]}]};
+  const DEFAULT_PACK = {"schemaVersion":1,"packVersion":2,"updatedAt":"2027-01-01","minEngineVersion":1,"levels":[{"id":"lv_01","minEngineVersion":1,"name":"01 · SHHH...","sys":"walking makes noise. that eye hears everything. know any way to stay quiet?","hint":"Tap the Mute button (🔊) at the top (or press M) so the Eye cannot hear you!","mode":"soundSensor","spawn":{"x":80,"y":360},"door":{"x":790,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120}],"spikes":[],"eye":{"x":470,"y":235,"radius":220}},{"id":"lv_02","minEngineVersion":1,"name":"02 · STACK YOUR MISTAKES","sys":"that ledge is way too high for one jump... maybe your past tries can help?","hint":"Hit the spike twice — your fallen selves stack into stairs right beside the wall!","mode":"corpseLadder","spawn":{"x":92,"y":360},"door":{"x":792,"y":214},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":640,"y":272,"w":260,"h":128}],"spikes":[{"x":500,"y":362,"w":32,"h":28}]},{"id":"lv_03","minEngineVersion":1,"name":"03 · SYSTEM.CFG","sys":"turn SPIKES off to pass the tunnel — wait, what happened to the bridge?","hint":"Uncheck SPIKES to slip under the spikes, stop before the gap, then turn SPIKES back ON to rebuild the bridge!","mode":"cfgBox","altLabel":"TUNNEL FLOOR","spawn":{"x":78,"y":360},"door":{"x":792,"y":332},"solids":[{"x":0,"y":390,"w":205,"h":120},{"x":205,"y":390,"w":225,"h":120,"toggleableFloor":true},{"x":220,"y":278,"w":170,"h":58},{"x":430,"y":390,"w":260,"h":28,"requiresSpikes":true},{"x":690,"y":390,"w":210,"h":120}],"spikes":[{"x":242,"y":362,"w":34,"h":28},{"x":294,"y":362,"w":34,"h":28},{"x":346,"y":362,"w":34,"h":28},{"x":544,"y":362,"w":34,"h":28}]},{"id":"lv_04","minEngineVersion":1,"name":"04 · DRAG THE TITLE","sys":"that gap is way wider than the sign. good thing you can ride it like a raft!","hint":"Drop the sign in front of the gap, hop on, then drag it sideways (while standing on it!) past the spike!","mode":"dragTitle","spawn":{"x":80,"y":360},"door":{"x":794,"y":332},"solids":[{"x":0,"y":390,"w":225,"h":120},{"x":675,"y":390,"w":225,"h":120}],"spikes":[{"x":435,"y":270,"w":32,"h":28,"inverted":true},{"x":695,"y":362,"w":32,"h":28}],"dragPlate":{"x":325,"y":120,"w":205,"h":36,"label":"04 · DRAG & RIDE ME"}},{"id":"lv_05","minEngineVersion":1,"name":"05 · SUPER JUMP","sys":"your jump got way stronger. try three light taps under the spiky ceiling.","hint":"Give Jump tiny quick taps (don’t hold!) to chain three short hops between floor and ceiling spikes.","mode":"superJump","spawn":{"x":66,"y":360},"door":{"x":804,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":180,"y":0,"w":540,"h":222}],"spikes":[{"x":240,"y":362,"w":32,"h":28},{"x":425,"y":362,"w":32,"h":28},{"x":610,"y":362,"w":32,"h":28},{"x":230,"y":222,"w":32,"h":28,"inverted":true},{"x":350,"y":222,"w":32,"h":28,"inverted":true},{"x":470,"y":222,"w":32,"h":28,"inverted":true},{"x":590,"y":222,"w":32,"h":28,"inverted":true}]},{"id":"lv_06","minEngineVersion":1,"name":"06 · TILTED ROOM","sys":"walking right tilts the whole floor downhill — and watch the gap in the middle.","hint":"Control your slide while fighting the lean, jump the gap and all three spikes!","mode":"tiltRoom","spawn":{"x":74,"y":360},"door":{"x":794,"y":332},"solids":[{"x":0,"y":390,"w":430,"h":120},{"x":525,"y":390,"w":375,"h":120}],"spikes":[{"x":245,"y":362,"w":32,"h":28},{"x":375,"y":362,"w":32,"h":28},{"x":650,"y":362,"w":32,"h":28}]},{"id":"lv_07","minEngineVersion":1,"name":"07 · PRESS R TO CLONE","sys":"one gate, TWO blue plates. guess one person isn’t enough...","hint":"Press R (or CLONE) on Plate 1, jump the spike, press R on Plate 2, then walk right out!","mode":"cloneR","spawn":{"x":74,"y":360},"door":{"x":796,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":660,"y":245,"w":28,"h":145,"isGate":true}],"plates":[{"x":205,"y":380,"w":62,"h":12},{"x":455,"y":380,"w":62,"h":12}],"spikes":[{"x":332,"y":362,"w":32,"h":28},{"x":560,"y":362,"w":32,"h":28}]},{"id":"lv_08","minEngineVersion":1,"name":"08 · PAINT YOUR FLOOR","sys":"the floor is gone AND spikes are floating in the gap. keep moving that hand!","hint":"Sweep your mouse or finger under your feet across the gap and jump cleanly over both floating spikes.","mode":"cursorFloor","spawn":{"x":72,"y":360},"door":{"x":796,"y":332},"solids":[{"x":0,"y":390,"w":185,"h":120},{"x":715,"y":390,"w":185,"h":120}],"spikes":[{"x":345,"y":362,"w":32,"h":28},{"x":540,"y":362,"w":32,"h":28}]},{"id":"lv_09","minEngineVersion":1,"name":"09 · FAKE VICTORY","sys":"congrats, you won! (also that eye is awake and there are spikes behind this card.)","hint":"1) Mute (M) to silence the Eye  2) Drag the \"YOU WON!\" card away  3) Jump both spikes to the real door!","mode":"fakeCard","spawn":{"x":74,"y":360},"door":{"x":796,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120}],"eye":{"x":470,"y":230,"radius":225},"spikes":[{"x":330,"y":362,"w":32,"h":28},{"x":560,"y":362,"w":32,"h":28}]},{"id":"lv_10","minEngineVersion":1,"name":"10 · DO NOT PRESS","sys":"okay fine, press the red button 4 times — if you can catch it!","hint":"The red button moves after every hit! Press it 4 times (quietly near the Eye!) to drop the exit gate.","mode":"redBtn","spawn":{"x":74,"y":360},"door":{"x":798,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":480,"y":322,"w":120,"h":20},{"x":710,"y":245,"w":28,"h":145,"isGate":true}],"eye":{"x":345,"y":230,"radius":200},"redButton":{"x":240,"y":368,"w":58,"h":22,"count":0,"needed":4,"cd":0,"spots":[{"x":240,"y":368},{"x":590,"y":368},{"x":511,"y":300},{"x":315,"y":368}]},"spikes":[{"x":400,"y":362,"w":32,"h":28}]},{"id":"lv_11","minEngineVersion":1,"name":"11 · SHRINKING ROOM","sys":"every jump squeezes the room tighter — three spikes and a raised exit. waste nothing!","hint":"Clear all 3 spikes and hop onto the raised ledge in as few jumps as possible before the walls close in!","mode":"shrinkRoom","spawn":{"x":96,"y":360},"door":{"x":758,"y":280},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":695,"y":338,"w":145,"h":60}],"spikes":[{"x":245,"y":362,"w":32,"h":28},{"x":425,"y":362,"w":32,"h":28},{"x":600,"y":362,"w":32,"h":28}]},{"id":"lv_12","minEngineVersion":1,"name":"12 · MIDTERM EXAM","sys":"halfway there! quiet the eye, leave a clone, flip the switches, and cross the chasm!","hint":"1) Mute (M)  2) Press R on the blue plate  3) Turn SPIKES OFF through the tunnel  4) Turn SPIKES back ON to rebuild the bridge & hop out!","mode":"finale","altLabel":"GRAVITY = DOWN","spawn":{"x":64,"y":360},"door":{"x":806,"y":332},"solids":[{"x":0,"y":390,"w":560,"h":120},{"x":315,"y":245,"w":24,"h":145,"isGate":true},{"x":365,"y":278,"w":155,"h":58},{"x":560,"y":390,"w":195,"h":28,"requiresSpikes":true},{"x":755,"y":390,"w":145,"h":120}],"plates":[{"x":175,"y":380,"w":62,"h":12}],"eye":{"x":490,"y":225,"radius":220},"spikes":[{"x":385,"y":362,"w":32,"h":28},{"x":435,"y":362,"w":32,"h":28},{"x":485,"y":362,"w":32,"h":28},{"x":640,"y":362,"w":32,"h":28}]},{"id":"lv_13","minEngineVersion":2,"name":"13 · DOUBLE SHHH","sys":"two eyes, three spikes. muting once is still cheaper than dying twice.","hint":"Mute the sound (M) so neither Eye can hear you, then jump cleanly over all three spikes.","mode":"soundSensor","spawn":{"x":64,"y":360},"door":{"x":804,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120}],"eyes":[{"x":300,"y":235,"radius":205},{"x":605,"y":235,"radius":205}],"spikes":[{"x":240,"y":362,"w":32,"h":28},{"x":435,"y":362,"w":32,"h":28},{"x":635,"y":362,"w":32,"h":28}]},{"id":"lv_14","minEngineVersion":2,"name":"14 · TALLER MISTAKES","sys":"that wall got way taller. build a four-step staircase out of yourself!","hint":"Hit the spikes four times to stack a full staircase beside the wall, then jump up and climb out.","mode":"corpseLadder","minCorpses":4,"corpseSlots":[{"x":558,"y":360},{"x":586,"y":330},{"x":614,"y":300},{"x":642,"y":270}],"spawn":{"x":64,"y":360},"door":{"x":794,"y":144},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":670,"y":202,"w":230,"h":198}],"spikes":[{"x":315,"y":362,"w":32,"h":28},{"x":455,"y":362,"w":32,"h":28}]},{"id":"lv_15","minEngineVersion":2,"name":"15 · SWITCH & RUN","sys":"mute the eye, turn spikes off through the tunnel, then turn them back on to bridge the wide gap!","hint":"1) Mute (M)  2) Turn SPIKES OFF under the low ceiling  3) Stop at the ledge, flip SPIKES ON  4) Jump both bridge spikes!","mode":"cfgBox","altLabel":"TUNNEL FLOOR","spawn":{"x":60,"y":360},"door":{"x":804,"y":332},"solids":[{"x":0,"y":390,"w":165,"h":120},{"x":165,"y":390,"w":215,"h":120,"toggleableFloor":true},{"x":180,"y":278,"w":175,"h":58},{"x":380,"y":390,"w":345,"h":28,"requiresSpikes":true},{"x":725,"y":390,"w":175,"h":120}],"eye":{"x":465,"y":225,"radius":220},"spikes":[{"x":195,"y":362,"w":32,"h":28},{"x":250,"y":362,"w":32,"h":28},{"x":305,"y":362,"w":32,"h":28},{"x":470,"y":362,"w":32,"h":28},{"x":610,"y":362,"w":32,"h":28}]},{"id":"lv_16","minEngineVersion":2,"name":"16 · RAFT EXPRESS","sys":"smaller sign, wider abyss, and an eye listening right in the middle.","hint":"Mute (M), drop the sign at the ledge, hop on, and carefully weave past the hanging spikes!","mode":"dragTitle","spawn":{"x":66,"y":360},"door":{"x":802,"y":332},"solids":[{"x":0,"y":390,"w":185,"h":120},{"x":715,"y":390,"w":185,"h":120}],"eye":{"x":455,"y":220,"radius":225},"spikes":[{"x":350,"y":272,"w":32,"h":28,"inverted":true},{"x":545,"y":258,"w":32,"h":28,"inverted":true},{"x":730,"y":362,"w":32,"h":28}],"dragPlate":{"x":365,"y":112,"w":160,"h":34,"label":"16 · TINY RAFT"}},{"id":"lv_17","minEngineVersion":2,"name":"17 · THREAD THE NEEDLE","sys":"super jump is still stuck on — and the ceiling spikes moved even lower.","hint":"Mute (M) first, then use ultra-light quick taps on Jump to clear all four floor spikes without touching the ceiling!","mode":"superJump","spawn":{"x":56,"y":360},"door":{"x":814,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":155,"y":0,"w":590,"h":242}],"eye":{"x":450,"y":310,"radius":190},"spikes":[{"x":205,"y":362,"w":32,"h":28},{"x":365,"y":362,"w":32,"h":28},{"x":525,"y":362,"w":32,"h":28},{"x":685,"y":362,"w":32,"h":28},{"x":265,"y":242,"w":32,"h":28,"inverted":true},{"x":425,"y":242,"w":32,"h":28,"inverted":true},{"x":585,"y":242,"w":32,"h":28,"inverted":true},{"x":705,"y":242,"w":32,"h":28,"inverted":true}]},{"id":"lv_18","minEngineVersion":2,"name":"18 · SLIDE & HIDE","sys":"the floor leans harder now, there are two gaps, and an eye is watching the drop.","hint":"Mute (M) first, then tap Left to control your speed while jumping both gaps and spikes!","mode":"tiltRoom","tiltStrength":0.00034,"spawn":{"x":60,"y":360},"door":{"x":808,"y":332},"solids":[{"x":0,"y":390,"w":285,"h":120},{"x":375,"y":390,"w":215,"h":120},{"x":675,"y":390,"w":225,"h":120}],"eye":{"x":485,"y":230,"radius":220},"spikes":[{"x":205,"y":362,"w":32,"h":28},{"x":470,"y":362,"w":32,"h":28},{"x":725,"y":362,"w":32,"h":28}]},{"id":"lv_19","minEngineVersion":2,"name":"19 · TRIPLE SHIFT","sys":"two blue plates, tighter gaps, and an eye watching every jump. leave two clones behind!","hint":"Mute (M), leave a clone (R) on Plate 1, jump the spikes and leave a clone on Plate 2, then run through the open gate!","mode":"cloneR","allowClone":true,"spawn":{"x":48,"y":360},"door":{"x":814,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":690,"y":245,"w":28,"h":145,"isGate":true}],"eye":{"x":430,"y":225,"radius":230},"plates":[{"x":165,"y":380,"w":58,"h":12},{"x":455,"y":380,"w":58,"h":12}],"spikes":[{"x":275,"y":362,"w":32,"h":28},{"x":365,"y":362,"w":32,"h":28},{"x":575,"y":362,"w":32,"h":28}]},{"id":"lv_20","minEngineVersion":2,"name":"20 · BLIND BRUSH","sys":"paint your own floor across the canyon while dodging floating spikes AND the eye.","hint":"Mute (M), sweep your finger or cursor under your feet across the gap, and hop over every floating spike!","mode":"cursorFloor","spawn":{"x":62,"y":360},"door":{"x":804,"y":332},"solids":[{"x":0,"y":390,"w":165,"h":120},{"x":735,"y":390,"w":165,"h":120}],"eye":{"x":465,"y":220,"radius":225},"spikes":[{"x":270,"y":362,"w":32,"h":28},{"x":445,"y":362,"w":32,"h":28},{"x":615,"y":362,"w":32,"h":28},{"x":445,"y":255,"w":32,"h":28,"inverted":true}]},{"id":"lv_21","minEngineVersion":2,"name":"21 · STILL LYING","sys":"a fake win card, a wide-awake eye, and a red button hiding behind it all.","hint":"1) Mute (M)  2) Drag the fake victory card away  3) Hit the jumping red button 3 times to drop the gate!","mode":"fakeCard","spawn":{"x":64,"y":360},"door":{"x":804,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":470,"y":322,"w":110,"h":20},{"x":715,"y":245,"w":28,"h":145,"isGate":true}],"eye":{"x":385,"y":225,"radius":220},"redButton":{"x":225,"y":368,"w":58,"h":22,"count":0,"needed":3,"cd":0,"spots":[{"x":225,"y":368},{"x":496,"y":300},{"x":615,"y":368}]},"spikes":[{"x":355,"y":362,"w":32,"h":28},{"x":565,"y":362,"w":32,"h":28}]},{"id":"lv_22","minEngineVersion":2,"name":"22 · BUTTON HUNT","sys":"five presses, two high ledges, two spikes, and one cranky eye.","hint":"Mute (M), chase the red button through all 5 spots (including both ledges), then slip through the open gate!","mode":"redBtn","spawn":{"x":60,"y":360},"door":{"x":808,"y":332},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":230,"y":322,"w":105,"h":20},{"x":505,"y":322,"w":110,"h":20},{"x":725,"y":245,"w":28,"h":145,"isGate":true}],"eye":{"x":445,"y":225,"radius":235},"redButton":{"x":155,"y":368,"w":58,"h":22,"count":0,"needed":5,"cd":0,"spots":[{"x":155,"y":368},{"x":531,"y":300},{"x":645,"y":368},{"x":253,"y":300},{"x":410,"y":368}]},"spikes":[{"x":345,"y":362,"w":32,"h":28},{"x":580,"y":362,"w":32,"h":28}]},{"id":"lv_23","minEngineVersion":2,"name":"23 · CLAUSTROPHOBIA","sys":"four spikes, raised exit, awake eye, and walls that squeeze with every hop!","hint":"Mute (M) first! Plan crisp jumps over all 4 spikes and hop straight onto the raised exit ledge before the walls close in.","mode":"shrinkRoom","shrinkStep":36,"spawn":{"x":78,"y":360},"door":{"x":766,"y":280},"solids":[{"x":0,"y":390,"w":900,"h":120},{"x":705,"y":338,"w":135,"h":60}],"eye":{"x":455,"y":230,"radius":230},"spikes":[{"x":195,"y":362,"w":32,"h":28},{"x":345,"y":362,"w":32,"h":28},{"x":495,"y":362,"w":32,"h":28},{"x":630,"y":362,"w":32,"h":28}]},{"id":"lv_24","minEngineVersion":2,"name":"24 · THE GAUNTLET","sys":"two plates, an eye, a low spike tunnel, and a bridge tied to the spikes switch.","hint":"1) Mute (M)  2) Leave clones on both blue plates (R)  3) Turn SPIKES OFF under the ceiling  4) Turn SPIKES back ON to rebuild the bridge & jump out!","mode":"finale","altLabel":"TUNNEL FLOOR","spawn":{"x":44,"y":360},"door":{"x":812,"y":332},"solids":[{"x":0,"y":390,"w":545,"h":120},{"x":335,"y":245,"w":24,"h":145,"isGate":true},{"x":380,"y":278,"w":145,"h":58},{"x":545,"y":390,"w":205,"h":28,"requiresSpikes":true},{"x":750,"y":390,"w":150,"h":120}],"plates":[{"x":125,"y":380,"w":54,"h":12},{"x":240,"y":380,"w":54,"h":12}],"eye":{"x":470,"y":225,"radius":235},"spikes":[{"x":395,"y":362,"w":32,"h":28},{"x":440,"y":362,"w":32,"h":28},{"x":485,"y":362,"w":32,"h":28},{"x":635,"y":362,"w":32,"h":28}]},{"id":"lv_25","minEngineVersion":2,"name":"25 · GRAND FINALE","sys":"every trick in the building. silence the eye, clone up, ride the sign, hunt the button, and flip the switch!","hint":"1) Mute (M)  2) Press R on the blue plate  3) Hit red button #1  4) Ride the sign across the gap  5) Flip SPIKES OFF through the tunnel, then ON to cross the bridge & hit button #2!","mode":"finale","altLabel":"GRAVITY = DOWN","spawn":{"x":30,"y":360},"door":{"x":834,"y":332},"solids":[{"x":0,"y":390,"w":225,"h":120},{"x":465,"y":390,"w":190,"h":120},{"x":485,"y":278,"w":150,"h":58},{"x":655,"y":390,"w":140,"h":28,"requiresSpikes":true},{"x":795,"y":390,"w":105,"h":120},{"x":792,"y":245,"w":22,"h":145,"isGate":true}],"plates":[{"x":96,"y":380,"w":54,"h":12}],"redButton":{"x":162,"y":368,"w":58,"h":22,"count":0,"needed":2,"cd":0,"spots":[{"x":162,"y":368},{"x":722,"y":368}]},"dragPlate":{"x":270,"y":150,"w":148,"h":34,"label":"25 · BRIDGE ME"},"eye":{"x":455,"y":225,"radius":245},"spikes":[{"x":496,"y":362,"w":32,"h":28},{"x":542,"y":362,"w":32,"h":28},{"x":588,"y":362,"w":32,"h":28},{"x":676,"y":362,"w":32,"h":28}]}]};
 
   // --- OTA Schema Validator (pure data only — zero remote code execution!) ---
   const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
@@ -109,7 +109,7 @@
   // --- Runtime State ---
   let mode = 'title';
   let levelIdx = 0, time = 0, deathFreeze = 0, shake = 0, flash = 0;
-  let solids = [], spikes = [], door = null, plates = [], eye = null, redBtn = null, dragPlate = null;
+  let solids = [], spikes = [], door = null, plates = [], eye = null, eyes = [], redBtn = null, dragPlate = null;
   let corpses = [], clones = [];
   let cursorWorld = { x: -200, y: -200, active: false };
   let draggingPlate = false, plateOffset = { x: 0, y: 0 };
@@ -152,9 +152,38 @@
     clearTimeout(otaToastTimer);
     otaToastTimer = setTimeout(() => otaToastEl.classList.add('hidden'), 3200);
   }
+  // --- Data-driven mechanic helpers (so OTA levels can mix tricks!) ---
+  const hasSys = (lv) => !!(lv.showSys || lv.mode === 'cfgBox' || lv.mode === 'finale');
+  const hasClone = (lv) => !!(lv.allowClone || lv.mode === 'cloneR' || lv.mode === 'finale');
+  const hasCorpse = (lv) => !!(lv.useCorpseLadder || lv.mode === 'corpseLadder');
+  const hasSuperJump = (lv) => !!(lv.superJump || lv.mode === 'superJump');
+  const hasTilt = (lv) => !!(lv.tilt || lv.mode === 'tiltRoom');
+  const hasCursorFloor = (lv) => !!(lv.cursorFloor || lv.mode === 'cursorFloor');
+  const hasShrink = (lv) => !!(lv.shrink || lv.mode === 'shrinkRoom');
+  const hasFakeCard = (lv) => !!(lv.fakeCard || lv.mode === 'fakeCard');
+  const hasGravToggle = (lv) => !!(lv.gravToggle || lv.mode === 'finale');
+  const isUnlocked = (i) => i === 0 || !!save.clearedIds[LEVELS[i - 1].id] || !!save.clearedIds[LEVELS[i].id];
+  function nextPlayableIdx() {
+    for (let i = 0; i < LEVELS.length; i++) {
+      if (isUnlocked(i) && !save.clearedIds[LEVELS[i].id]) return i;
+    }
+    return 0;
+  }
+  function isGateOpen() {
+    if (!plates.length && !redBtn) return true;
+    const platesOk = !plates.length || platePressed();
+    const btnOk = !redBtn || redBtn.count >= redBtn.needed;
+    return platesOk && btnOk;
+  }
+
   function updateOtaUI() {
-    btnPlay.textContent = `PLAY (${LEVELS.length})`;
-    levelsHeaderEl.textContent = `${LEVELS.length} CHAMBERS`;
+    const clearedCount = LEVELS.filter((lv) => !!save.clearedIds[lv.id]).length;
+    if (clearedCount > 0 && clearedCount < LEVELS.length) {
+      btnPlay.textContent = `CONTINUE (${clearedCount + 1}/${LEVELS.length})`;
+    } else {
+      btnPlay.textContent = `PLAY (${LEVELS.length})`;
+    }
+    levelsHeaderEl.textContent = `${LEVELS.length} CHAMBERS · ${clearedCount} CLEARED`;
     otaStatusEl.textContent = `Pack v${currentPack.packVersion} · ${LEVELS.length} levels · ${otaSource}`;
   }
   const updateMuteUI = () => {
@@ -211,36 +240,54 @@
     lvlStripEl.innerHTML = ''; levelsGridEl.innerHTML = '';
     LEVELS.forEach((lv, i) => {
       const done = !!save.clearedIds[lv.id];
+      const unlocked = isUnlocked(i);
       const dot = document.createElement('button');
-      dot.className = 'lvl-dot' + (i === levelIdx ? ' active' : '') + (done ? ' done' : '');
-      dot.textContent = String(i + 1).padStart(2, '0');
-      dot.addEventListener('click', () => { ensureAc(); loadLevel(i, false, true); });
+      dot.className = 'lvl-dot' + (i === levelIdx ? ' active' : '') + (done ? ' done' : '') + (!unlocked ? ' locked' : '');
+      dot.textContent = unlocked ? String(i + 1).padStart(2, '0') : '🔒';
+      dot.title = unlocked ? lv.name : `Clear level ${String(i).padStart(2, '0')} first`;
+      if (!unlocked) {
+        dot.setAttribute('aria-disabled', 'true');
+        dot.addEventListener('click', () => showOtaToast(`Clear level ${String(i).padStart(2, '0')} to unlock!`));
+      } else {
+        dot.addEventListener('click', () => { ensureAc(); loadLevel(i, false, true); });
+      }
       lvlStripEl.appendChild(dot);
 
       const card = document.createElement('button');
-      card.className = 'lvl-card' + (i === levelIdx ? ' active' : done ? ' done' : '');
+      card.className = 'lvl-card' + (i === levelIdx ? ' active' : done ? ' done' : '') + (!unlocked ? ' locked' : '');
       const numEl = document.createElement('div');
       numEl.className = 'lvl-card-num';
-      numEl.textContent = String(i + 1).padStart(2, '0');
+      numEl.textContent = unlocked ? String(i + 1).padStart(2, '0') + (done ? ' ✓' : '') : `🔒 ${String(i + 1).padStart(2, '0')}`;
       const nameEl = document.createElement('div');
       nameEl.className = 'lvl-card-name';
-      nameEl.textContent = lv.name.replace(/^\d+\s*[·.-]\s*/, '');
+      nameEl.textContent = unlocked ? lv.name.replace(/^\d+\s*[·.-]\s*/, '') : 'Locked';
       card.append(numEl, nameEl);
-      card.addEventListener('click', () => { ensureAc(); levelsModal.classList.add('hidden'); loadLevel(i, false, true); });
+      if (!unlocked) {
+        card.setAttribute('aria-disabled', 'true');
+        card.addEventListener('click', () => showOtaToast(`Clear level ${String(i).padStart(2, '0')} to unlock!`));
+      } else {
+        card.addEventListener('click', () => { ensureAc(); levelsModal.classList.add('hidden'); loadLevel(i, false, true); });
+      }
       levelsGridEl.appendChild(card);
     });
     updateOtaUI();
   }
 
   function loadLevel(idx, keepTitle = false, freshLevel = false) {
-    if (freshLevel || idx !== levelIdx) { corpses = []; levelDeaths = 0; }
-    levelIdx = Math.max(0, Math.min(LEVELS.length - 1, idx));
+    const target = Math.max(0, Math.min(LEVELS.length - 1, idx));
+    if (!keepTitle && !isUnlocked(target)) {
+      showOtaToast(`Clear level ${String(target).padStart(2, '0')} to unlock!`);
+      return;
+    }
+    if (freshLevel || target !== levelIdx) { corpses = []; levelDeaths = 0; }
+    levelIdx = target;
     const lv = LEVELS[levelIdx];
     solids = lv.solids.map((s) => ({ ...s }));
     spikes = lv.spikes.map((s) => ({ ...s }));
     door = { ...lv.door };
     plates = (lv.plates || (lv.plate ? [lv.plate] : [])).map((pl) => ({ ...pl }));
-    eye = lv.eye ? { ...lv.eye } : null;
+    eyes = (lv.eyes || (lv.eye ? [lv.eye] : [])).map((e) => ({ ...e }));
+    eye = eyes[0] || null;
     redBtn = lv.redButton ? { ...lv.redButton, spots: lv.redButton.spots ? lv.redButton.spots.map((sp) => ({ ...sp })) : null } : null;
     dragPlate = lv.dragPlate ? { ...lv.dragPlate } : null;
     clones = []; roomShrink = 0; roomTilt = 0; eyeAlert = 0; idleTime = 0;
@@ -251,17 +298,17 @@
 
     spikesOn = true; floorOn = true; gravDir = 1;
     chkSpikes.checked = true; chkFloor.checked = true;
-    sysPanel.classList.toggle('hidden', lv.mode !== 'cfgBox' && lv.mode !== 'finale');
+    sysPanel.classList.toggle('hidden', !hasSys(lv));
     if (lv.altLabel) chkAltLabel.textContent = lv.altLabel;
 
-    hotfixToast.classList.toggle('hidden', lv.mode !== 'superJump');
+    hotfixToast.classList.toggle('hidden', !hasSuperJump(lv));
 
-    fakeCardOpen = (lv.mode === 'fakeCard' && !keepTitle);
+    fakeCardOpen = (hasFakeCard(lv) && !keepTitle);
     fakeCard.classList.toggle('hidden', !fakeCardOpen);
     fakeCard.style.left = '50%'; fakeCard.style.top = '50%';
     fakeCard.style.transform = 'translate(-50%, -50%)';
 
-    const isCloneLvl = lv.mode === 'cloneR' || lv.mode === 'finale';
+    const isCloneLvl = hasClone(lv);
     padRBtn.classList.toggle('hidden', !isCloneLvl);
     resetHint.textContent = isCloneLvl ? 'CLONE' : 'R';
 
@@ -284,7 +331,7 @@
 
   function spawnClone() {
     const lv = LEVELS[levelIdx];
-    if (lv.mode !== 'cloneR' && lv.mode !== 'finale') return;
+    if (!hasClone(lv)) return;
     clones.push({ x: p.x, y: p.y, w: PW, h: PH });
     if (clones.length > 2) clones.shift();
     burst(p.x + PW / 2, p.y + PH / 2, '#4A8C9B', 12, 140);
@@ -299,18 +346,20 @@
     save.deaths++; levelDeaths++; persist();
     deathCountEl.textContent = String(save.deaths);
 
-    if (LEVELS[levelIdx].mode === 'corpseLadder') {
+    const lv = LEVELS[levelIdx];
+    if (hasCorpse(lv)) {
       const n = corpses.length;
-      const slots = [
+      const slots = lv.corpseSlots || [
         { x: 576, y: 360 },
         { x: 606, y: 330 },
         { x: 606, y: 360 },
         { x: 546, y: 360 },
       ];
-      const slot = slots[n] || { x: 606, y: Math.max(210, 360 - n * 30) };
+      const slot = slots[n] || { x: slots[slots.length - 1].x, y: Math.max(180, slots[slots.length - 1].y - (n - slots.length + 1) * 30) };
       corpses.push({ x: slot.x, y: slot.y, w: PW, h: PH });
-      if (n === 0) say('first step stacked by the wall! one more should do it...');
-      else if (n === 1) say('stairs are ready! jump the spike and climb up →');
+      const needed = lv.minCorpses || 2;
+      if (n < needed - 1) say(`step ${n + 1} stacked by the wall! ${needed - n - 1} more should do it...`);
+      else if (n === needed - 1) say('stairs are ready! jump the spike and climb up →');
       else say(`step #${corpses.length} added to the pile.`);
     } else if (levelDeaths === 3) {
       say('stuck? tap "hint?" on the right →');
@@ -328,8 +377,13 @@
     if (levelIdx === LEVELS.length - 1) {
       mode = 'win';
       const d = save.deaths;
-      document.getElementById('winStats').textContent = `Total Deaths: ${d}`;
-      document.getElementById('winRank').textContent = d <= 6 ? 'Source Code Reader' : d <= 15 ? 'QA Menace' : d <= 28 ? 'Suspicious Legend' : 'Certified Lab Rat';
+      document.getElementById('winStats').textContent = `${LEVELS.length}/${LEVELS.length} Cleared · Total Deaths: ${d}`;
+      document.getElementById('winRank').textContent = d <= 15 ? 'Source Code Reader' : d <= 35 ? 'QA Menace' : d <= 65 ? 'Suspicious Legend' : 'Certified Lab Rat';
+      const fb = document.getElementById('btnFeedback');
+      if (fb) {
+        const body = encodeURIComponent(`I cleared all ${LEVELS.length} levels of NOPE.! (Total deaths: ${d})\n\nMy feedback / ideas for more levels:\n`);
+        fb.href = `mailto:pocketarcstudio@gmail.com?subject=${encodeURIComponent('NOPE. Feedback & More Levels')}&body=${body}`;
+      }
       renderLevels(); winOverlay.classList.remove('hidden');
     } else {
       loadLevel(levelIdx + 1, false, true);
@@ -348,8 +402,7 @@
 
   function getColliders() {
     const lv = LEVELS[levelIdx];
-    const gateOpen = (lv.mode === 'redBtn' && redBtn && redBtn.count >= redBtn.needed) ||
-                     ((lv.mode === 'cloneR' || lv.mode === 'finale') && platePressed());
+    const gateOpen = isGateOpen();
     const arr = [];
     for (const s of solids) {
       if (s.toggleableFloor && !floorOn) continue;
@@ -359,7 +412,7 @@
     }
     if (dragPlate) arr.push(dragPlate);
     for (const c of corpses) arr.push(c);
-    if (lv.mode === 'cursorFloor' && cursorWorld.active) {
+    if (hasCursorFloor(lv) && cursorWorld.active) {
       arr.push({ x: cursorWorld.x - 85, y: 390, w: 170, h: 22, isPainted: true });
     }
     return arr;
@@ -386,14 +439,15 @@
       if (idleTime > 5 && idleTime < 5.05) say('take your time, i’m paid hourly.');
     } else idleTime = 0;
 
-    if (lv.mode === 'tiltRoom') {
-      const targetTilt = (p.x - 240) * 0.00028;
-      roomTilt += (Math.max(-0.08, Math.min(0.18, targetTilt)) - roomTilt) * Math.min(1, dt * 6);
+    if (hasTilt(lv)) {
+      const tiltGain = lv.tiltStrength || 0.00028;
+      const targetTilt = (p.x - 240) * tiltGain;
+      roomTilt += (Math.max(-0.08, Math.min(0.22, targetTilt)) - roomTilt) * Math.min(1, dt * 6);
     }
 
-    if (eye && !muted) {
-      const dist = Math.hypot((p.x + p.w / 2) - eye.x, (p.y + p.h / 2) - eye.y);
-      if (dist < eye.radius && (Math.abs(p.vx) > 20 || !p.grounded)) {
+    if (eyes.length > 0 && !muted) {
+      const heard = eyes.some((e) => Math.hypot((p.x + p.w / 2) - e.x, (p.y + p.h / 2) - e.y) < e.radius && (Math.abs(p.vx) > 20 || !p.grounded));
+      if (heard) {
         eyeAlert = Math.min(1, eyeAlert + dt * 3.8);
         if (eyeAlert >= 1) { sfxAlarm(); kill('too loud! (M)'); return; }
       } else eyeAlert = Math.max(0, eyeAlert - dt * 1.4);
@@ -405,34 +459,35 @@
         redBtn.count++; redBtn.cd = 0.45; p.vy = -310; sfxClick(); shake = 5;
         burst(redBtn.x + redBtn.w / 2, redBtn.y, '#C8553D', 14, 150);
         if (redBtn.count >= redBtn.needed) {
-          sfxWin(); say('FINE. the gate is open. happy now?');
-          burst(710, 320, '#D4A359', 24, 180);
+          sfxWin(); say(isGateOpen() ? 'FINE. the gate is open. happy now?' : 'button done! now finish the blue plate too!');
+          const g = solids.find((s) => s.isGate);
+          burst(g ? g.x + g.w / 2 : 710, g ? g.y + g.h / 2 : 320, '#D4A359', 24, 180);
         } else {
           if (redBtn.spots && redBtn.spots[redBtn.count]) {
             redBtn.x = redBtn.spots[redBtn.count].x;
             redBtn.y = redBtn.spots[redBtn.count].y;
             burst(redBtn.x + redBtn.w / 2, redBtn.y, '#D4A359', 10, 110);
           }
-          say(['hey. stop that.', 'nope, moved it!', 'okay seriously stop!!'][redBtn.count - 1] || 'stop pressing that!');
+          say(['hey. stop that.', 'nope, moved it!', 'okay seriously stop!!', 'are you still chasing it?!'][redBtn.count - 1] || 'stop pressing that!');
         }
       }
     }
 
     const dir = (keys.R ? 1 : 0) - (keys.L ? 1 : 0);
     if (dir !== 0) p.facing = dir;
-    p.vx = dir * MOVE_SPEED + (lv.mode === 'tiltRoom' ? roomTilt * 620 : 0);
+    p.vx = dir * MOVE_SPEED + (hasTilt(lv) ? roomTilt * 620 : 0);
 
     if (keys.JPressed) { p.jumpBuf = JUMP_BUF; keys.JPressed = false; }
     else p.jumpBuf = Math.max(0, p.jumpBuf - dt);
     if (p.grounded) p.coyote = COYOTE; else p.coyote = Math.max(0, p.coyote - dt);
 
-    const jumpPow = lv.mode === 'superJump' ? JUMP_VEL * 1.48 : JUMP_VEL;
+    const jumpPow = hasSuperJump(lv) ? JUMP_VEL * 1.48 : JUMP_VEL;
     if (p.jumpBuf > 0 && p.coyote > 0) {
       p.vy = jumpPow * gravDir; p.grounded = false; p.coyote = 0; p.jumpBuf = 0; p.squash = -0.24;
       sfxJump();
       burst(p.x + p.w / 2, gravDir === 1 ? p.y + p.h : p.y, '#D4A359', 5, 80);
-      if (lv.mode === 'shrinkRoom') {
-        roomShrink = Math.min(280, roomShrink + 42);
+      if (hasShrink(lv)) {
+        roomShrink = Math.min(280, roomShrink + (lv.shrinkStep || 42));
         shake = 5;
         say('whoa, the walls just moved closer! watch your jumps.');
       }
@@ -441,8 +496,8 @@
     p.vy = Math.max(-850, Math.min(850, p.vy + GRAVITY * gravDir * dt));
     p.squash *= 0.8;
 
-    const minX = 6 + (lv.mode === 'shrinkRoom' ? roomShrink * 0.45 : 0);
-    const maxX = W - p.w - 6 - (lv.mode === 'shrinkRoom' ? roomShrink * 0.45 : 0);
+    const minX = 6 + (hasShrink(lv) ? roomShrink * 0.45 : 0);
+    const maxX = W - p.w - 6 - (hasShrink(lv) ? roomShrink * 0.45 : 0);
     const cols = getColliders();
 
     p.x = Math.max(minX, Math.min(maxX, p.x + p.vx * dt));
@@ -501,7 +556,7 @@
 
     const lv = LEVELS[levelIdx];
     ctx.save();
-    if (lv.mode === 'tiltRoom') { ctx.translate(W / 2, H / 2); ctx.rotate(roomTilt); ctx.translate(-W / 2, -H / 2); }
+    if (hasTilt(lv)) { ctx.translate(W / 2, H / 2); ctx.rotate(roomTilt); ctx.translate(-W / 2, -H / 2); }
 
     ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
     const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
@@ -522,41 +577,40 @@
     ctx.fillStyle = 'rgba(182, 160, 139, 0.16)';
     for (const ax of [190, 480, 740]) { ctx.beginPath(); ctx.arc(ax, 390, 62, Math.PI, 0); ctx.fill(); }
 
-    if (lv.mode === 'shrinkRoom' && roomShrink > 0) {
+    if (hasShrink(lv) && roomShrink > 0) {
       const cw = roomShrink * 0.45;
       ctx.fillStyle = '#B85440'; ctx.fillRect(0, 0, cw, H); ctx.fillRect(W - cw, 0, cw, H);
       ctx.fillStyle = '#D06E58'; ctx.fillRect(cw - 8, 0, 8, H); ctx.fillRect(W - cw, 0, 8, H);
     }
 
-    if (eye) {
+    for (const e of eyes) {
       ctx.save();
       ctx.fillStyle = muted ? 'rgba(79,138,107,0.08)' : `rgba(200,85,61,${0.08 + eyeAlert * 0.22})`;
-      ctx.beginPath(); ctx.arc(eye.x, eye.y, eye.radius, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(e.x, e.y, e.radius, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = muted ? 'rgba(79,138,107,0.45)' : 'rgba(200,85,61,0.52)';
       ctx.lineWidth = 2; ctx.setLineDash([6, 8]); ctx.stroke(); ctx.setLineDash([]);
       ctx.save(); ctx.shadowColor = muted ? 'rgba(79,138,107,0.2)' : 'rgba(200,85,61,0.26)';
       ctx.shadowBlur = 16; ctx.shadowOffsetY = 6; ctx.fillStyle = '#FFF9F2';
-      ctx.beginPath(); ctx.ellipse(eye.x, eye.y, 32, muted ? 7 : 20, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      ctx.beginPath(); ctx.ellipse(e.x, e.y, 32, muted ? 7 : 20, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
       ctx.strokeStyle = muted ? '#4F8A6B' : '#C8553D'; ctx.lineWidth = 2.5;
-      ctx.beginPath(); ctx.ellipse(eye.x, eye.y, 32, muted ? 7 : 20, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(e.x, e.y, 32, muted ? 7 : 20, 0, 0, Math.PI * 2); ctx.stroke();
       if (!muted) {
         ctx.fillStyle = eyeAlert > 0.2 ? '#A93F2A' : '#C8553D';
-        ctx.beginPath(); ctx.arc(eye.x + (p.x - eye.x) * 0.025, eye.y, 9, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(e.x + (p.x - e.x) * 0.025, e.y, 9, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#FFF9F2';
-        ctx.beginPath(); ctx.arc(eye.x + (p.x - eye.x) * 0.025 - 2.5, eye.y - 3, 2.2, 0, Math.PI * 2); ctx.fill();
-        if (eyeAlert > 0.08) {
+        ctx.beginPath(); ctx.arc(e.x + (p.x - e.x) * 0.025 - 2.5, e.y - 3, 2.2, 0, Math.PI * 2); ctx.fill();
+        if (eyeAlert > 0.08 && Math.hypot((p.x + p.w / 2) - e.x, (p.y + p.h / 2) - e.y) < e.radius) {
           ctx.strokeStyle = `rgba(200,85,61,${0.35 + eyeAlert * 0.65})`; ctx.lineWidth = 2 + eyeAlert * 5;
-          ctx.beginPath(); ctx.moveTo(eye.x, eye.y); ctx.lineTo(p.x + p.w / 2, p.y + p.h / 2); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(e.x, e.y); ctx.lineTo(p.x + p.w / 2, p.y + p.h / 2); ctx.stroke();
         }
       }
       ctx.fillStyle = muted ? '#4F8A6B' : '#A93F2A';
       ctx.font = '800 11px ui-monospace, monospace'; ctx.textAlign = 'center';
-      ctx.fillText(muted ? 'MUTED (SAFE)' : 'HEARS NOISE!', eye.x, eye.y + 40);
+      ctx.fillText(muted ? 'MUTED (SAFE)' : 'HEARS NOISE!', e.x, e.y + 40);
       ctx.restore();
     }
 
-    const gateOpen = (lv.mode === 'redBtn' && redBtn && redBtn.count >= redBtn.needed) ||
-                     ((lv.mode === 'cloneR' || lv.mode === 'finale') && platePressed());
+    const gateOpen = isGateOpen();
     for (const s of solids) {
       if (s.toggleableFloor && !floorOn) {
         ctx.save(); ctx.strokeStyle = 'rgba(79,138,107,0.38)'; ctx.lineWidth = 2; ctx.setLineDash([5, 6]);
@@ -579,7 +633,7 @@
       ctx.fillRect(s.x + 2, s.y, s.w - 4, 8);
     }
 
-    if (lv.mode === 'cursorFloor') {
+    if (hasCursorFloor(lv)) {
       if (cursorWorld.active) {
         const px = cursorWorld.x - 85;
         const g = ctx.createRadialGradient(cursorWorld.x, 390, 10, cursorWorld.x, 390, 120);
@@ -659,9 +713,9 @@
       ctx.save(); ctx.translate(p.x + p.w / 2, p.y + p.h / 2);
       ctx.scale(1 + p.squash, 1 - p.squash);
       if (gravDir === -1) ctx.scale(1, -1);
-      ctx.fillStyle = lv.mode === 'superJump' ? '#3B3147' : '#2B2D42';
+      ctx.fillStyle = hasSuperJump(lv) ? '#3B3147' : '#2B2D42';
       ctx.beginPath(); ctx.roundRect(-p.w / 2, -p.h / 2, p.w, p.h, 9); ctx.fill();
-      if (lv.mode === 'superJump') { ctx.strokeStyle = '#D4A359'; ctx.lineWidth = 2; ctx.stroke(); }
+      if (hasSuperJump(lv)) { ctx.strokeStyle = '#D4A359'; ctx.lineWidth = 2; ctx.stroke(); }
       ctx.fillStyle = '#F7EFE6'; const ex = p.facing * 4;
       ctx.beginPath(); ctx.arc(ex - 4, -3, 2.6, 0, Math.PI * 2); ctx.arc(ex + 5, -3, 2.6, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
@@ -729,13 +783,13 @@
     ensureAc(); sfxClick();
     spikesOn = chkSpikes.checked;
     if (!spikesOn && !chkFloor.checked) { chkFloor.checked = true; floorOn = true; gravDir = 1; }
-    if (LEVELS[levelIdx].mode === 'cfgBox') say(spikesOn ? 'bridge is back! (so are the spikes.)' : 'spikes gone! uh... so is the bridge.');
+    if (solids.some((s) => s.requiresSpikes)) say(spikesOn ? 'bridge is back! (so are the spikes.)' : 'spikes gone! uh... so is the bridge.');
     else say(spikesOn ? 'spikes are back.' : 'hey! who turned off the spikes?!');
   });
   chkFloor.addEventListener('change', () => {
     ensureAc(); sfxClick();
     const lv = LEVELS[levelIdx];
-    if (lv.mode === 'finale') {
+    if (hasGravToggle(lv)) {
       gravDir = chkFloor.checked ? 1 : -1;
       if (!chkFloor.checked && !chkSpikes.checked) { chkSpikes.checked = true; spikesOn = true; }
       say(gravDir === 1 ? 'gravity normal.' : 'gravity flipped!');
@@ -763,7 +817,7 @@
     else if (e.code === 'Space' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') { e.preventDefault(); ensureAc(); keys.J = true; keys.JPressed = true; document.getElementById('padJ').classList.add('held'); }
     else if (e.key === 'r' || e.key === 'R') {
       ensureAc(); const lv = LEVELS[levelIdx];
-      if (lv.mode === 'cloneR' || lv.mode === 'finale') spawnClone(); else loadLevel(levelIdx, false, false);
+      if (hasClone(lv)) spawnClone(); else loadLevel(levelIdx, false, false);
     } else if (e.key === 'm' || e.key === 'M') {
       muted = !muted; persist(); updateMuteUI();
       if (muted && eye) say('rude. fine, the eye is deaf now.');
@@ -775,10 +829,10 @@
     else if (e.code === 'Space' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') { keys.J = false; document.getElementById('padJ').classList.remove('held'); }
   });
 
-  document.getElementById('btnPlay').addEventListener('click', () => { ensureAc(); loadLevel(0, false, true); });
+  document.getElementById('btnPlay').addEventListener('click', () => { ensureAc(); loadLevel(nextPlayableIdx(), false, true); });
   document.getElementById('btnReset').addEventListener('click', () => {
     ensureAc(); const lv = LEVELS[levelIdx];
-    if (lv.mode === 'cloneR' || lv.mode === 'finale') spawnClone(); else loadLevel(levelIdx, false, true);
+    if (hasClone(lv)) spawnClone(); else loadLevel(levelIdx, false, true);
   });
   document.getElementById('btnMute').addEventListener('click', () => {
     muted = !muted; persist(); updateMuteUI();

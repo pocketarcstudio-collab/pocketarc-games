@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "packVersion": 1,
+  "packVersion": 2,
   "updatedAt": "2027-01-01",
   "minEngineVersion": 1,
   "levels": [
@@ -605,8 +605,8 @@
     {
       "id": "lv_12",
       "minEngineVersion": 1,
-      "name": "12 · FINAL ESCAPE",
-      "sys": "the final test: quiet the eye, leave a clone, flip the switches, and cross the chasm!",
+      "name": "12 · MIDTERM EXAM",
+      "sys": "halfway there! quiet the eye, leave a clone, flip the switches, and cross the chasm!",
       "hint": "1) Mute (M)  2) Press R on the blue plate  3) Turn SPIKES OFF through the tunnel  4) Turn SPIKES back ON to rebuild the bridge & hop out!",
       "mode": "finale",
       "altLabel": "GRAVITY = DOWN",
@@ -686,6 +686,1013 @@
         },
         {
           "x": 640,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        }
+      ]
+    },
+    {
+      "id": "lv_13",
+      "minEngineVersion": 2,
+      "name": "13 · DOUBLE SHHH",
+      "sys": "two eyes, three spikes. muting once is still cheaper than dying twice.",
+      "hint": "Mute the sound (M) so neither Eye can hear you, then jump cleanly over all three spikes.",
+      "mode": "soundSensor",
+      "spawn": {
+        "x": 64,
+        "y": 360
+      },
+      "door": {
+        "x": 804,
+        "y": 332
+      },
+      "solids": [
+        {
+          "x": 0,
+          "y": 390,
+          "w": 900,
+          "h": 120
+        }
+      ],
+      "eyes": [
+        {
+          "x": 300,
+          "y": 235,
+          "radius": 205
+        },
+        {
+          "x": 605,
+          "y": 235,
+          "radius": 205
+        }
+      ],
+      "spikes": [
+        {
+          "x": 240,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        },
+        {
+          "x": 435,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        },
+        {
+          "x": 635,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        }
+      ]
+    },
+    {
+      "id": "lv_14",
+      "minEngineVersion": 2,
+      "name": "14 · TALLER MISTAKES",
+      "sys": "that wall got way taller. build a four-step staircase out of yourself!",
+      "hint": "Hit the spikes four times to stack a full staircase beside the wall, then jump up and climb out.",
+      "mode": "corpseLadder",
+      "minCorpses": 4,
+      "corpseSlots": [
+        {
+          "x": 558,
+          "y": 360
+        },
+        {
+          "x": 586,
+          "y": 330
+        },
+        {
+          "x": 614,
+          "y": 300
+        },
+        {
+          "x": 642,
+          "y": 270
+        }
+      ],
+      "spawn": {
+        "x": 64,
+        "y": 360
+      },
+      "door": {
+        "x": 794,
+        "y": 144
+      },
+      "solids": [
+        {
+          "x": 0,
+          "y": 390,
+          "w": 900,
+          "h": 120
+        },
+        {
+          "x": 670,
+          "y": 202,
+          "w": 230,
+          "h": 198
+        }
+      ],
+      "spikes": [
+        {
+          "x": 315,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        },
+        {
+          "x": 455,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        }
+      ]
+    },
+    {
+      "id": "lv_15",
+      "minEngineVersion": 2,
+      "name": "15 · SWITCH & RUN",
+      "sys": "mute the eye, turn spikes off through the tunnel, then turn them back on to bridge the wide gap!",
+      "hint": "1) Mute (M)  2) Turn SPIKES OFF under the low ceiling  3) Stop at the ledge, flip SPIKES ON  4) Jump both bridge spikes!",
+      "mode": "cfgBox",
+      "altLabel": "TUNNEL FLOOR",
+      "spawn": {
+        "x": 60,
+        "y": 360
+      },
+      "door": {
+        "x": 804,
+        "y": 332
+      },
+      "solids": [
+        {
+          "x": 0,
+          "y": 390,
+          "w": 165,
+          "h": 120
+        },
+        {
+          "x": 165,
+          "y": 390,
+          "w": 215,
+          "h": 120,
+          "toggleableFloor": true
+        },
+        {
+          "x": 180,
+          "y": 278,
+          "w": 175,
+          "h": 58
+        },
+        {
+          "x": 380,
+          "y": 390,
+          "w": 345,
+          "h": 28,
+          "requiresSpikes": true
+        },
+        {
+          "x": 725,
+          "y": 390,
+          "w": 175,
+          "h": 120
+        }
+      ],
+      "eye": {
+        "x": 465,
+        "y": 225,
+        "radius": 220
+      },
+      "spikes": [
+        {
+          "x": 195,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        },
+        {
+          "x": 250,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        },
+        {
+          "x": 305,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        },
+        {
+          "x": 470,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        },
+        {
+          "x": 610,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        }
+      ]
+    },
+    {
+      "id": "lv_16",
+      "minEngineVersion": 2,
+      "name": "16 · RAFT EXPRESS",
+      "sys": "smaller sign, wider abyss, and an eye listening right in the middle.",
+      "hint": "Mute (M), drop the sign at the ledge, hop on, and carefully weave past the hanging spikes!",
+      "mode": "dragTitle",
+      "spawn": {
+        "x": 66,
+        "y": 360
+      },
+      "door": {
+        "x": 802,
+        "y": 332
+      },
+      "solids": [
+        {
+          "x": 0,
+          "y": 390,
+          "w": 185,
+          "h": 120
+        },
+        {
+          "x": 715,
+          "y": 390,
+          "w": 185,
+          "h": 120
+        }
+      ],
+      "eye": {
+        "x": 455,
+        "y": 220,
+        "radius": 225
+      },
+      "spikes": [
+        {
+          "x": 350,
+          "y": 272,
+          "w": 32,
+          "h": 28,
+          "inverted": true
+        },
+        {
+          "x": 545,
+          "y": 258,
+          "w": 32,
+          "h": 28,
+          "inverted": true
+        },
+        {
+          "x": 730,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        }
+      ],
+      "dragPlate": {
+        "x": 365,
+        "y": 112,
+        "w": 160,
+        "h": 34,
+        "label": "16 · TINY RAFT"
+      }
+    },
+    {
+      "id": "lv_17",
+      "minEngineVersion": 2,
+      "name": "17 · THREAD THE NEEDLE",
+      "sys": "super jump is still stuck on — and the ceiling spikes moved even lower.",
+      "hint": "Mute (M) first, then use ultra-light quick taps on Jump to clear all four floor spikes without touching the ceiling!",
+      "mode": "superJump",
+      "spawn": {
+        "x": 56,
+        "y": 360
+      },
+      "door": {
+        "x": 814,
+        "y": 332
+      },
+      "solids": [
+        {
+          "x": 0,
+          "y": 390,
+          "w": 900,
+          "h": 120
+        },
+        {
+          "x": 155,
+          "y": 0,
+          "w": 590,
+          "h": 242
+        }
+      ],
+      "eye": {
+        "x": 450,
+        "y": 310,
+        "radius": 190
+      },
+      "spikes": [
+        {
+          "x": 205,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        },
+        {
+          "x": 365,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        },
+        {
+          "x": 525,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        },
+        {
+          "x": 685,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        },
+        {
+          "x": 265,
+          "y": 242,
+          "w": 32,
+          "h": 28,
+          "inverted": true
+        },
+        {
+          "x": 425,
+          "y": 242,
+          "w": 32,
+          "h": 28,
+          "inverted": true
+        },
+        {
+          "x": 585,
+          "y": 242,
+          "w": 32,
+          "h": 28,
+          "inverted": true
+        },
+        {
+          "x": 705,
+          "y": 242,
+          "w": 32,
+          "h": 28,
+          "inverted": true
+        }
+      ]
+    },
+    {
+      "id": "lv_18",
+      "minEngineVersion": 2,
+      "name": "18 · SLIDE & HIDE",
+      "sys": "the floor leans harder now, there are two gaps, and an eye is watching the drop.",
+      "hint": "Mute (M) first, then tap Left to control your speed while jumping both gaps and spikes!",
+      "mode": "tiltRoom",
+      "tiltStrength": 0.00034,
+      "spawn": {
+        "x": 60,
+        "y": 360
+      },
+      "door": {
+        "x": 808,
+        "y": 332
+      },
+      "solids": [
+        {
+          "x": 0,
+          "y": 390,
+          "w": 285,
+          "h": 120
+        },
+        {
+          "x": 375,
+          "y": 390,
+          "w": 215,
+          "h": 120
+        },
+        {
+          "x": 675,
+          "y": 390,
+          "w": 225,
+          "h": 120
+        }
+      ],
+      "eye": {
+        "x": 485,
+        "y": 230,
+        "radius": 220
+      },
+      "spikes": [
+        {
+          "x": 205,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        },
+        {
+          "x": 470,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        },
+        {
+          "x": 725,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        }
+      ]
+    },
+    {
+      "id": "lv_19",
+      "minEngineVersion": 2,
+      "name": "19 · TRIPLE SHIFT",
+      "sys": "two blue plates, tighter gaps, and an eye watching every jump. leave two clones behind!",
+      "hint": "Mute (M), leave a clone (R) on Plate 1, jump the spikes and leave a clone on Plate 2, then run through the open gate!",
+      "mode": "cloneR",
+      "allowClone": true,
+      "spawn": {
+        "x": 48,
+        "y": 360
+      },
+      "door": {
+        "x": 814,
+        "y": 332
+      },
+      "solids": [
+        {
+          "x": 0,
+          "y": 390,
+          "w": 900,
+          "h": 120
+        },
+        {
+          "x": 690,
+          "y": 245,
+          "w": 28,
+          "h": 145,
+          "isGate": true
+        }
+      ],
+      "eye": {
+        "x": 430,
+        "y": 225,
+        "radius": 230
+      },
+      "plates": [
+        {
+          "x": 165,
+          "y": 380,
+          "w": 58,
+          "h": 12
+        },
+        {
+          "x": 455,
+          "y": 380,
+          "w": 58,
+          "h": 12
+        }
+      ],
+      "spikes": [
+        {
+          "x": 275,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        },
+        {
+          "x": 365,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        },
+        {
+          "x": 575,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        }
+      ]
+    },
+    {
+      "id": "lv_20",
+      "minEngineVersion": 2,
+      "name": "20 · BLIND BRUSH",
+      "sys": "paint your own floor across the canyon while dodging floating spikes AND the eye.",
+      "hint": "Mute (M), sweep your finger or cursor under your feet across the gap, and hop over every floating spike!",
+      "mode": "cursorFloor",
+      "spawn": {
+        "x": 62,
+        "y": 360
+      },
+      "door": {
+        "x": 804,
+        "y": 332
+      },
+      "solids": [
+        {
+          "x": 0,
+          "y": 390,
+          "w": 165,
+          "h": 120
+        },
+        {
+          "x": 735,
+          "y": 390,
+          "w": 165,
+          "h": 120
+        }
+      ],
+      "eye": {
+        "x": 465,
+        "y": 220,
+        "radius": 225
+      },
+      "spikes": [
+        {
+          "x": 270,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        },
+        {
+          "x": 445,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        },
+        {
+          "x": 615,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        },
+        {
+          "x": 445,
+          "y": 255,
+          "w": 32,
+          "h": 28,
+          "inverted": true
+        }
+      ]
+    },
+    {
+      "id": "lv_21",
+      "minEngineVersion": 2,
+      "name": "21 · STILL LYING",
+      "sys": "a fake win card, a wide-awake eye, and a red button hiding behind it all.",
+      "hint": "1) Mute (M)  2) Drag the fake victory card away  3) Hit the jumping red button 3 times to drop the gate!",
+      "mode": "fakeCard",
+      "spawn": {
+        "x": 64,
+        "y": 360
+      },
+      "door": {
+        "x": 804,
+        "y": 332
+      },
+      "solids": [
+        {
+          "x": 0,
+          "y": 390,
+          "w": 900,
+          "h": 120
+        },
+        {
+          "x": 470,
+          "y": 322,
+          "w": 110,
+          "h": 20
+        },
+        {
+          "x": 715,
+          "y": 245,
+          "w": 28,
+          "h": 145,
+          "isGate": true
+        }
+      ],
+      "eye": {
+        "x": 385,
+        "y": 225,
+        "radius": 220
+      },
+      "redButton": {
+        "x": 225,
+        "y": 368,
+        "w": 58,
+        "h": 22,
+        "count": 0,
+        "needed": 3,
+        "cd": 0,
+        "spots": [
+          {
+            "x": 225,
+            "y": 368
+          },
+          {
+            "x": 496,
+            "y": 300
+          },
+          {
+            "x": 615,
+            "y": 368
+          }
+        ]
+      },
+      "spikes": [
+        {
+          "x": 355,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        },
+        {
+          "x": 565,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        }
+      ]
+    },
+    {
+      "id": "lv_22",
+      "minEngineVersion": 2,
+      "name": "22 · BUTTON HUNT",
+      "sys": "five presses, two high ledges, two spikes, and one cranky eye.",
+      "hint": "Mute (M), chase the red button through all 5 spots (including both ledges), then slip through the open gate!",
+      "mode": "redBtn",
+      "spawn": {
+        "x": 60,
+        "y": 360
+      },
+      "door": {
+        "x": 808,
+        "y": 332
+      },
+      "solids": [
+        {
+          "x": 0,
+          "y": 390,
+          "w": 900,
+          "h": 120
+        },
+        {
+          "x": 230,
+          "y": 322,
+          "w": 105,
+          "h": 20
+        },
+        {
+          "x": 505,
+          "y": 322,
+          "w": 110,
+          "h": 20
+        },
+        {
+          "x": 725,
+          "y": 245,
+          "w": 28,
+          "h": 145,
+          "isGate": true
+        }
+      ],
+      "eye": {
+        "x": 445,
+        "y": 225,
+        "radius": 235
+      },
+      "redButton": {
+        "x": 155,
+        "y": 368,
+        "w": 58,
+        "h": 22,
+        "count": 0,
+        "needed": 5,
+        "cd": 0,
+        "spots": [
+          {
+            "x": 155,
+            "y": 368
+          },
+          {
+            "x": 531,
+            "y": 300
+          },
+          {
+            "x": 645,
+            "y": 368
+          },
+          {
+            "x": 253,
+            "y": 300
+          },
+          {
+            "x": 410,
+            "y": 368
+          }
+        ]
+      },
+      "spikes": [
+        {
+          "x": 345,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        },
+        {
+          "x": 580,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        }
+      ]
+    },
+    {
+      "id": "lv_23",
+      "minEngineVersion": 2,
+      "name": "23 · CLAUSTROPHOBIA",
+      "sys": "four spikes, raised exit, awake eye, and walls that squeeze with every hop!",
+      "hint": "Mute (M) first! Plan crisp jumps over all 4 spikes and hop straight onto the raised exit ledge before the walls close in.",
+      "mode": "shrinkRoom",
+      "shrinkStep": 36,
+      "spawn": {
+        "x": 78,
+        "y": 360
+      },
+      "door": {
+        "x": 766,
+        "y": 280
+      },
+      "solids": [
+        {
+          "x": 0,
+          "y": 390,
+          "w": 900,
+          "h": 120
+        },
+        {
+          "x": 705,
+          "y": 338,
+          "w": 135,
+          "h": 60
+        }
+      ],
+      "eye": {
+        "x": 455,
+        "y": 230,
+        "radius": 230
+      },
+      "spikes": [
+        {
+          "x": 195,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        },
+        {
+          "x": 345,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        },
+        {
+          "x": 495,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        },
+        {
+          "x": 630,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        }
+      ]
+    },
+    {
+      "id": "lv_24",
+      "minEngineVersion": 2,
+      "name": "24 · THE GAUNTLET",
+      "sys": "two plates, an eye, a low spike tunnel, and a bridge tied to the spikes switch.",
+      "hint": "1) Mute (M)  2) Leave clones on both blue plates (R)  3) Turn SPIKES OFF under the ceiling  4) Turn SPIKES back ON to rebuild the bridge & jump out!",
+      "mode": "finale",
+      "altLabel": "TUNNEL FLOOR",
+      "spawn": {
+        "x": 44,
+        "y": 360
+      },
+      "door": {
+        "x": 812,
+        "y": 332
+      },
+      "solids": [
+        {
+          "x": 0,
+          "y": 390,
+          "w": 545,
+          "h": 120
+        },
+        {
+          "x": 335,
+          "y": 245,
+          "w": 24,
+          "h": 145,
+          "isGate": true
+        },
+        {
+          "x": 380,
+          "y": 278,
+          "w": 145,
+          "h": 58
+        },
+        {
+          "x": 545,
+          "y": 390,
+          "w": 205,
+          "h": 28,
+          "requiresSpikes": true
+        },
+        {
+          "x": 750,
+          "y": 390,
+          "w": 150,
+          "h": 120
+        }
+      ],
+      "plates": [
+        {
+          "x": 125,
+          "y": 380,
+          "w": 54,
+          "h": 12
+        },
+        {
+          "x": 240,
+          "y": 380,
+          "w": 54,
+          "h": 12
+        }
+      ],
+      "eye": {
+        "x": 470,
+        "y": 225,
+        "radius": 235
+      },
+      "spikes": [
+        {
+          "x": 395,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        },
+        {
+          "x": 440,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        },
+        {
+          "x": 485,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        },
+        {
+          "x": 635,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        }
+      ]
+    },
+    {
+      "id": "lv_25",
+      "minEngineVersion": 2,
+      "name": "25 · GRAND FINALE",
+      "sys": "every trick in the building. silence the eye, clone up, ride the sign, hunt the button, and flip the switch!",
+      "hint": "1) Mute (M)  2) Press R on the blue plate  3) Hit red button #1  4) Ride the sign across the gap  5) Flip SPIKES OFF through the tunnel, then ON to cross the bridge & hit button #2!",
+      "mode": "finale",
+      "altLabel": "GRAVITY = DOWN",
+      "spawn": {
+        "x": 30,
+        "y": 360
+      },
+      "door": {
+        "x": 834,
+        "y": 332
+      },
+      "solids": [
+        {
+          "x": 0,
+          "y": 390,
+          "w": 225,
+          "h": 120
+        },
+        {
+          "x": 465,
+          "y": 390,
+          "w": 190,
+          "h": 120
+        },
+        {
+          "x": 485,
+          "y": 278,
+          "w": 150,
+          "h": 58
+        },
+        {
+          "x": 655,
+          "y": 390,
+          "w": 140,
+          "h": 28,
+          "requiresSpikes": true
+        },
+        {
+          "x": 795,
+          "y": 390,
+          "w": 105,
+          "h": 120
+        },
+        {
+          "x": 792,
+          "y": 245,
+          "w": 22,
+          "h": 145,
+          "isGate": true
+        }
+      ],
+      "plates": [
+        {
+          "x": 96,
+          "y": 380,
+          "w": 54,
+          "h": 12
+        }
+      ],
+      "redButton": {
+        "x": 162,
+        "y": 368,
+        "w": 58,
+        "h": 22,
+        "count": 0,
+        "needed": 2,
+        "cd": 0,
+        "spots": [
+          {
+            "x": 162,
+            "y": 368
+          },
+          {
+            "x": 722,
+            "y": 368
+          }
+        ]
+      },
+      "dragPlate": {
+        "x": 270,
+        "y": 150,
+        "w": 148,
+        "h": 34,
+        "label": "25 · BRIDGE ME"
+      },
+      "eye": {
+        "x": 455,
+        "y": 225,
+        "radius": 245
+      },
+      "spikes": [
+        {
+          "x": 496,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        },
+        {
+          "x": 542,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        },
+        {
+          "x": 588,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        },
+        {
+          "x": 676,
           "y": 362,
           "w": 32,
           "h": 28
