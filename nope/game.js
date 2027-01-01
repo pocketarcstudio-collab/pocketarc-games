@@ -153,6 +153,37 @@
     beep(f, 0.09, 'triangle', 0.024, f * 0.94);
     if (step % 2 === 0) noisePuff(1500, 0.022, 0.009, 3.5);
   };
+  const sfxYawn = () => {
+    beep(340, 0.34, 'sine', 0.026, 520);
+    beep(510, 0.52, 'sine', 0.028, 195, 0.32);
+    noisePuff(720, 0.25, 0.012, 1.4, 0.34);
+  };
+  const sfxSnore = () => {
+    beep(130, 0.35, 'sawtooth', 0.016, 170);
+    noisePuff(420, 0.32, 0.014, 1.8, 0.02);
+    beep(180, 0.28, 'sine', 0.016, 110, 0.48);
+  };
+  const sfxPeekaboo = (pop) => {
+    if (pop) {
+      beep(523.25, 0.08, 'triangle', 0.04, 783.99);
+      beep(659.25, 0.11, 'sine', 0.032, 880, 0.04);
+    } else {
+      beep(380, 0.06, 'sine', 0.02, 290);
+    }
+  };
+  const sfxJack = (up) => {
+    beep(up ? 392 : 261.63, 0.07, 'triangle', 0.025, up ? 480 : 210);
+    if (!up) noisePuff(680, 0.028, 0.012, 2.0);
+  };
+  const sfxWobble = () => {
+    beep(300, 0.18, 'sine', 0.022, 410);
+    beep(410, 0.2, 'sine', 0.022, 250, 0.16);
+    beep(250, 0.18, 'sine', 0.02, 340, 0.34);
+  };
+  const sfxShrug = () => {
+    beep(392, 0.12, 'triangle', 0.026, 330);
+    beep(330, 0.2, 'triangle', 0.028, 493.88, 0.11);
+  };
   const sfxClick = () => beep(640, 0.05, 'triangle', 0.05);
   const sfxDie = () => { beep(190, 0.14, 'sawtooth', 0.08, 65); beep(110, 0.18, 'square', 0.05, 42, 0.06); haptic(40); };
   const sfxWin = () => { [392, 523.25, 659.25, 783.99].forEach((f, i) => beep(f, 0.18, 'triangle', 0.07, null, i * 0.06)); haptic([15, 25, 30]); };
@@ -179,8 +210,15 @@
   let spikesOn = true, floorOn = true, gravDir = 1;
   let fakeCardOpen = false, particles = [];
   let quip = { text: '', x: 0, y: 0, life: 0 };
+  const GAG_COUNT = 10;
   let idleTime = 0, levelDeaths = 0, otaToastTimer = null;
-  let stepTimer = 0, stepAlt = false, lastGag = -1, tapCooldown = 0, discoTimer = 0, discoStep = 0, spawnedLanded = false;
+  let stepTimer = 0, stepAlt = false, spawnedLanded = false;
+  let currentGag = -1, lastGag = -1, gagTimer = 0, gagDuration = 0, gagCooldown = 0, gagSubTimer = 0, gagSubStep = 0;
+  function pickNextGag() {
+    let next = Math.floor(Math.random() * GAG_COUNT);
+    if (GAG_COUNT > 1 && next === lastGag) next = (next + 1 + Math.floor(Math.random() * (GAG_COUNT - 1))) % GAG_COUNT;
+    return next;
+  }
 
   const p = { x: 80, y: 360, vx: 0, vy: 0, w: PW, h: PH, grounded: false, coyote: 0, jumpBuf: 0, facing: 1, squash: 0, dead: false };
   const keys = { L: false, R: false, J: false, JPressed: false };
@@ -347,7 +385,8 @@
     redBtn = lv.redButton ? { ...lv.redButton, spots: lv.redButton.spots ? lv.redButton.spots.map((sp) => ({ ...sp })) : null } : null;
     dragPlate = lv.dragPlate ? { ...lv.dragPlate } : null;
     clones = []; roomShrink = 0; roomTilt = 0; eyeAlert = 0; idleTime = 0;
-    stepTimer = 0; stepAlt = false; lastGag = -1; tapCooldown = 0; discoTimer = 0; discoStep = 0; spawnedLanded = false;
+    stepTimer = 0; stepAlt = false; spawnedLanded = false;
+    currentGag = -1; lastGag = -1; gagTimer = 0; gagDuration = 0; gagCooldown = 0; gagSubTimer = 0; gagSubStep = 0;
     draggingPlate = false; deathFreeze = 0; particles = [];
 
     p.x = lv.spawn.x; p.y = lv.spawn.y; p.vx = 0; p.vy = 0;
@@ -504,24 +543,52 @@
     if (!movingInput && p.grounded) {
       idleTime += dt;
       if (idleTime > 5 && idleTime < 5.05) say('take your time, i’m paid hourly.');
-      if (idleTime > 2.0) {
-        const gag = Math.floor((idleTime - 2.0) / 3.2) % 4;
-        if (gag !== lastGag) {
-          lastGag = gag;
-          tapCooldown = 0; discoTimer = 0; discoStep = 0;
-          if (gag === 1) sfxWave();
-          else if (gag === 2) sfxScratch();
-        }
-        if (gag === 0) {
-          tapCooldown -= dt;
-          if (tapCooldown <= 0) { sfxFootTap(); tapCooldown = 0.48; }
-        } else if (gag === 3) {
-          discoTimer -= dt;
-          if (discoTimer <= 0) { sfxDiscoBeat(discoStep++); discoTimer = 0.285; }
+      if (idleTime > 1.8) {
+        if (currentGag === -1) {
+          gagCooldown -= dt;
+          if (gagCooldown <= 0) {
+            currentGag = pickNextGag();
+            lastGag = currentGag;
+            gagTimer = 0;
+            gagSubTimer = 0;
+            gagSubStep = 0;
+            gagDuration = (currentGag === 5 ? 3.5 : currentGag === 6 ? 2.8 : 2.9) + Math.random() * 0.7;
+            if (currentGag === 1) sfxWave();
+            else if (currentGag === 2) sfxScratch();
+            else if (currentGag === 4) sfxYawn();
+            else if (currentGag === 5) sfxSnore();
+            else if (currentGag === 6) sfxPeekaboo(false);
+            else if (currentGag === 8) sfxWobble();
+            else if (currentGag === 9) sfxShrug();
+          }
+        } else {
+          gagTimer += dt;
+          if (currentGag === 0) {
+            gagSubTimer -= dt;
+            if (gagSubTimer <= 0) { sfxFootTap(); gagSubTimer = 0.48; }
+          } else if (currentGag === 3) {
+            gagSubTimer -= dt;
+            if (gagSubTimer <= 0) { sfxDiscoBeat(gagSubStep++); gagSubTimer = 0.285; }
+          } else if (currentGag === 5 && gagTimer > 1.55 && gagSubStep === 0) {
+            gagSubStep = 1; sfxSnore();
+          } else if (currentGag === 6) {
+            if (gagTimer > 1.15 && gagSubStep === 0) { gagSubStep = 1; sfxPeekaboo(true); }
+            else if (gagTimer > 2.05 && gagSubStep === 1) { gagSubStep = 2; sfxPeekaboo(false); }
+            else if (gagTimer > 2.5 && gagSubStep === 2) { gagSubStep = 3; sfxPeekaboo(true); }
+          } else if (currentGag === 7) {
+            gagSubTimer -= dt;
+            if (gagSubTimer <= 0) { sfxJack(gagSubStep % 2 === 0); gagSubStep++; gagSubTimer = 0.34; }
+          } else if (currentGag === 8 && gagTimer > 1.45 && gagSubStep === 0) {
+            gagSubStep = 1; sfxWobble();
+          }
+          if (gagTimer >= gagDuration) {
+            currentGag = -1;
+            gagCooldown = 0.55 + Math.random() * 0.65;
+          }
         }
       }
     } else {
-      idleTime = 0; lastGag = -1; tapCooldown = 0; discoTimer = 0; discoStep = 0;
+      idleTime = 0; currentGag = -1; gagTimer = 0; gagCooldown = 0; gagSubTimer = 0; gagSubStep = 0;
     }
 
     if (hasTilt(lv)) {
@@ -865,13 +932,13 @@
       const bodyCol = hasSuperJump(lv) ? '#3B3147' : '#2B2D42';
       const moving = Math.abs(p.vx) > 18;
       const inAir = !p.grounded;
-      const funnyIdle = p.grounded && !moving && idleTime > 2.0;
-      const gag = funnyIdle ? Math.floor((idleTime - 2.0) / 3.2) % 4 : -1;
-      const gagT = funnyIdle ? (idleTime - 2.0) % 3.2 : 0;
+      const funnyIdle = p.grounded && !moving && currentGag !== -1;
+      const gag = funnyIdle ? currentGag : -1;
+      const gagT = funnyIdle ? gagTimer : 0;
 
       // Ground contact shadow
       if (p.grounded && gravDir === 1) {
-        const shScale = gag === 3 ? 1 + Math.sin(time * 9) * 0.08 : 1;
+        const shScale = gag === 3 ? 1 + Math.sin(time * 9) * 0.08 : gag === 7 ? 0.85 + Math.abs(Math.sin(gagT * 9.2)) * 0.25 : 1;
         ctx.fillStyle = 'rgba(43,45,66,0.18)';
         ctx.beginPath(); ctx.ellipse(p.x + p.w / 2, p.y + p.h + 1, 13 * shScale, 3.5, 0, 0, Math.PI * 2); ctx.fill();
       }
@@ -883,7 +950,7 @@
       let lElbowX = -12, lElbowY = -1, rElbowX = 12, rElbowY = -1;
       let lookX = p.facing * 3.5, lookY = -7;
       let blink = (Math.sin(time * 1.1) > 0.985 && !inAir);
-      let brows = false, doodle = '';
+      let brows = false, doodle = '', mouth = '', handsFront = false;
 
       if (inAir) {
         if (p.vy * gravDir < 0) {
@@ -914,7 +981,7 @@
         rHandX = 13.5 + swing * 5.5; rHandY = 3.5 + bob - Math.abs(swing) * 1.5;
       } else if (funnyIdle) {
         if (gag === 0) {
-          // Gag 1: Impatient foot tap + hands on hips!
+          // Gag 0: Impatient foot tap + hands on hips!
           const tap = Math.abs(Math.sin(time * 13));
           bob = Math.sin(time * 4) * 0.7;
           rFootY = 12.5 - tap * 4.2;
@@ -923,25 +990,25 @@
           lookX = 0; lookY = -7; brows = true;
           doodle = tap > 0.75 ? 'tap' : '';
         } else if (gag === 1) {
-          // Gag 2: Big goofy wave straight at the player!
+          // Gag 1: Big goofy wave straight at the player!
           const wv = Math.sin(time * 14);
           bob = Math.sin(time * 6) * 1.1;
           tilt = -0.06 + wv * 0.05;
           lElbowX = -12; lElbowY = -1; lHandX = -14; lHandY = 3.5;
           rElbowX = 14; rElbowY = -9; rHandX = 16.5 + wv * 4.5; rHandY = -16.5 + Math.abs(wv) * 2;
-          lookX = 0; lookY = -7.5; blink = gagT > 2.4 && gagT < 2.55;
+          lookX = 0; lookY = -7.5; blink = gagT > 2.0 && gagT < 2.18;
           doodle = 'hi?';
         } else if (gag === 2) {
-          // Gag 3: Suspicious look-around + scratching head!
+          // Gag 2: Suspicious look-around + scratching head!
           const sc = Math.sin(time * 16);
           lookX = Math.sin(gagT * 3.1) * 4.5;
-          lookY = gagT > 1.8 ? -9.5 : -6.5;
+          lookY = gagT > 1.5 ? -9.5 : -6.5;
           lElbowX = -12; lElbowY = -1; lHandX = -13.5; lHandY = 3.5;
           rElbowX = 15; rElbowY = -12; rHandX = 7 + sc * 2.5; rHandY = -16.5;
-          tilt = -0.07;
+          tilt = -0.07; handsFront = true;
           doodle = '?';
-        } else {
-          // Gag 4: Silly disco wiggle dance!
+        } else if (gag === 3) {
+          // Gag 3: Silly disco wiggle dance!
           const d = Math.sin(time * 11);
           swayX = d * 3;
           bob = -Math.abs(Math.sin(time * 11)) * 2.5;
@@ -951,6 +1018,77 @@
           rElbowX = 14; rElbowY = -6 - d * 4; rHandX = 17.5; rHandY = -11 - d * 7;
           lookX = d * 2.5; lookY = -7.5;
           doodle = '♪';
+        } else if (gag === 4) {
+          // Gag 4: Big sleepy stretch & yawn!
+          const st = Math.sin(Math.min(1, gagT / 0.8) * Math.PI * 0.5) * (gagT > 2.3 ? Math.max(0, 1 - (gagT - 2.3) / 0.6) : 1);
+          bob = -st * 2.2;
+          tilt = -st * 0.08;
+          lElbowX = -12 - st * 2; lElbowY = -3 - st * 8; lHandX = -11 - st * 3; lHandY = -1 - st * 17;
+          rElbowX = 12 + st * 2; rElbowY = -3 - st * 8; rHandX = 11 + st * 3; rHandY = -1 - st * 17;
+          lookX = 0; lookY = -8; blink = st > 0.35;
+          mouth = st > 0.45 ? 'o' : '';
+          doodle = st > 0.6 ? 'yawn' : '';
+        } else if (gag === 5) {
+          // Gag 5: Dozing off / quick nap then startled awake!
+          const wake = gagT > 2.95;
+          if (!wake) {
+            const nod = Math.sin(gagT * 2.8);
+            bob = 1.6 + Math.max(0, nod) * 1.4;
+            tilt = 0.08 + nod * 0.06;
+            lElbowX = -11; lElbowY = 0; lHandX = -9; lHandY = 5;
+            rElbowX = 11; rElbowY = 0; rHandX = 9; rHandY = 5;
+            lookX = 1; lookY = -5.5; blink = true;
+            doodle = 'zZz';
+          } else {
+            bob = -2.2;
+            lElbowX = -14; lElbowY = -9; lHandX = -17; lHandY = -15;
+            rElbowX = 14; rElbowY = -9; rHandX = 17; rHandY = -15;
+            lookX = 0; lookY = -8; blink = false;
+            mouth = 'o'; doodle = '!';
+          }
+        } else if (gag === 6) {
+          // Gag 6: Peek-a-Boo! Cover eyes then pop open!
+          const peek = (gagT > 1.15 && gagT < 2.05) || gagT >= 2.5;
+          handsFront = true; lookX = 0; lookY = -7;
+          if (!peek) {
+            bob = 0.8;
+            lElbowX = -13; lElbowY = -4; lHandX = -4.2; lHandY = -7;
+            rElbowX = 13; rElbowY = -4; rHandX = 4.5; rHandY = -7;
+            blink = true; doodle = '...';
+          } else {
+            bob = -1.8;
+            lElbowX = -14; lElbowY = -6; lHandX = -17.5; lHandY = -11.5;
+            rElbowX = 14; rElbowY = -6; rHandX = 17.5; rHandY = -11.5;
+            blink = false; mouth = 'o'; doodle = 'boo!';
+          }
+        } else if (gag === 7) {
+          // Gag 7: Tiny jumping-jack warm-up!
+          const j = Math.abs(Math.sin(gagT * 9.2));
+          bob = -j * 4.5;
+          lFootX = -4 - j * 4.5; rFootX = 4 + j * 4.5;
+          lFootY = 12.5 - j * 2.5; rFootY = 12.5 - j * 2.5;
+          lElbowX = -13 - j * 2; lElbowY = -2 - j * 8; lHandX = -14 + j * 4; lHandY = 2 - j * 18;
+          rElbowX = 13 + j * 2; rElbowY = -2 - j * 8; rHandX = 14 - j * 4; rHandY = 2 - j * 18;
+          lookX = 0; lookY = -7.5; blink = false;
+          doodle = j > 0.72 ? 'hep!' : '';
+        } else if (gag === 8) {
+          // Gag 8: Balancing act / tip-toe wobble!
+          const w = Math.sin(gagT * 5.6);
+          tilt = w * 0.24; swayX = w * 3.2; bob = -0.6;
+          lFootX = -3; lFootY = 12.5;
+          rFootX = 7 + w * 2; rFootY = 10 - Math.abs(w) * 2.5;
+          lElbowX = -14; lElbowY = -6 - w * 4; lHandX = -18.5; lHandY = -7 - w * 6;
+          rElbowX = 14; rElbowY = -6 + w * 4; rHandX = 18.5; rHandY = -7 + w * 6;
+          lookX = w * 3.2; lookY = -7;
+          mouth = 'o'; doodle = 'whoa';
+        } else {
+          // Gag 9: Deadpan sneaky shrug!
+          const sh = Math.sin(Math.min(1, gagT / 0.45) * Math.PI * 0.5);
+          bob = -sh * 0.8; tilt = 0.08 * Math.sin(gagT * 2.4);
+          lElbowX = -15.5; lElbowY = -1 - sh * 3; lHandX = -17.5; lHandY = -6 - sh * 4;
+          rElbowX = 15.5; rElbowY = -1 - sh * 3; rHandX = 17.5; rHandY = -6 - sh * 4;
+          lookX = 0; lookY = -7; blink = false;
+          mouth = 'flat'; doodle = 'idk';
         }
       } else {
         // Gentle relaxed breathing idle
@@ -958,6 +1096,19 @@
         lHandY = 2.5 + bob * 0.8;
         rHandY = 2.5 + bob * 0.8;
       }
+
+      const drawArms = () => {
+        ctx.strokeStyle = bodyCol; ctx.lineWidth = 4.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-9.5, -4.5 + bob); ctx.lineTo(lElbowX, lElbowY); ctx.lineTo(lHandX, lHandY);
+        ctx.moveTo(9.5, -4.5 + bob); ctx.lineTo(rElbowX, rElbowY); ctx.lineTo(rHandX, rHandY);
+        ctx.stroke();
+        ctx.fillStyle = bodyCol;
+        ctx.beginPath();
+        ctx.arc(lHandX, lHandY, 2.5, 0, Math.PI * 2);
+        ctx.arc(rHandX, rHandY, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      };
 
       ctx.save();
       ctx.translate(p.x + p.w / 2 + swayX, p.y + p.h / 2);
@@ -977,24 +1128,15 @@
       ctx.ellipse(rFootX + (moving ? p.facing * 1.5 : 0), rFootY, 3.6, 2.5, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Arms & little round hands
-      ctx.strokeStyle = bodyCol; ctx.lineWidth = 4.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      ctx.beginPath();
-      ctx.moveTo(-9.5, -4.5 + bob); ctx.lineTo(lElbowX, lElbowY); ctx.lineTo(lHandX, lHandY);
-      ctx.moveTo(9.5, -4.5 + bob); ctx.lineTo(rElbowX, rElbowY); ctx.lineTo(rHandX, rHandY);
-      ctx.stroke();
-      ctx.fillStyle = bodyCol;
-      ctx.beginPath();
-      ctx.arc(lHandX, lHandY, 2.5, 0, Math.PI * 2);
-      ctx.arc(rHandX, rHandY, 2.5, 0, Math.PI * 2);
-      ctx.fill();
+      // Arms behind torso (unless gag needs hands covering face/head)
+      if (!handsFront) drawArms();
 
       // Torso (slightly rounded clay block)
       ctx.fillStyle = bodyCol;
       ctx.beginPath(); ctx.roundRect(-11, -15 + bob, 22, 21, 8); ctx.fill();
       if (hasSuperJump(lv)) { ctx.strokeStyle = '#D4A359'; ctx.lineWidth = 2; ctx.stroke(); }
 
-      // Expressive eyes + blink + impatient brows
+      // Expressive eyes + blink + impatient brows + tiny mouth
       ctx.fillStyle = '#F7EFE6';
       if (blink) {
         ctx.fillRect(lookX - 6.5, lookY, 5, 1.8);
@@ -1012,12 +1154,21 @@
         ctx.moveTo(lookX + 7.2, lookY - 4.2); ctx.lineTo(lookX + 2.6, lookY - 2.6);
         ctx.stroke();
       }
+      if (mouth === 'o') {
+        ctx.fillStyle = '#F7EFE6';
+        ctx.beginPath(); ctx.ellipse(lookX + 0.4, lookY + 5.2, 2.1, 2.4, 0, 0, Math.PI * 2); ctx.fill();
+      } else if (mouth === 'flat') {
+        ctx.fillStyle = '#F7EFE6';
+        ctx.fillRect(lookX - 2.5, lookY + 4.8, 6, 1.6);
+      }
+
+      if (handsFront) drawArms();
       ctx.restore();
 
       // Tiny playful idle doodle floating above head
       if (doodle && !inAir && !moving) {
         ctx.save();
-        ctx.fillStyle = gag === 1 ? '#4F8A6B' : '#A93F2A';
+        ctx.fillStyle = (gag === 1 || gag === 6) ? '#4F8A6B' : (gag === 4 || gag === 5) ? '#4A8C9B' : '#A93F2A';
         ctx.font = '800 10px ui-monospace, monospace'; ctx.textAlign = 'center';
         const dy = gravDir === 1 ? p.y - 8 - Math.sin(time * 6) * 2 : p.y + p.h + 16;
         ctx.fillText(doodle, p.x + p.w / 2 + swayX, dy);
