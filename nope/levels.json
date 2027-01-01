@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "packVersion": 6,
+  "packVersion": 7,
   "updatedAt": "2027-01-01",
   "minEngineVersion": 1,
   "levels": [
@@ -40,7 +40,8 @@
           "w": 32,
           "h": 28
         }
-      ]
+      ],
+      "theme": "foyer"
     },
     {
       "id": "lv_01",
@@ -70,7 +71,8 @@
         "x": 470,
         "y": 235,
         "radius": 220
-      }
+      },
+      "theme": "atelier"
     },
     {
       "id": "lv_02",
@@ -108,7 +110,8 @@
           "w": 32,
           "h": 28
         }
-      ]
+      ],
+      "theme": "atelier"
     },
     {
       "id": "lv_03",
@@ -185,7 +188,8 @@
           "w": 34,
           "h": 28
         }
-      ]
+      ],
+      "theme": "atelier"
     },
     {
       "id": "lv_04",
@@ -237,7 +241,8 @@
         "w": 205,
         "h": 36,
         "label": "04 · LOOSE DECOR"
-      }
+      },
+      "theme": "atelier"
     },
     {
       "id": "lv_05",
@@ -315,7 +320,8 @@
           "h": 28,
           "inverted": true
         }
-      ]
+      ],
+      "theme": "atelier"
     },
     {
       "id": "lv_06",
@@ -367,7 +373,8 @@
           "dx": 42,
           "speed": 1.9
         }
-      ]
+      ],
+      "theme": "greenhouse"
     },
     {
       "id": "lv_07",
@@ -426,7 +433,8 @@
           "w": 32,
           "h": 28
         }
-      ]
+      ],
+      "theme": "greenhouse"
     },
     {
       "id": "lv_08",
@@ -472,7 +480,8 @@
           "dx": 44,
           "speed": 1.9
         }
-      ]
+      ],
+      "theme": "greenhouse"
     },
     {
       "id": "lv_09",
@@ -517,7 +526,8 @@
           "dx": 42,
           "speed": 2.0
         }
-      ]
+      ],
+      "theme": "greenhouse"
     },
     {
       "id": "lv_10",
@@ -597,7 +607,8 @@
           "dx": 24,
           "speed": 2.0
         }
-      ]
+      ],
+      "theme": "greenhouse"
     },
     {
       "id": "lv_11",
@@ -647,7 +658,8 @@
           "w": 32,
           "h": 28
         }
-      ]
+      ],
+      "theme": "observatory"
     },
     {
       "id": "lv_12",
@@ -739,7 +751,8 @@
           "dx": 38,
           "speed": 2.0
         }
-      ]
+      ],
+      "theme": "observatory"
     },
     {
       "id": "lv_13",
@@ -798,7 +811,8 @@
           "w": 32,
           "h": 28
         }
-      ]
+      ],
+      "theme": "observatory"
     },
     {
       "id": "lv_14",
@@ -871,7 +885,8 @@
           "w": 32,
           "h": 28
         }
-      ]
+      ],
+      "theme": "observatory"
     },
     {
       "id": "lv_15",
@@ -972,7 +987,8 @@
           "radius": 185,
           "needsSound": true
         }
-      ]
+      ],
+      "theme": "observatory"
     },
     {
       "id": "lv_16",
@@ -1051,7 +1067,8 @@
         "w": 140,
         "h": 34,
         "label": "16 · TINY FERRY"
-      }
+      },
+      "theme": "kiln"
     },
     {
       "id": "lv_17",
@@ -1139,7 +1156,8 @@
           "h": 28,
           "inverted": true
         }
-      ]
+      ],
+      "theme": "kiln"
     },
     {
       "id": "lv_18",
@@ -1200,7 +1218,8 @@
           "dx": 30,
           "speed": 2.1
         }
-      ]
+      ],
+      "theme": "kiln"
     },
     {
       "id": "lv_19",
@@ -1278,7 +1297,8 @@
           "radius": 180,
           "needsSound": true
         }
-      ]
+      ],
+      "theme": "kiln"
     },
     {
       "id": "lv_20",
@@ -1352,7 +1372,8 @@
           "speed": 1.9,
           "phase": 0.4
         }
-      ]
+      ],
+      "theme": "kiln"
     },
     {
       "id": "lv_21",
@@ -1439,7 +1460,8 @@
           "dy": 12,
           "speed": 2.4
         }
-      ]
+      ],
+      "theme": "vault"
     },
     {
       "id": "lv_22",
@@ -1543,7 +1565,8 @@
           "speed": 2.1,
           "phase": 1.6
         }
-      ]
+      ],
+      "theme": "vault"
     },
     {
       "id": "lv_23",
@@ -1613,7 +1636,8 @@
           "speed": 2.1,
           "phase": 1.4
         }
-      ]
+      ],
+      "theme": "vault"
     },
     {
       "id": "lv_24",
@@ -1719,7 +1743,8 @@
           "radius": 195,
           "needsSound": true
         }
-      ]
+      ],
+      "theme": "vault"
     },
     {
       "id": "lv_25",
@@ -1860,7 +1885,8 @@
           "radius": 190,
           "needsSound": true
         }
-      ]
+      ],
+      "theme": "vault"
     }
   ]
 }
