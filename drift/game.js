@@ -1695,10 +1695,37 @@
     syncHUD();
   }
 
+  function getShareUrl() {
+    if (window.DriftAndroid) {
+      return 'https://play.google.com/store/apps/details?id=com.pocketarcstudio.drift';
+    }
+    try {
+      const loc = window.location || {};
+      const proto = String(loc.protocol || '');
+      const host = String(loc.hostname || '').toLowerCase();
+      const ref = String((typeof document !== 'undefined' && document.referrer) || '').toLowerCase();
+      if (proto === 'file:') {
+        return 'https://play.google.com/store/apps/details?id=com.pocketarcstudio.drift';
+      }
+      if (host.includes('itch.zone') || host.includes('itch.io') || ref.includes('itch.io')) {
+        return 'https://pocketarcstudio.itch.io/drift';
+      }
+      if (host.includes('poki') || host.includes('crazygames') || ref.includes('poki.com') || ref.includes('crazygames.com')) {
+        return '';
+      }
+      if ((proto === 'https:' || proto === 'http:') && loc.origin && loc.pathname) {
+        return `${loc.origin}${loc.pathname}`;
+      }
+    } catch (_) {}
+    return '';
+  }
+
   function buildShareText() {
     const modeLabel = mode === 'daily' ? 'Daily' : (mode === 'rush' ? 'Rush' : (mode === 'zen' ? 'Zen' : 'Classic'));
     const extra = mode === 'daily' ? `${gatesCleared} gates` : (mode === 'rush' ? `${shatters} shatters` : `Z${zone}`);
-    return `DRIFT (${modeLabel}) — ${Math.floor(score)} pts · ×${maxCombo} combo · ${extra}\nPlay: https://pocketarcstudio.itch.io/drift`;
+    const head = `DRIFT (${modeLabel}) — ${Math.floor(score)} pts · ×${maxCombo} combo · ${extra}`;
+    const url = getShareUrl();
+    return url ? `${head}\nPlay: ${url}` : head;
   }
 
   function shareScore() {
