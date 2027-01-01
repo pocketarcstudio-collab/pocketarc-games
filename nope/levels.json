@@ -1,9 +1,47 @@
 {
   "schemaVersion": 1,
-  "packVersion": 5,
+  "packVersion": 6,
   "updatedAt": "2027-01-01",
   "minEngineVersion": 1,
   "levels": [
+    {
+      "id": "lv_00",
+      "minEngineVersion": 4,
+      "name": "00 · WARM UP",
+      "sys": "welcome! walk right, hop the bump, reach the door.",
+      "hint": "When normal jumping stops working later, look outside the room — the top bar isn’t just decoration.",
+      "mode": "tutorial",
+      "spawn": {
+        "x": 68,
+        "y": 360
+      },
+      "door": {
+        "x": 794,
+        "y": 332
+      },
+      "solids": [
+        {
+          "x": 0,
+          "y": 390,
+          "w": 900,
+          "h": 120
+        },
+        {
+          "x": 310,
+          "y": 344,
+          "w": 125,
+          "h": 46
+        }
+      ],
+      "spikes": [
+        {
+          "x": 545,
+          "y": 362,
+          "w": 32,
+          "h": 28
+        }
+      ]
+    },
     {
       "id": "lv_01",
       "minEngineVersion": 1,

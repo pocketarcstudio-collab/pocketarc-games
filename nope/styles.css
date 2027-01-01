@@ -171,6 +171,11 @@ code { padding: 1px 5px; border-radius: 5px; background: #E6D7C7; color: #2B2D42
 .lvl-card.locked .lvl-card-num { color: #8A7E74; font-size: 11px; }
 .lvl-card-name { font-size: 10px; color: #7C7167; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .lvl-card-time { font-size: 9.5px; font-family: ui-monospace, monospace; font-weight: 700; color: #4F8A6B; line-height: 1; }
+.lvl-card.tutorial {
+  grid-column: 1 / -1; flex-direction: row; gap: 10px; min-height: 40px; padding: 6px 14px;
+  border-style: dashed; border-color: #D4A359; background: rgba(212,163,89,0.08);
+}
+.lvl-card.tutorial .lvl-card-name { font-weight: 700; color: #5C544D; font-size: 11px; }
 
 .ota-meta {
   margin-top: 12px; padding-top: 10px; border-top: 1px solid #E6D7C7;
