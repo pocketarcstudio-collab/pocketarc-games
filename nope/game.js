@@ -242,17 +242,9 @@
     LEVELS.forEach((lv, i) => {
       const done = !!save.clearedIds[lv.id];
       const unlocked = isUnlocked(i);
-      const dot = document.createElement('button');
-      dot.className = 'lvl-dot' + (i === levelIdx ? ' active' : '') + (done ? ' done' : '') + (!unlocked ? ' locked' : '');
-      dot.textContent = unlocked ? String(i + 1).padStart(2, '0') : '🔒';
-      dot.title = unlocked ? lv.name : `Clear level ${String(i).padStart(2, '0')} first`;
-      if (!unlocked) {
-        dot.setAttribute('aria-disabled', 'true');
-        dot.addEventListener('click', () => showOtaToast(`Clear level ${String(i).padStart(2, '0')} to unlock!`));
-      } else {
-        dot.addEventListener('click', () => { ensureAc(); loadLevel(i, false, true); });
-      }
-      lvlStripEl.appendChild(dot);
+      const seg = document.createElement('span');
+      seg.className = 'prog-seg' + (i === levelIdx ? ' active' : done ? ' done' : '');
+      lvlStripEl.appendChild(seg);
 
       const card = document.createElement('button');
       card.className = 'lvl-card' + (i === levelIdx ? ' active' : done ? ' done' : '') + (!unlocked ? ' locked' : '');
@@ -887,7 +879,15 @@
     if (muted && eye) say('rude. fine, the eye is deaf now.');
   });
   document.getElementById('btnNudge').addEventListener('click', () => { say('HINT: ' + LEVELS[levelIdx].hint); });
-  document.getElementById('btnLevels').addEventListener('click', () => { renderLevels(); levelsModal.classList.remove('hidden'); });
+  const openLevels = () => { renderLevels(); levelsModal.classList.remove('hidden'); };
+  document.getElementById('btnLevels').addEventListener('click', openLevels);
+  lvlTitleEl.addEventListener('click', openLevels);
+  lvlStripEl.addEventListener('click', openLevels);
+  lvlStripEl.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLevels(); }
+  });
+  levelsModal.addEventListener('click', (e) => { if (e.target === levelsModal) levelsModal.classList.add('hidden'); });
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') levelsModal.classList.add('hidden'); });
   document.getElementById('btnCloseLevels').addEventListener('click', () => levelsModal.classList.add('hidden'));
   document.getElementById('btnCheckUpdates').addEventListener('click', () => { ensureAc(); syncLevelsOTA(true); });
   document.getElementById('btnPlayAgain').addEventListener('click', () => { save.deaths = 0; save.clearedIds = {}; persist(); loadLevel(0, false, true); });
