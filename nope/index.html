@@ -98,8 +98,9 @@
           Want us to add more levels? <strong>Rate NOPE.</strong> and share your feedback — new chambers arrive over the air!
         </p>
         <div class="win-actions">
-          <a id="btnRate" class="btn-ui btn-brass btn-md" href="https://play.google.com/store/apps/details?id=com.pocketarcstudio.nope" target="_blank" rel="noopener noreferrer">★ RATE GAME</a>
-          <a id="btnFeedback" class="btn-ui btn-md" href="mailto:pocketarcstudio@gmail.com?subject=NOPE.%20Feedback%20%26%20More%20Levels">SHARE FEEDBACK</a>
+          <button id="btnShare" class="btn-ui btn-brass btn-md">↗ SHARE CARD</button>
+          <a id="btnRate" class="btn-ui btn-md" href="https://play.google.com/store/apps/details?id=com.pocketarcstudio.nope" target="_blank" rel="noopener noreferrer">★ RATE</a>
+          <a id="btnFeedback" class="btn-ui btn-md" href="mailto:pocketarcstudio@gmail.com?subject=NOPE.%20Feedback%20%26%20More%20Levels">FEEDBACK</a>
         </div>
         <button id="btnPlayAgain" class="btn-ui btn-sm-link">Play again from 00</button>
       </div>
@@ -115,7 +116,10 @@
         <div id="levelsGrid" class="levels-grid"></div>
         <div class="ota-meta">
           <span id="otaStatus">Pack v8 · Local</span>
-          <button id="btnCheckUpdates" class="btn-ui" style="padding:3px 9px;font-size:11px;">Check for levels</button>
+          <div class="ota-meta-actions">
+            <button id="btnBgm" class="btn-ui" style="padding:3px 9px;font-size:11px;" title="Toggle background music only (does not affect Eye puzzles)">♫ Music: ON</button>
+            <button id="btnCheckUpdates" class="btn-ui" style="padding:3px 9px;font-size:11px;">Check for levels</button>
+          </div>
         </div>
       </div>
     </div>

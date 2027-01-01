@@ -74,7 +74,7 @@
   const ctx = canvas.getContext('2d');
 
   // --- Audio Synth (100% procedural Web Audio, respects Mute) ---
-  let ac = null, muted = false, noiseBuf = null;
+  let ac = null, muted = false, bgmMuted = false, noiseBuf = null;
   let bgmBus = null, bgmFilter = null, bgmTimer = 0, bgmStep = 0, tabHidden = false;
   const BGM_STEP_SEC = 0.36; // ~83 BPM gentle eighth-note pulse
   const BGM_CHORDS = [
@@ -90,19 +90,20 @@
     bgmFilter.frequency.setValueAtTime(1150, a.currentTime);
     bgmFilter.Q.setValueAtTime(0.6, a.currentTime);
     bgmBus = a.createGain();
-    bgmBus.gain.setValueAtTime(muted || tabHidden ? 0.0001 : 1.0, a.currentTime);
+    bgmBus.gain.setValueAtTime((muted || bgmMuted || tabHidden) ? 0.0001 : 1.0, a.currentTime);
     bgmFilter.connect(bgmBus);
     bgmBus.connect(a.destination);
     return bgmBus;
   }
   function syncBgmGain() {
     if (!ac || !bgmBus) return;
-    const target = (muted || tabHidden) ? 0.0001 : (mode === 'play' ? 1.0 : 0.72);
+    const off = muted || bgmMuted || tabHidden;
+    const target = off ? 0.0001 : (mode === 'play' ? 1.0 : 0.72);
     bgmBus.gain.cancelScheduledValues(ac.currentTime);
-    bgmBus.gain.setTargetAtTime(target, ac.currentTime, muted || tabHidden ? 0.06 : 0.22);
+    bgmBus.gain.setTargetAtTime(target, ac.currentTime, off ? 0.06 : 0.22);
   }
   function bgmTone(f, d, type, vol, attack = 0.02, dl = 0) {
-    if (!ac || muted || tabHidden) return;
+    if (!ac || muted || bgmMuted || tabHidden) return;
     ensureBgmBus(ac);
     const now = ac.currentTime + dl;
     const o = ac.createOscillator(), g = ac.createGain();
@@ -115,7 +116,7 @@
     o.start(now); o.stop(now + d + 0.04);
   }
   function tickBgm(dt) {
-    if (!ac || ac.state !== 'running' || muted || tabHidden) return;
+    if (!ac || ac.state !== 'running' || muted || bgmMuted || tabHidden) return;
     bgmTimer -= dt;
     if (bgmTimer > 0) return;
     bgmTimer = BGM_STEP_SEC;
@@ -271,16 +272,18 @@
   const haptic = (p) => { try { navigator.vibrate?.(p); } catch (_) {} };
 
   // --- Save State (keyed by stable level ID so OTA inserts never scramble progress!) ---
-  let save = { clearedIds: {}, perfectIds: {}, bestTimes: {}, deaths: 0, muted: false };
+  let save = { clearedIds: {}, perfectIds: {}, bestTimes: {}, levelDeaths: {}, deaths: 0, muted: false, bgmMuted: false };
   try {
     const raw = localStorage.getItem(SAVE_KEY);
     if (raw) save = Object.assign(save, JSON.parse(raw));
     if (!save.clearedIds || typeof save.clearedIds !== 'object') save.clearedIds = {};
     if (!save.perfectIds || typeof save.perfectIds !== 'object') save.perfectIds = {};
     if (!save.bestTimes || typeof save.bestTimes !== 'object') save.bestTimes = {};
+    if (!save.levelDeaths || typeof save.levelDeaths !== 'object') save.levelDeaths = {};
     muted = !!save.muted;
+    bgmMuted = !!save.bgmMuted;
   } catch (_) {}
-  const persist = () => { try { save.muted = muted; localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (_) {} };
+  const persist = () => { try { save.muted = muted; save.bgmMuted = bgmMuted; localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (_) {} };
 
   // --- Runtime State ---
   let mode = 'title';
@@ -327,7 +330,10 @@
   const otaStatusEl = document.getElementById('otaStatus');
   const otaToastEl = document.getElementById('otaToast');
   const btnPlay = document.getElementById('btnPlay');
+  const btnShare = document.getElementById('btnShare');
+  const btnBgm = document.getElementById('btnBgm');
   const btnReset = document.getElementById('btnReset');
+  let lastWinData = null;
   const padL = document.getElementById('padL');
   const padR = document.getElementById('padR');
   const padJ = document.getElementById('padJ');
@@ -401,7 +407,13 @@
       ? `TUTORIAL + ${LEVELS.length - 1} CHAMBERS · ${clearedCount} CLEARED`
       : `${LEVELS.length} CHAMBERS · ${clearedCount} CLEARED`;
     otaStatusEl.textContent = `Pack v${currentPack.packVersion} · ${LEVELS.length} levels · ${otaSource}`;
+    updateBgmUI();
   }
+  const updateBgmUI = () => {
+    if (!btnBgm) return;
+    btnBgm.textContent = bgmMuted ? '♫ Music: OFF' : '♫ Music: ON';
+    btnBgm.classList.toggle('bgm-off', bgmMuted);
+  };
   const updateMuteUI = () => {
     btnMute.textContent = muted ? '🔇' : '🔊';
     const danger = eyes.some((e) => (e.needsSound ? muted : !muted));
@@ -604,10 +616,12 @@
     if (p.dead || clearAnim > 0) return;
     const text = reason || pickQuip(DEATH_QUIPS);
     p.dead = true; hitStop = 0.045; deathFreeze = 0.28; shake = 12; flash = 0.42;
-    save.deaths++; levelDeaths++; persist();
+    const lv = LEVELS[levelIdx];
+    save.deaths++; levelDeaths++;
+    save.levelDeaths[lv.id] = (save.levelDeaths[lv.id] || 0) + 1;
+    persist();
     deathCountEl.textContent = String(save.deaths);
 
-    const lv = LEVELS[levelIdx];
     if (hasCorpse(lv)) {
       const n = corpses.length;
       const slots = lv.corpseSlots || [
@@ -639,17 +653,116 @@
       const d = save.deaths;
       const crowns = LEVELS.filter((lv) => !!save.perfectIds[lv.id]).length;
       const totalTime = LEVELS.reduce((sum, lv) => sum + (save.bestTimes[lv.id] || 0), 0);
+      const rank = d <= 15 ? 'Source Code Reader' : d <= 35 ? 'QA Menace' : d <= 65 ? 'Suspicious Legend' : 'Certified Lab Rat';
+      const hardest = LEVELS
+        .map((lv) => ({ code: (lv.name.match(/^(\d+)/)?.[1] || lv.id), count: save.levelDeaths[lv.id] || 0 }))
+        .filter((x) => x.count > 0)
+        .sort((a, b) => b.count - a.count)
+        .slice(0, 3);
+      const hardestTxt = hardest.length ? hardest.map((h) => `#${h.code} (${h.count}☠)`).join(', ') : 'None!';
+      lastWinData = { total: LEVELS.length, crowns, deaths: d, totalTime, rank, hardest, hardestTxt };
       document.getElementById('winStats').textContent = `${LEVELS.length}/${LEVELS.length} Cleared · ${crowns} 👑 · ${d} ☠ · ${totalTime.toFixed(1)}s`;
-      document.getElementById('winRank').textContent = d <= 15 ? 'Source Code Reader' : d <= 35 ? 'QA Menace' : d <= 65 ? 'Suspicious Legend' : 'Certified Lab Rat';
+      document.getElementById('winRank').textContent = rank;
       const fb = document.getElementById('btnFeedback');
       if (fb) {
-        const body = encodeURIComponent(`I cleared all ${LEVELS.length} levels of NOPE.! (${crowns} flawless crowns, ${d} deaths, ${totalTime.toFixed(1)}s)\n\nMy feedback / ideas for more levels:\n`);
+        const body = encodeURIComponent(`I cleared all ${LEVELS.length} levels of NOPE.! (${crowns} flawless crowns, ${d} deaths, ${totalTime.toFixed(1)}s)\nHardest chambers: ${hardestTxt}\n\nMy feedback / ideas for more levels:\n`);
         fb.href = `mailto:pocketarcstudio@gmail.com?subject=${encodeURIComponent('NOPE. Feedback & More Levels')}&body=${body}`;
       }
       renderLevels(); winOverlay.classList.remove('hidden');
     } else {
       loadLevel(levelIdx + 1, false, true);
     }
+  }
+
+  function renderVictoryCardCanvas(data) {
+    const c = document.createElement('canvas');
+    c.width = 800; c.height = 420;
+    const g = c.getContext('2d');
+    const bg = g.createLinearGradient(0, 0, 0, 420);
+    bg.addColorStop(0, '#F7EFE6'); bg.addColorStop(1, '#E6D5C3');
+    g.fillStyle = bg; g.fillRect(0, 0, 800, 420);
+    g.fillStyle = 'rgba(182,160,139,0.16)';
+    for (const ax of [160, 400, 640]) { g.beginPath(); g.arc(ax, 380, 90, Math.PI, 0); g.fill(); }
+    // Brass card frame
+    g.strokeStyle = '#D4A359'; g.lineWidth = 5;
+    g.beginPath(); g.roundRect(22, 22, 756, 376, 26); g.stroke();
+    // Little NOPE. mascot with legs, arms & optional crown
+    g.save(); g.translate(150, 220);
+    g.fillStyle = 'rgba(43,45,66,0.14)';
+    g.beginPath(); g.ellipse(0, 56, 46, 10, 0, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = '#2B2D42'; g.lineWidth = 14; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(-18, 22); g.lineTo(-22, 48); g.moveTo(18, 22); g.lineTo(22, 48);
+    g.moveTo(-36, -6); g.lineTo(-56, -24); g.moveTo(36, -6); g.lineTo(56, -24); g.stroke();
+    g.fillStyle = '#2B2D42';
+    g.beginPath(); g.roundRect(-42, -46, 84, 78, 26); g.fill();
+    g.fillStyle = '#F7EFE6';
+    g.beginPath(); g.arc(-14, -14, 7.5, 0, Math.PI * 2); g.arc(16, -14, 7.5, 0, Math.PI * 2); g.fill();
+    if (data.crowns > 0) {
+      g.fillStyle = '#D4A359';
+      g.beginPath(); g.moveTo(-24, -46); g.lineTo(-28, -74); g.lineTo(-8, -58); g.lineTo(0, -80); g.lineTo(8, -58); g.lineTo(28, -74); g.lineTo(24, -46); g.closePath(); g.fill();
+    }
+    g.restore();
+    const hardestCardTxt = data.hardest && data.hardest.length
+      ? data.hardest.map((h) => `#${h.code} (${h.count})`).join(' · ')
+      : data.hardestTxt.replace(/☠/g, '');
+    // Typography
+    g.fillStyle = '#C8553D'; g.font = '800 14px ui-monospace, monospace';
+    g.fillText('POCKETARC STUDIO  ·  ALL CHAMBERS CLEARED', 255, 92);
+    g.fillStyle = '#2B2D42'; g.font = '900 58px ui-sans-serif, system-ui, sans-serif';
+    g.fillText('NOPE', 252, 154);
+    const nopeW = g.measureText('NOPE').width;
+    g.fillStyle = '#C8553D'; g.fillText('.', 254 + nopeW, 154);
+    g.fillStyle = '#4F8A6B'; g.font = '900 17px ui-monospace, monospace';
+    g.fillText(data.rank.toUpperCase(), 255, 190);
+    // Stat pills
+    const stats = [
+      ['CLEARED', `${data.total}/${data.total}`],
+      ['CROWNS', `${data.crowns} 👑`],
+      ['DEATHS', `${data.deaths}`],
+      ['TIME', `${data.totalTime.toFixed(1)}s`],
+    ];
+    stats.forEach(([lbl, val], idx) => {
+      const px = 255 + idx * 124, py = 216;
+      g.fillStyle = '#FFF9F2'; g.strokeStyle = '#DFD0C0'; g.lineWidth = 2;
+      g.beginPath(); g.roundRect(px, py, 114, 72, 14); g.fill(); g.stroke();
+      g.fillStyle = '#7C7167'; g.font = '800 10px ui-monospace, monospace';
+      g.fillText(lbl, px + 14, py + 24);
+      g.fillStyle = '#2B2D42'; g.font = '900 20px ui-monospace, monospace';
+      g.fillText(val, px + 14, py + 53);
+    });
+    g.fillStyle = '#6A635D'; g.font = '700 13px ui-monospace, monospace';
+    g.fillText(`Hardest chambers (deaths): ${hardestCardTxt}`, 255, 322);
+    g.fillStyle = '#A93F2A'; g.font = '800 13px ui-monospace, monospace';
+    g.fillText('pocketarcstudio-collab.github.io/pocketarc-games/nope/', 255, 362);
+    return c;
+  }
+
+  async function shareVictoryCard() {
+    if (!lastWinData) return;
+    ensureAc(); sfxClick();
+    const d = lastWinData;
+    const text = `I beat all ${d.total} chambers of NOPE.! 👑 ${d.crowns} flawless · ☠ ${d.deaths} deaths · ⏱ ${d.totalTime.toFixed(1)}s (${d.rank})\nHardest: ${d.hardestTxt}\nPlay free: https://pocketarcstudio-collab.github.io/pocketarc-games/nope/`;
+    const cardCanvas = renderVictoryCardCanvas(d);
+    const blob = await new Promise((res) => cardCanvas.toBlob(res, 'image/png'));
+    try {
+      if (blob && navigator.canShare) {
+        const file = new File([blob], 'nope-victory-card.png', { type: 'image/png' });
+        if (navigator.canShare({ files: [file] })) {
+          await navigator.share({ title: 'NOPE. — Victory Card', text, files: [file] });
+          showOtaToast('Victory card shared!');
+          return;
+        }
+      }
+    } catch (_) {}
+    let copied = false;
+    try { await navigator.clipboard.writeText(text); copied = true; } catch (_) {}
+    if (blob) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'nope-victory-card.png'; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+    showOtaToast(copied ? 'Card saved & result copied!' : 'Victory card saved!');
   }
 
   function winLevel() {
@@ -1738,8 +1851,16 @@
   });
   levelsModal.addEventListener('click', (e) => { if (e.target === levelsModal) levelsModal.classList.add('hidden'); });
   document.getElementById('btnCloseLevels').addEventListener('click', () => levelsModal.classList.add('hidden'));
+  btnBgm.addEventListener('click', () => {
+    bgmMuted = !bgmMuted;
+    persist();
+    updateBgmUI();
+    syncBgmGain();
+    showOtaToast(bgmMuted ? 'Background music OFF (puzzle audio unchanged)' : 'Background music ON');
+  });
+  btnShare.addEventListener('click', shareVictoryCard);
   document.getElementById('btnCheckUpdates').addEventListener('click', () => { ensureAc(); syncLevelsOTA(true); });
-  document.getElementById('btnPlayAgain').addEventListener('click', () => { save.deaths = 0; save.clearedIds = {}; save.perfectIds = {}; save.bestTimes = {}; persist(); loadLevel(0, false, true); });
+  document.getElementById('btnPlayAgain').addEventListener('click', () => { save.deaths = 0; save.clearedIds = {}; save.perfectIds = {}; save.bestTimes = {}; save.levelDeaths = {}; persist(); loadLevel(0, false, true); });
 
   resize();
   loadLevel(0, true, true);
