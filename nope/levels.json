@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "packVersion": 3,
+  "packVersion": 4,
   "updatedAt": "2027-01-01",
   "minEngineVersion": 1,
   "levels": [
@@ -8,8 +8,8 @@
       "id": "lv_01",
       "minEngineVersion": 1,
       "name": "01 · SHHH...",
-      "sys": "walking makes noise. that eye hears everything. know any way to stay quiet?",
-      "hint": "Tap the Mute button (🔊) at the top (or press M) so the Eye cannot hear you!",
+      "sys": "someone in here hates footsteps.",
+      "hint": "Maybe the problem isn’t inside the room. Check the top bar.",
       "mode": "soundSensor",
       "spawn": {
         "x": 80,
@@ -37,9 +37,9 @@
     {
       "id": "lv_02",
       "minEngineVersion": 1,
-      "name": "02 · STACK YOUR MISTAKES",
-      "sys": "that ledge is way too high for one jump... maybe your past tries can help?",
-      "hint": "Hit the spike twice — your fallen selves stack into stairs right beside the wall!",
+      "name": "02 · HIGHER GROUND",
+      "sys": "looks a little tall for one hop.",
+      "hint": "Failure doesn’t always vanish here. Try putting it to work.",
       "mode": "corpseLadder",
       "spawn": {
         "x": 92,
@@ -75,9 +75,9 @@
     {
       "id": "lv_03",
       "minEngineVersion": 1,
-      "name": "03 · SYSTEM.CFG",
-      "sys": "turn SPIKES off to pass the tunnel — wait, what happened to the bridge?",
-      "hint": "Uncheck SPIKES to slip under the spikes, stop before the gap, then turn SPIKES back ON to rebuild the bridge!",
+      "name": "03 · FINE PRINT",
+      "sys": "power comes with a trade-off.",
+      "hint": "Turning trouble off helps in the tunnel — not everywhere.",
       "mode": "cfgBox",
       "altLabel": "TUNNEL FLOOR",
       "spawn": {
@@ -152,9 +152,9 @@
     {
       "id": "lv_04",
       "minEngineVersion": 1,
-      "name": "04 · DRAG THE TITLE",
-      "sys": "that gap is way wider than the sign. good thing you can ride it like a raft!",
-      "hint": "Drop the sign in front of the gap, hop on, then drag it sideways (while standing on it!) past the spike!",
+      "name": "04 · LOOSE DECOR",
+      "sys": "nobody nailed that sign down properly.",
+      "hint": "Everything on screen counts as scenery... unless it doesn’t.",
       "mode": "dragTitle",
       "spawn": {
         "x": 80,
@@ -198,15 +198,15 @@
         "y": 120,
         "w": 205,
         "h": 36,
-        "label": "04 · DRAG & RIDE ME"
+        "label": "04 · LOOSE DECOR"
       }
     },
     {
       "id": "lv_05",
       "minEngineVersion": 1,
-      "name": "05 · SUPER JUMP",
-      "sys": "your jump got way stronger. try three light taps under the spiky ceiling.",
-      "hint": "Give Jump tiny quick taps (don’t hold!) to chain three short hops between floor and ceiling spikes.",
+      "name": "05 · TOO BOUNCY",
+      "sys": "your shoes feel weirdly energetic today.",
+      "hint": "Less pressure, shorter flight.",
       "mode": "superJump",
       "spawn": {
         "x": 66,
@@ -282,9 +282,9 @@
     {
       "id": "lv_06",
       "minEngineVersion": 1,
-      "name": "06 · TILTED ROOM",
-      "sys": "walking right tilts the whole floor downhill — and watch the gap in the middle.",
-      "hint": "Control your slide while fighting the lean, jump the gap and all three spikes!",
+      "name": "06 · OFF BALANCE",
+      "sys": "does this room feel slightly downhill to you?",
+      "hint": "Lean against the room before it decides where you go.",
       "mode": "tiltRoom",
       "spawn": {
         "x": 74,
@@ -332,9 +332,9 @@
     {
       "id": "lv_07",
       "minEngineVersion": 1,
-      "name": "07 · PRESS R TO CLONE",
-      "sys": "one gate, TWO blue plates. guess one person isn’t enough...",
-      "hint": "Press R (or CLONE) on Plate 1, jump the spike, press R on Plate 2, then walk right out!",
+      "name": "07 · TWO PLACES",
+      "sys": "one door. two weights. one you.",
+      "hint": "Look at the button that usually erases your progress. It changed jobs.",
       "mode": "cloneR",
       "spawn": {
         "x": 74,
@@ -391,9 +391,9 @@
     {
       "id": "lv_08",
       "minEngineVersion": 1,
-      "name": "08 · PAINT YOUR FLOOR",
-      "sys": "the floor is gone AND spikes are floating in the gap. keep moving that hand!",
-      "hint": "Sweep your mouse or finger under your feet across the gap and jump cleanly over both floating spikes.",
+      "name": "08 · MISSING FLOOR",
+      "sys": "the builders ran out of sandstone.",
+      "hint": "You’re pointing right at the solution.",
       "mode": "cursorFloor",
       "spawn": {
         "x": 72,
@@ -435,9 +435,9 @@
     {
       "id": "lv_09",
       "minEngineVersion": 1,
-      "name": "09 · FAKE VICTORY",
-      "sys": "congrats, you won! (also that eye is awake and there are spikes behind this card.)",
-      "hint": "1) Mute (M) to silence the Eye  2) Drag the \"YOU WON!\" card away  3) Jump both spikes to the real door!",
+      "name": "09 · CONGRATS!",
+      "sys": "oh, already done? really?",
+      "hint": "If a celebration feels too early, move it aside — and stay quiet.",
       "mode": "fakeCard",
       "spawn": {
         "x": 74,
@@ -478,9 +478,9 @@
     {
       "id": "lv_10",
       "minEngineVersion": 1,
-      "name": "10 · DO NOT PRESS",
-      "sys": "okay fine, press the red button 4 times — if you can catch it!",
-      "hint": "The red button moves after every hit! Press it 4 times (quietly near the Eye!) to drop the exit gate.",
+      "name": "10 · DO NOT TOUCH",
+      "sys": "definitely leave that red thing alone.",
+      "hint": "It won’t stay put once you bother it. Watch your volume too.",
       "mode": "redBtn",
       "spawn": {
         "x": 74,
@@ -555,9 +555,9 @@
     {
       "id": "lv_11",
       "minEngineVersion": 1,
-      "name": "11 · SHRINKING ROOM",
-      "sys": "every jump squeezes the room tighter — three spikes and a raised exit. waste nothing!",
-      "hint": "Clear all 3 spikes and hop onto the raised ledge in as few jumps as possible before the walls close in!",
+      "name": "11 · NO WASTING",
+      "sys": "this room has personal space issues.",
+      "hint": "Every jump costs breathing room. Count before you leap.",
       "mode": "shrinkRoom",
       "spawn": {
         "x": 96,
@@ -606,8 +606,8 @@
       "id": "lv_12",
       "minEngineVersion": 1,
       "name": "12 · MIDTERM EXAM",
-      "sys": "halfway there! quiet the eye, leave a clone, flip the switches, and cross the chasm!",
-      "hint": "1) Mute (M)  2) Press R on the blue plate  3) Turn SPIKES OFF through the tunnel  4) Turn SPIKES back ON to rebuild the bridge & hop out!",
+      "sys": "nothing new here — just old habits at once.",
+      "hint": "Silence, a spare, a switch, and a second thought before the gap.",
       "mode": "finale",
       "altLabel": "GRAVITY = DOWN",
       "spawn": {
@@ -695,9 +695,9 @@
     {
       "id": "lv_13",
       "minEngineVersion": 2,
-      "name": "13 · DOUBLE SHHH",
-      "sys": "two eyes, three spikes. muting once is still cheaper than dying twice.",
-      "hint": "Mute the sound (M) so neither Eye can hear you, then jump cleanly over all three spikes.",
+      "name": "13 · ALL EARS",
+      "sys": "company doubled. patience didn’t.",
+      "hint": "Same silence, sharper timing.",
       "mode": "soundSensor",
       "spawn": {
         "x": 64,
@@ -751,9 +751,9 @@
     {
       "id": "lv_14",
       "minEngineVersion": 2,
-      "name": "14 · TALLER MISTAKES",
-      "sys": "that wall got way taller. build a four-step staircase out of yourself!",
-      "hint": "Hit the spikes four times to stack a full staircase beside the wall, then jump up and climb out.",
+      "name": "14 · LONG WAY UP",
+      "sys": "even taller than last time.",
+      "hint": "Two tries won’t reach this ledge.",
       "mode": "corpseLadder",
       "minCorpses": 4,
       "corpseSlots": [
@@ -814,9 +814,9 @@
     {
       "id": "lv_15",
       "minEngineVersion": 2,
-      "name": "15 · SWITCH & RUN",
-      "sys": "mute the eye, turn spikes off through the tunnel, then turn them back on to bridge the wide gap!",
-      "hint": "1) Mute (M)  2) Turn SPIKES OFF under the low ceiling  3) Stop at the ledge, flip SPIKES ON  4) Jump both bridge spikes!",
+      "name": "15 · NOW YOU SEE IT",
+      "sys": "one toggle fixes half a problem.",
+      "hint": "Pause after the low ceiling and reconsider what you turned off.",
       "mode": "cfgBox",
       "altLabel": "TUNNEL FLOOR",
       "spawn": {
@@ -902,9 +902,9 @@
     {
       "id": "lv_16",
       "minEngineVersion": 2,
-      "name": "16 · RAFT EXPRESS",
-      "sys": "smaller sign, wider abyss, and an eye listening right in the middle.",
-      "hint": "Mute (M), drop the sign at the ledge, hop on, and carefully weave past the hanging spikes!",
+      "name": "16 · TINY FERRY",
+      "sys": "smaller ride. worse neighborhood.",
+      "hint": "Keep quiet, stay low, and steer carefully.",
       "mode": "dragTitle",
       "spawn": {
         "x": 66,
@@ -960,15 +960,15 @@
         "y": 112,
         "w": 160,
         "h": 34,
-        "label": "16 · TINY RAFT"
+        "label": "16 · TINY FERRY"
       }
     },
     {
       "id": "lv_17",
       "minEngineVersion": 2,
-      "name": "17 · THREAD THE NEEDLE",
-      "sys": "super jump is still stuck on — and the ceiling spikes moved even lower.",
-      "hint": "Mute (M) first, then use ultra-light quick taps on Jump to clear all four floor spikes without touching the ceiling!",
+      "name": "17 · LOW CEILING",
+      "sys": "still bouncy. even less headroom.",
+      "hint": "Barely brush the jump — and mind who’s listening.",
       "mode": "superJump",
       "spawn": {
         "x": 56,
@@ -1048,9 +1048,9 @@
     {
       "id": "lv_18",
       "minEngineVersion": 2,
-      "name": "18 · SLIDE & HIDE",
-      "sys": "the floor leans harder now, there are two gaps, and an eye is watching the drop.",
-      "hint": "Mute (M) first, then tap Left to control your speed while jumping both gaps and spikes!",
+      "name": "18 · STEEP DROP",
+      "sys": "gravity took a personal grudge.",
+      "hint": "Check your speed early, and hush before the middle.",
       "mode": "tiltRoom",
       "tiltStrength": 0.00034,
       "spawn": {
@@ -1110,9 +1110,9 @@
     {
       "id": "lv_19",
       "minEngineVersion": 2,
-      "name": "19 · TRIPLE SHIFT",
-      "sys": "two blue plates, tighter gaps, and an eye watching every jump. leave two clones behind!",
-      "hint": "Mute (M), leave a clone (R) on Plate 1, jump the spikes and leave a clone on Plate 2, then run through the open gate!",
+      "name": "19 · CROWDED",
+      "sys": "still only one of you?",
+      "hint": "You can keep a couple of stand-ins — just mind the noise and spikes.",
       "mode": "cloneR",
       "allowClone": true,
       "spawn": {
@@ -1181,9 +1181,9 @@
     {
       "id": "lv_20",
       "minEngineVersion": 2,
-      "name": "20 · BLIND BRUSH",
-      "sys": "paint your own floor across the canyon while dodging floating spikes AND the eye.",
-      "hint": "Mute (M), sweep your finger or cursor under your feet across the gap, and hop over every floating spike!",
+      "name": "20 · SKETCHBOOK",
+      "sys": "draw fast, step light.",
+      "hint": "Stay quiet and keep your pointer beneath your feet.",
       "mode": "cursorFloor",
       "spawn": {
         "x": 62,
@@ -1243,9 +1243,9 @@
     {
       "id": "lv_21",
       "minEngineVersion": 2,
-      "name": "21 · STILL LYING",
-      "sys": "a fake win card, a wide-awake eye, and a red button hiding behind it all.",
-      "hint": "1) Mute (M)  2) Drag the fake victory card away  3) Hit the jumping red button 3 times to drop the gate!",
+      "name": "21 · NICE TRY",
+      "sys": "it’s lying again.",
+      "hint": "Clear the banner, cut the noise, and look behind the curtain.",
       "mode": "fakeCard",
       "spawn": {
         "x": 64,
@@ -1322,9 +1322,9 @@
     {
       "id": "lv_22",
       "minEngineVersion": 2,
-      "name": "22 · BUTTON HUNT",
-      "sys": "five presses, two high ledges, two spikes, and one cranky eye.",
-      "hint": "Mute (M), chase the red button through all 5 spots (including both ledges), then slip through the open gate!",
+      "name": "22 · TAG",
+      "sys": "stop poking it. (actually, don’t.)",
+      "hint": "Up, down, left, right — it remembers where you haven’t looked.",
       "mode": "redBtn",
       "spawn": {
         "x": 60,
@@ -1415,9 +1415,9 @@
     {
       "id": "lv_23",
       "minEngineVersion": 2,
-      "name": "23 · CLAUSTROPHOBIA",
-      "sys": "four spikes, raised exit, awake eye, and walls that squeeze with every hop!",
-      "hint": "Mute (M) first! Plan crisp jumps over all 4 spikes and hop straight onto the raised exit ledge before the walls close in.",
+      "name": "23 · TIGHT FIT",
+      "sys": "the walls are getting impatient.",
+      "hint": "Quiet feet, zero spare hops.",
       "mode": "shrinkRoom",
       "shrinkStep": 36,
       "spawn": {
@@ -1478,8 +1478,8 @@
       "id": "lv_24",
       "minEngineVersion": 2,
       "name": "24 · THE GAUNTLET",
-      "sys": "two plates, an eye, a low spike tunnel, and a bridge tied to the spikes switch.",
-      "hint": "1) Mute (M)  2) Leave clones on both blue plates (R)  3) Turn SPIKES OFF under the ceiling  4) Turn SPIKES back ON to rebuild the bridge & jump out!",
+      "sys": "you already know every trick in here.",
+      "hint": "Two weights behind you, one careful flip ahead.",
       "mode": "finale",
       "altLabel": "TUNNEL FLOOR",
       "spawn": {
@@ -1574,8 +1574,8 @@
       "id": "lv_25",
       "minEngineVersion": 2,
       "name": "25 · GRAND FINALE",
-      "sys": "every trick in the building. silence the eye, clone up, ride the sign, hunt the button, and flip the switch!",
-      "hint": "1) Mute (M)  2) Press R on the blue plate  3) Hit red button #1  4) Ride the sign across the gap  5) Flip SPIKES OFF through the tunnel, then ON to cross the bridge & hit button #2!",
+      "sys": "last door. no mercy.",
+      "hint": "Everything you learned belongs in one run — quiet, copy, carry, tap, and toggle.",
       "mode": "finale",
       "altLabel": "GRAVITY = DOWN",
       "spawn": {
@@ -1658,7 +1658,7 @@
         "y": 150,
         "w": 148,
         "h": 34,
-        "label": "25 · BRIDGE ME"
+        "label": "25 · NOPE."
       },
       "eye": {
         "x": 455,

@@ -4,7 +4,7 @@ Playable browser versions of **PocketArc Studio** games hosted on GitHub Pages.
 
 ## Live Links
 - **DRIFT (v1.4.2):** https://pocketarcstudio-collab.github.io/pocketarc-games/drift/
-- **NOPE. (Pack v3 · 25 levels):** https://pocketarcstudio-collab.github.io/pocketarc-games/nope/
+- **NOPE. (Pack v4 · 25 levels):** https://pocketarcstudio-collab.github.io/pocketarc-games/nope/
 - **NOPE. OTA Levels JSON:** https://pocketarcstudio-collab.github.io/pocketarc-games/nope/levels.json
 - **Studio index:** https://pocketarcstudio-collab.github.io/pocketarc-games/
 - **Privacy Policies:** https://pocketarcstudio-collab.github.io/pocketarc-policies/
