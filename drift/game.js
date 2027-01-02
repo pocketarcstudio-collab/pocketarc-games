@@ -207,7 +207,7 @@
   // ---- Pilot Level & Rank XP ----
   let totalXp = Math.max(0, parseInt(safeGet(STORE.xp, '0'), 10) || 0);
   function xpNeededForLevel(lvl) {
-    return 120 + (lvl - 1) * 55;
+    return 300 + (lvl - 1) * 180 + Math.pow(lvl - 1, 2) * 35;
   }
   function getRankTitle(lvl) {
     if (lvl >= 15) return 'APEX';
@@ -235,21 +235,21 @@
   function awardRunXp(finalScore) {
     const prev = getRankInfo();
     const raw = Math.round(
-      Math.min(400, finalScore * 0.04) +
-      shardsCollected * 4 +
-      grazes * 6 +
-      gatesCleared * 18 +
-      wavesCleared * 30 +
-      Math.min(90, runTime)
+      Math.min(120, finalScore * 0.015) +
+      shardsCollected * 2 +
+      grazes * 2 +
+      gatesCleared * 8 +
+      wavesCleared * 15 +
+      Math.min(45, runTime * 0.5)
     );
-    const gained = runTime >= 2 || finalScore > 0 ? Math.max(15, raw) : 5;
+    const gained = runTime >= 2 || finalScore > 0 ? Math.max(10, raw) : 5;
     totalXp += gained;
     safeSet(STORE.xp, totalXp);
     const next = getRankInfo();
     let levelBonus = 0;
     if (next.level > prev.level) {
       for (let l = prev.level + 1; l <= next.level; l++) {
-        levelBonus += 30 + Math.min(120, (l - 1) * 15);
+        levelBonus += 25 + Math.min(100, (l - 1) * 10);
       }
       bankShards += levelBonus;
       runBankEarned += levelBonus;
@@ -327,10 +327,10 @@
 
   // ---- Permanent Upgrades Shop ----
   const UPGRADES = [
-    { id: 'dash', name: 'Quick Dash', sub: 'Shorter dash cooldown (-0.1s/lv)', costs: [60, 130, 240] },
-    { id: 'power', name: 'Power Cell', sub: 'Longer Magnet & Slow-Mo (+1s/lv)', costs: [60, 130, 240] },
-    { id: 'overdrive', name: 'Overdrive Core', sub: 'Faster Overdrive fill (+15%/lv)', costs: [75, 160, 280] },
-    { id: 'shield', name: 'Start Shield', sub: 'Begin every run with a 1-hit shield', costs: [150] },
+    { id: 'dash', name: 'Quick Dash', sub: 'Shorter dash cooldown (-0.06s/lv)', costs: [120, 260, 480, 820, 1300] },
+    { id: 'power', name: 'Power Cell', sub: 'Longer Magnet & Slow-Mo (+0.6s/lv)', costs: [120, 260, 480, 820, 1300] },
+    { id: 'overdrive', name: 'Overdrive Core', sub: 'Faster Overdrive fill (+10%/lv)', costs: [150, 320, 580, 960, 1500] },
+    { id: 'shield', name: 'Start Shield', sub: 'Begin every run with a 1-hit shield', costs: [450] },
   ];
   let upgradeLevels = { dash: 0, power: 0, overdrive: 0, shield: 0 };
   try {
@@ -345,14 +345,14 @@
     safeSet(STORE.upgrades, JSON.stringify(upgradeLevels));
   }
   function getDashCooldownMax() {
-    if (feverTimer > 0) return Math.max(0.38, 0.55 - upgradeLevels.dash * 0.05);
-    return Math.max(0.65, 0.98 - upgradeLevels.dash * 0.10);
+    if (feverTimer > 0) return Math.max(0.36, 0.55 - upgradeLevels.dash * 0.038);
+    return Math.max(0.62, 0.98 - upgradeLevels.dash * 0.06);
   }
   function getPowerBonus() {
-    return upgradeLevels.power * 1.0;
+    return upgradeLevels.power * 0.6;
   }
   function getOverdriveMult() {
-    return 1 + upgradeLevels.overdrive * 0.15;
+    return 1 + upgradeLevels.overdrive * 0.10;
   }
   function hasStartShield() {
     return mode === 'zen' || upgradeLevels.shield > 0;
