@@ -110,9 +110,21 @@
           <span id="dailyStreakBadge" class="streak-badge">0d</span>
         </div>
 
+        <div id="titleRankWrap" class="rank-strip" aria-label="Pilot rank and XP">
+          <div class="rank-top">
+            <span id="titleRankLabel" class="rank-name">LV 1 · ROOKIE</span>
+            <span id="titleXpText" class="rank-xp">0 / 120 XP</span>
+          </div>
+          <div class="rank-bar"><div id="titleRankFill" class="rank-bar-fill"></div></div>
+        </div>
+
         <button id="btnStart" type="button" class="primary-btn">PLAY</button>
 
         <div class="title-actions">
+          <button id="btnDailyGift" type="button" class="chip-btn gift-btn" aria-label="Daily reward">
+            <span>Gift</span>
+            <span id="giftDot" class="gift-dot hidden"></span>
+          </button>
           <button id="btnOpenSkins" type="button" class="chip-btn">
             <span class="chip-dot" id="equippedDot"></span>
             <span>Shop</span>
@@ -262,6 +274,19 @@
       </div>
     </section>
 
+    <!-- 7-Day Daily Login Gift Drawer -->
+    <section id="overlayDailyGift" class="overlay hidden">
+      <div class="sheet-card animate-pop">
+        <div class="sheet-head">
+          <h2 class="sheet-title">DAILY GIFT</h2>
+          <span id="giftStreakBadge" class="streak-badge">Day 1 / 7</span>
+        </div>
+        <div id="giftGrid" class="gift-grid"></div>
+        <button id="btnClaimGift" type="button" class="primary-btn full-btn">CLAIM +25 ◆</button>
+        <button id="btnCloseGift" type="button" class="ghost-btn full-btn">CLOSE</button>
+      </div>
+    </section>
+
     <!-- Pause Overlay -->
     <section id="overlayPause" class="overlay hidden">
       <div class="overlay-card animate-pop">
@@ -282,6 +307,14 @@
         <div id="goBestGap" class="go-gap hidden">0 pts from BEST</div>
         <div id="goEarned" class="go-earned">+0 shards banked</div>
 
+        <div id="goRankWrap" class="rank-strip compact" aria-label="XP progress">
+          <div class="rank-top">
+            <span id="goRankLabel" class="rank-name">LV 1 · ROOKIE</span>
+            <span id="goXpGain" class="rank-xp">+0 XP</span>
+          </div>
+          <div class="rank-bar"><div id="goRankFill" class="rank-bar-fill"></div></div>
+        </div>
+
         <div class="stats-row">
           <div class="stat">
             <span class="stat-label">SHARDS</span>
@@ -299,6 +332,11 @@
             <span id="goStat4Label" class="stat-label">ZONE</span>
             <span id="goStat4Val" class="stat-value">1</span>
           </div>
+        </div>
+
+        <div id="goNextGoal" class="next-goal hidden">
+          <span id="goNextGoalText" class="next-goal-text"></span>
+          <button id="btnNextGoalAct" type="button" class="next-goal-btn hidden">View</button>
         </div>
 
         <button id="btnRetry" type="button" class="primary-btn">PLAY AGAIN</button>

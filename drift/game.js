@@ -91,6 +91,23 @@
   const goStat4Label = document.getElementById('goStat4Label');
   const goStat4Val = document.getElementById('goStat4Val');
 
+  const titleRankLabel = document.getElementById('titleRankLabel');
+  const titleXpText = document.getElementById('titleXpText');
+  const titleRankFill = document.getElementById('titleRankFill');
+  const btnDailyGift = document.getElementById('btnDailyGift');
+  const giftDot = document.getElementById('giftDot');
+  const overlayDailyGift = document.getElementById('overlayDailyGift');
+  const giftStreakBadge = document.getElementById('giftStreakBadge');
+  const giftGrid = document.getElementById('giftGrid');
+  const btnClaimGift = document.getElementById('btnClaimGift');
+  const btnCloseGift = document.getElementById('btnCloseGift');
+  const goRankLabel = document.getElementById('goRankLabel');
+  const goXpGain = document.getElementById('goXpGain');
+  const goRankFill = document.getElementById('goRankFill');
+  const goNextGoal = document.getElementById('goNextGoal');
+  const goNextGoalText = document.getElementById('goNextGoalText');
+  const btnNextGoalAct = document.getElementById('btnNextGoalAct');
+
   // ---- Persistent Storage ----
   const STORE = {
     bestClassic: 'drift_mobile_best_classic_v1',
@@ -104,6 +121,8 @@
     stats: 'drift_stats_v1',
     medals: 'drift_medals_v1',
     daily: 'drift_daily_v1',
+    xp: 'drift_xp_v1',
+    login: 'drift_login_v1',
     missions: 'drift_missions_v1',
     theme: 'drift_mobile_theme_v1',
     muted: 'drift_mobile_muted_v1',
@@ -183,6 +202,127 @@
       : `Target: ${DAILY_TARGET} pts · +${DAILY_REWARD} ◆`;
     dailyStreakBadge.textContent = `🔥 ${streak}d`;
     statsStreakPill.textContent = `${streak}d streak`;
+  }
+
+  // ---- Pilot Level & Rank XP ----
+  let totalXp = Math.max(0, parseInt(safeGet(STORE.xp, '0'), 10) || 0);
+  function xpNeededForLevel(lvl) {
+    return 120 + (lvl - 1) * 55;
+  }
+  function getRankTitle(lvl) {
+    if (lvl >= 15) return 'APEX';
+    if (lvl >= 10) return 'ACE';
+    if (lvl >= 6) return 'PHANTOM';
+    if (lvl >= 3) return 'DRIFTER';
+    return 'ROOKIE';
+  }
+  function getRankInfo(xpVal = totalXp) {
+    let lvl = 1;
+    let rem = Math.max(0, xpVal);
+    while (rem >= xpNeededForLevel(lvl)) {
+      rem -= xpNeededForLevel(lvl);
+      lvl += 1;
+    }
+    const need = xpNeededForLevel(lvl);
+    return { level: lvl, rank: getRankTitle(lvl), cur: rem, need, pct: Math.min(100, Math.round((rem / need) * 100)) };
+  }
+  function syncRankUI() {
+    const info = getRankInfo();
+    if (titleRankLabel) titleRankLabel.textContent = `LV ${info.level} · ${info.rank}`;
+    if (titleXpText) titleXpText.textContent = `${info.cur} / ${info.need} XP`;
+    if (titleRankFill) titleRankFill.style.width = `${info.pct}%`;
+  }
+  function awardRunXp(finalScore) {
+    const prev = getRankInfo();
+    const raw = Math.round(
+      Math.min(400, finalScore * 0.04) +
+      shardsCollected * 4 +
+      grazes * 6 +
+      gatesCleared * 18 +
+      wavesCleared * 30 +
+      Math.min(90, runTime)
+    );
+    const gained = runTime >= 2 || finalScore > 0 ? Math.max(15, raw) : 5;
+    totalXp += gained;
+    safeSet(STORE.xp, totalXp);
+    const next = getRankInfo();
+    let levelBonus = 0;
+    if (next.level > prev.level) {
+      for (let l = prev.level + 1; l <= next.level; l++) {
+        levelBonus += 30 + Math.min(120, (l - 1) * 15);
+      }
+      bankShards += levelBonus;
+      runBankEarned += levelBonus;
+      safeSet(STORE.bank, bankShards);
+      AudioSys.fanfare();
+      HapticsSys.tap('medium');
+      showToast(`LEVEL ${next.level}!`, `${next.rank} · +${levelBonus} ◆ bonus`);
+    }
+    syncRankUI();
+    return { gained, info: next, leveledUp: next.level > prev.level, levelBonus };
+  }
+
+  // ---- 7-Day Daily Login Gift ----
+  const GIFT_REWARDS = [25, 40, 60, 80, 100, 125, 250];
+  let loginState = { day: 0, lastClaim: '' };
+  try {
+    const parsed = JSON.parse(safeGet(STORE.login, 'null'));
+    if (parsed && typeof parsed === 'object') {
+      loginState = {
+        day: Math.max(0, Math.min(7, parseInt(parsed.day, 10) || 0)),
+        lastClaim: typeof parsed.lastClaim === 'string' ? parsed.lastClaim : '',
+      };
+    }
+  } catch (_) {}
+  function saveLogin() {
+    safeSet(STORE.login, JSON.stringify(loginState));
+  }
+  function getGiftStatus() {
+    if (loginState.lastClaim === DAILY_KEY) {
+      const current = Math.max(1, loginState.day || 1);
+      return { canClaim: false, targetDay: current, reward: GIFT_REWARDS[current - 1], claimedCount: current };
+    }
+    const wasYesterday = loginState.lastClaim === getDateKey(-1) && loginState.day >= 1;
+    const targetDay = wasYesterday ? ((loginState.day % 7) + 1) : 1;
+    return { canClaim: true, targetDay, reward: GIFT_REWARDS[targetDay - 1], claimedCount: targetDay - 1 };
+  }
+  function syncGiftUI() {
+    const st = getGiftStatus();
+    if (giftDot) giftDot.classList.toggle('hidden', !st.canClaim);
+    if (btnDailyGift) btnDailyGift.classList.toggle('ready', st.canClaim);
+  }
+  function renderGiftSheet() {
+    const st = getGiftStatus();
+    if (giftStreakBadge) giftStreakBadge.textContent = `Day ${st.targetDay} / 7`;
+    if (giftGrid) {
+      giftGrid.innerHTML = '';
+      for (let d = 1; d <= 7; d++) {
+        const div = document.createElement('div');
+        const isClaimed = d <= st.claimedCount;
+        const isToday = st.canClaim && d === st.targetDay;
+        div.className = `gift-day${d === 7 ? ' day-7' : ''}${isClaimed ? ' claimed' : ''}${isToday ? ' today' : ''}`;
+        div.innerHTML = `<span class="gift-day-num">DAY ${d}</span><span class="gift-day-val">${isClaimed ? '✓ DONE' : `+${GIFT_REWARDS[d - 1]} ◆`}</span>`;
+        giftGrid.appendChild(div);
+      }
+    }
+    if (btnClaimGift) {
+      btnClaimGift.disabled = !st.canClaim;
+      btnClaimGift.textContent = st.canClaim ? `CLAIM +${st.reward} ◆` : 'COME BACK TOMORROW';
+    }
+  }
+  function claimDailyGift() {
+    const st = getGiftStatus();
+    if (!st.canClaim) return;
+    loginState = { day: st.targetDay, lastClaim: DAILY_KEY };
+    saveLogin();
+    bankShards += st.reward;
+    safeSet(STORE.bank, bankShards);
+    AudioSys.fanfare();
+    HapticsSys.tap('medium');
+    showToast(`DAY ${st.targetDay} GIFT`, `+${st.reward} ◆ claimed!`);
+    syncBankUI();
+    syncGiftUI();
+    renderGiftSheet();
   }
 
   // ---- Permanent Upgrades Shop ----
@@ -1418,7 +1558,8 @@
       !overlayHelp.classList.contains('hidden') ||
       !overlaySkins.classList.contains('hidden') ||
       !overlayMissions.classList.contains('hidden') ||
-      !overlayStats.classList.contains('hidden')
+      !overlayStats.classList.contains('hidden') ||
+      !overlayDailyGift.classList.contains('hidden')
     );
   }
 
@@ -1437,6 +1578,7 @@
     overlaySkins.classList.add('hidden');
     overlayMissions.classList.add('hidden');
     overlayStats.classList.add('hidden');
+    overlayDailyGift.classList.add('hidden');
     overlayPause.classList.add('hidden');
     overlayGameOver.classList.add('hidden');
   }
@@ -1455,6 +1597,7 @@
     overlaySkins.classList.add('hidden');
     overlayMissions.classList.add('hidden');
     overlayStats.classList.add('hidden');
+    overlayDailyGift.classList.add('hidden');
     helpStartPending = false;
     if (restore) {
       const target = sheetReturnTo || (state === 'paused' ? 'pause' : (state === 'gameover' ? 'gameover' : 'title'));
@@ -1669,6 +1812,7 @@
     stats.totalSec += Math.round(runTime);
     saveStats();
     checkMedals(false);
+    const xpResult = awardRunXp(finalScore);
     PortalHooks.call('gameplayStop', { mode, score: finalScore });
     if (isNewBest) PortalHooks.call('happyTime');
 
@@ -1684,6 +1828,10 @@
       : (reason === 'time' ? "TIME'S UP!" : 'RUN COMPLETE');
     goScore.textContent = String(finalScore);
     goEarned.textContent = `+${runBankEarned} ◆ shards banked${dailyBonusNote}`;
+    if (goRankLabel) goRankLabel.textContent = `LV ${xpResult.info.level} · ${xpResult.info.rank}`;
+    if (goXpGain) goXpGain.textContent = xpResult.leveledUp ? `LV UP! +${xpResult.gained} XP` : `+${xpResult.gained} XP`;
+    if (goRankFill) goRankFill.style.width = `${xpResult.info.pct}%`;
+    updateNextGoalTeaser(xpResult.info);
     goShards.textContent = String(shardsCollected);
     goGrazes.textContent = String(grazes);
     goCombo.textContent = `×${maxCombo}`;
@@ -1704,6 +1852,64 @@
     overlayGameOver.classList.remove('hidden');
     syncBankUI();
     syncHUD();
+  }
+
+  let nextGoalAction = null;
+  function updateNextGoalTeaser(rankInfo) {
+    if (!goNextGoal || !goNextGoalText || !btnNextGoalAct) return;
+    nextGoalAction = null;
+    // Priority 1: affordable or near-affordable permanent upgrade (<= 45 shards away)
+    let bestUpgrade = null;
+    for (const u of UPGRADES) {
+      const lv = upgradeLevels[u.id] || 0;
+      if (lv >= u.costs.length) continue;
+      const diff = u.costs[lv] - bankShards;
+      if (!bestUpgrade || diff < bestUpgrade.diff) {
+        bestUpgrade = { u, lv, cost: u.costs[lv], diff };
+      }
+    }
+    if (bestUpgrade && bestUpgrade.diff <= 45) {
+      goNextGoalText.textContent = bestUpgrade.diff <= 0
+        ? `Upgrade ready: ${bestUpgrade.u.name} Lv.${bestUpgrade.lv + 1}!`
+        : `${bestUpgrade.diff} ◆ from ${bestUpgrade.u.name} Lv.${bestUpgrade.lv + 1}`;
+      btnNextGoalAct.textContent = 'Upgrades';
+      btnNextGoalAct.classList.remove('hidden');
+      nextGoalAction = 'upgrades';
+      goNextGoal.classList.remove('hidden');
+      return;
+    }
+
+    // Priority 2: closest locked medal progress
+    const medalChecks = [
+      { id: 'first_spark', cur: stats.totalShards, target: 10, unit: 'shards', title: 'First Spark' },
+      { id: 'close_call', cur: stats.totalGrazes, target: 10, unit: 'grazes', title: 'Close Call' },
+      { id: 'demolition', cur: stats.totalShatters, target: 10, unit: 'shatters', title: 'Demolition' },
+      { id: 'gate_runner', cur: stats.gatesCleared, target: 10, unit: 'gates', title: 'Gate Runner' },
+      { id: 'wave_survivor', cur: stats.wavesCleared, target: 3, unit: 'waves', title: 'Wave Survivor' },
+      { id: 'daredevil', cur: stats.totalGrazes, target: 50, unit: 'grazes', title: 'Daredevil' },
+      { id: 'shard_hunter', cur: stats.totalShards, target: 150, unit: 'shards', title: 'Shard Hunter' },
+    ];
+    let bestMedal = null;
+    for (const mc of medalChecks) {
+      if (unlockedMedals.includes(mc.id)) continue;
+      const ratio = mc.cur / mc.target;
+      if (ratio >= 0.4 && (!bestMedal || ratio > bestMedal.ratio)) {
+        bestMedal = { ...mc, left: Math.max(1, mc.target - mc.cur), ratio };
+      }
+    }
+    if (bestMedal) {
+      goNextGoalText.textContent = `${bestMedal.left} ${bestMedal.unit} from ${bestMedal.title} medal`;
+      btnNextGoalAct.textContent = 'Medals';
+      btnNextGoalAct.classList.remove('hidden');
+      nextGoalAction = 'medals';
+      goNextGoal.classList.remove('hidden');
+      return;
+    }
+
+    // Priority 3: always show XP to next Pilot Level
+    goNextGoalText.textContent = `${rankInfo.need - rankInfo.cur} XP to Level ${rankInfo.level + 1}!`;
+    btnNextGoalAct.classList.add('hidden');
+    goNextGoal.classList.remove('hidden');
   }
 
   function getShareUrl() {
@@ -3306,7 +3512,37 @@
       shareScore();
     });
   }
-  [overlayHelp, overlaySkins, overlayMissions, overlayStats].forEach((sheet) => {
+  if (btnDailyGift) {
+    btnDailyGift.addEventListener('click', () => {
+      AudioSys.click();
+      renderGiftSheet();
+      openSheet(overlayDailyGift, 'title');
+    });
+  }
+  if (btnClaimGift) {
+    btnClaimGift.addEventListener('click', () => {
+      claimDailyGift();
+    });
+  }
+  if (btnCloseGift) {
+    btnCloseGift.addEventListener('click', () => {
+      AudioSys.click();
+      closeSheets(true);
+    });
+  }
+  if (btnNextGoalAct) {
+    btnNextGoalAct.addEventListener('click', () => {
+      AudioSys.click();
+      if (nextGoalAction === 'upgrades') {
+        setShopTab('upgrades');
+        openSheet(overlaySkins, 'gameover');
+      } else if (nextGoalAction === 'medals') {
+        setStatsTab('medals');
+        openSheet(overlayStats, 'gameover');
+      }
+    });
+  }
+  [overlayHelp, overlaySkins, overlayMissions, overlayStats, overlayDailyGift].forEach((sheet) => {
     sheet.addEventListener('click', (e) => {
       if (e.target === sheet) {
         AudioSys.click();
@@ -3362,6 +3598,8 @@
   resizeCanvas();
   initAmbient();
   syncBankUI();
+  syncRankUI();
+  syncGiftUI();
   syncHUD();
   requestAnimationFrame(loop);
 })();
