@@ -550,23 +550,34 @@
       } catch (_) {}
     },
     tone(freq, dur, type = 'sine', vol = 0.09, slideTo = null, delay = 0) {
-      const ac = this.ensure();
-      if (!ac) return;
-      const t0 = ac.currentTime + delay;
-      const osc = ac.createOscillator();
-      const gain = ac.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, t0);
-      if (slideTo !== null) {
-        osc.frequency.exponentialRampToValueAtTime(Math.max(40, slideTo), t0 + dur);
-      }
-      gain.gain.setValueAtTime(0.0001, t0);
-      gain.gain.linearRampToValueAtTime(vol, t0 + 0.012);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-      osc.connect(gain);
-      gain.connect(ac.destination);
-      osc.start(t0);
-      osc.stop(t0 + dur + 0.02);
+      try {
+        const ac = this.ensure();
+        if (!ac || ac.state === 'closed') return;
+        const safeFreq = Math.max(40, Math.min(8000, Number(freq) || 440));
+        const safeDur = Math.max(0.02, Math.min(1.5, Number(dur) || 0.1));
+        const safeVol = Math.max(0.001, Math.min(0.4, Number(vol) || 0.08));
+        const safeDelay = Math.max(0, Number(delay) || 0);
+        const t0 = ac.currentTime + safeDelay;
+        if (!Number.isFinite(t0)) return;
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(safeFreq, t0);
+        if (slideTo !== null) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(40, Math.min(8000, Number(slideTo) || safeFreq)), t0 + safeDur);
+        }
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.linearRampToValueAtTime(safeVol, t0 + Math.min(0.012, safeDur * 0.4));
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + safeDur);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.onended = () => {
+          try { osc.disconnect(); } catch (_) {}
+          try { gain.disconnect(); } catch (_) {}
+        };
+        osc.start(t0);
+        osc.stop(t0 + safeDur + 0.02);
+      } catch (_) {}
     },
     pickup(combo, isSuper = false) {
       const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51];
@@ -3022,11 +3033,18 @@
   // ---- Main Loop ----
   let lastNow = performance.now();
   function loop(now) {
-    const dt = clamp((now - lastNow) / 1000, 0, 0.05);
-    lastNow = now;
-    update(dt);
-    render();
-    requestAnimationFrame(loop);
+    try {
+      const dt = clamp((now - lastNow) / 1000, 0, 0.05);
+      lastNow = now;
+      update(dt);
+      render();
+    } catch (_) {
+      // Never let a single transient WebView/audio/canvas error permanently halt the frame loop
+      lastNow = now;
+      hitstop = 0;
+    } finally {
+      requestAnimationFrame(loop);
+    }
   }
 
   // ---- Input Handlers ----
@@ -3070,6 +3088,8 @@
 
   canvas.addEventListener('pointerdown', (e) => {
     if (state !== 'playing') return;
+    // Ignore secondary touches while primary thumbstick drag is active
+    if (pointerActive && pointerId !== null && e.pointerId !== pointerId) return;
     AudioSys.ensure();
     const now = performance.now();
     if (now - lastTapAt < 240) {
@@ -3117,7 +3137,7 @@
   });
 
   function endPointer(e) {
-    if (pointerId !== null && e.pointerId === pointerId) {
+    if (pointerId !== null && (!e || e.pointerId === pointerId)) {
       pointerActive = false;
       pointerId = null;
       dragVelX = 0;
@@ -3126,6 +3146,9 @@
   }
   canvas.addEventListener('pointerup', endPointer);
   canvas.addEventListener('pointercancel', endPointer);
+  window.addEventListener('pointerup', endPointer);
+  window.addEventListener('pointercancel', endPointer);
+  window.addEventListener('blur', clearInputs);
 
   // ---- UI Controls ----
   function toggleMute() {
