@@ -1222,5 +1222,79 @@ body {
   }
 }
 
+/* ---- Interactive 3-Step Live Tutorial ---- */
+.tut-banner {
+  position: absolute;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 26;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  max-width: calc(100% - 28px);
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  background: var(--surface-strong);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  pointer-events: auto;
+}
+
+.tut-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tut-tag {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #141821;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.tut-text {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+.tut-skip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.dash-btn.tut-pulse {
+  animation: tutPulse 0.85s ease-in-out infinite;
+  border-color: var(--accent);
+}
+
+@keyframes tutPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.55); }
+  50% { transform: scale(1.08); box-shadow: 0 0 0 10px rgba(251, 191, 36, 0); }
+}
+
+@media (max-height: 500px) {
+  .tut-banner {
+    top: 58px;
+    padding: 6px 10px;
+  }
+}
+
 
 

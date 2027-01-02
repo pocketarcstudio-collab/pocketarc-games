@@ -90,6 +90,15 @@
       <span id="dashLabel">DASH</span>
     </button>
 
+    <!-- Interactive 3-step live tutorial banner -->
+    <div id="tutBanner" class="tut-banner hidden" role="status" aria-live="polite">
+      <div class="tut-left">
+        <span id="tutStepTag" class="tut-tag">1/3</span>
+        <span id="tutStepText" class="tut-text">Slide to move</span>
+      </div>
+      <button id="btnSkipTut" type="button" class="tut-skip">Skip</button>
+    </div>
+
     <!-- Title Overlay -->
     <section id="overlayTitle" class="overlay">
       <div class="overlay-card animate-pop">
@@ -219,6 +228,7 @@
         </div>
 
         <button id="btnCloseHelp" type="button" class="primary-btn full-btn">GOT IT — PLAY</button>
+        <button id="btnReplayTut" type="button" class="ghost-btn full-btn">PLAY INTERACTIVE TUTORIAL</button>
       </div>
     </section>
 

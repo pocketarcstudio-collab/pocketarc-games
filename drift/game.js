@@ -107,6 +107,11 @@
   const goNextGoal = document.getElementById('goNextGoal');
   const goNextGoalText = document.getElementById('goNextGoalText');
   const btnNextGoalAct = document.getElementById('btnNextGoalAct');
+  const tutBanner = document.getElementById('tutBanner');
+  const tutStepTag = document.getElementById('tutStepTag');
+  const tutStepText = document.getElementById('tutStepText');
+  const btnSkipTut = document.getElementById('btnSkipTut');
+  const btnReplayTut = document.getElementById('btnReplayTut');
 
   // ---- Persistent Storage ----
   const STORE = {
@@ -128,6 +133,7 @@
     muted: 'drift_mobile_muted_v1',
     musicMuted: 'drift_music_muted_v1',
     seenGuide: 'drift_seen_guide_v1',
+    seenTut: 'drift_seen_tut_v1',
   };
 
   function safeGet(key, fallback = null) {
@@ -958,6 +964,9 @@
   let lastTapAt = 0;
   let hasDragged = false;
   let seenGuide = safeGet(STORE.seenGuide, '0') === '1';
+  let seenTut = safeGet(STORE.seenTut, '0') === '1' || seenGuide;
+  let tutStep = 0; // 0 = off, 1 = move, 2 = collect shard, 3 = dash
+  let tutMoveDist = 0;
   let helpStartPending = false;
 
   let player = {
@@ -1581,6 +1590,8 @@
     overlayDailyGift.classList.add('hidden');
     overlayPause.classList.add('hidden');
     overlayGameOver.classList.add('hidden');
+    if (tutBanner) tutBanner.classList.add('hidden');
+    btnDash.classList.remove('tut-pulse');
   }
 
   function openSheet(sheetEl, returnTo) {
@@ -1637,7 +1648,68 @@
     syncHUD();
   }
 
-  function startGame() {
+  function syncTutUI() {
+    if (!tutBanner || !tutStepTag || !tutStepText) return;
+    if (tutStep <= 0 || state !== 'playing') {
+      tutBanner.classList.add('hidden');
+      btnDash.classList.remove('tut-pulse');
+      return;
+    }
+    const desktop = !useThumbZone();
+    tutStepTag.textContent = `${tutStep}/3`;
+    if (tutStep === 1) {
+      tutStepText.textContent = desktop ? 'Use WASD, Arrows, or mouse to move' : 'Slide below line to move';
+      btnDash.classList.remove('tut-pulse');
+    } else if (tutStep === 2) {
+      tutStepText.textContent = 'Collect the glowing shard';
+      btnDash.classList.remove('tut-pulse');
+    } else if (tutStep === 3) {
+      tutStepText.textContent = desktop ? 'Press Space / Shift to Dash' : 'Tap DASH or double-tap';
+      btnDash.classList.add('tut-pulse');
+    }
+    tutBanner.classList.remove('hidden');
+  }
+
+  function spawnTutShard() {
+    const arenaBottom = getArenaBottom();
+    const offset = Math.min(82, Math.max(54, W * 0.22));
+    const tx = player.x > W * 0.55 ? player.x - offset : player.x + offset;
+    const ty = clamp(player.y - 36, 108, arenaBottom - 40);
+    gems = [{
+      x: clamp(tx, 40, W - 40),
+      y: ty,
+      r: 12,
+      isSuper: false,
+      age: 0,
+      phase: 0,
+    }];
+    spawnRing(gems[0].x, gems[0].y, 4, 34, palette.gem, 0.38, 2.2);
+  }
+
+  function finishTutorial(skipped = false) {
+    if (tutStep === 0) return;
+    tutStep = 0;
+    seenTut = true;
+    safeSet(STORE.seenTut, '1');
+    syncTutUI();
+    spawnGrace = 1.0;
+    if (!skipped) {
+      bankShards += 20;
+      runBankEarned += 20;
+      safeSet(STORE.bank, bankShards);
+      syncBankUI();
+      AudioSys.fanfare();
+      HapticsSys.tap('medium');
+      spawnConfetti(player.x, player.y, 20);
+      showToast('READY!', 'Dodge red shapes · +20 ◆');
+    } else {
+      showToast('LIVE!', 'Dodge red shapes — GO!');
+    }
+    if (gems.length < 2) spawnGem(mode === 'rush');
+    drifterTimer = 0.65;
+  }
+
+  function startGame(forceTutorial = false) {
     AudioSys.ensure();
     AudioSys.click();
     HapticsSys.tap('light');
@@ -1728,8 +1800,16 @@
     dashLabel.textContent = 'DASH';
     dashRingProg.style.strokeDashoffset = '0';
 
-    spawnGem(false);
-    spawnGem(mode === 'rush');
+    if (forceTutorial === true) {
+      tutStep = 1;
+      tutMoveDist = 0;
+      syncTutUI();
+    } else {
+      tutStep = 0;
+      syncTutUI();
+      spawnGem(false);
+      spawnGem(mode === 'rush');
+    }
     spawnRing(player.x, player.y, 14, 66, palette.player, 0.42, 2.2);
     lastNow = performance.now();
     PortalHooks.call('gameplayStart', { mode });
@@ -1753,6 +1833,7 @@
       hideAllOverlays();
       btnPause.classList.remove('hidden');
       btnDash.classList.remove('hidden');
+      syncTutUI();
       AudioSys.click();
       lastNow = performance.now();
     }
@@ -1992,6 +2073,7 @@
     HapticsSys.tap('medium');
     spawnRing(player.x, player.y, 10, 38, feverTimer > 0 ? palette.gem : palette.player, 0.25, 2.4);
     spawnBurst(player.x, player.y, feverTimer > 0 ? palette.gem : palette.player, 9, 115, 2.6);
+    if (tutStep === 3) finishTutorial(false);
   }
 
   function incrementCombo() {
@@ -2147,7 +2229,7 @@
       }
     }
 
-    if (mode === 'rush' || mode === 'daily') {
+    if (tutStep === 0 && (mode === 'rush' || mode === 'daily')) {
       rushTimeLeft -= dt;
       if (mode === 'daily' && !dailyGoalDoneRun && Math.floor(score) >= DAILY_TARGET) {
         dailyGoalDoneRun = true;
@@ -2163,7 +2245,7 @@
     }
 
     // Classic Zone progression every 18s (+ Boss Wave on even zones!)
-    if (mode === 'classic') {
+    if (tutStep === 0 && mode === 'classic') {
       const nextZone = 1 + Math.floor(runTime / 18);
       if (nextZone > zone) {
         zone = nextZone;
@@ -2291,66 +2373,79 @@
     player.trail.unshift({ x: player.x, y: player.y, dash: player.dashTimer > 0 });
     if (player.trail.length > 14) player.trail.pop();
 
-    // Spawners
-    gemTimer -= dt;
-    const maxGems = rush ? 6 : 4;
-    if (gemTimer <= 0 && gems.length < maxGems) {
-      spawnGem(rng() < (rush ? 0.28 : 0.12));
-      gemTimer = rush ? rand(0.7, 1.3) : rand(1.3, 2.2);
+    if (tutStep === 1 && player.trail.length >= 2) {
+      tutMoveDist += Math.hypot(player.trail[0].x - player.trail[1].x, player.trail[0].y - player.trail[1].y);
+      if (tutMoveDist >= 48) {
+        tutStep = 2;
+        AudioSys.pickup(1, false);
+        HapticsSys.tap('light');
+        spawnTutShard();
+        syncTutUI();
+      }
     }
 
-    if (spawnGrace <= 0) {
-      drifterTimer -= dt * timeScale;
-      if (drifterTimer <= 0) {
-        spawnDrifter();
-        const interval = zen
-          ? Math.max(0.85, 1.85 - runTime * 0.01)
-          : Math.max(0.32, (rush ? 0.92 : 1.12) - runTime * 0.015);
-        drifterTimer = interval * rand(0.75, 1.16);
+    // Spawners (paused while interactive tutorial is active)
+    if (tutStep === 0) {
+      gemTimer -= dt;
+      const maxGems = rush ? 6 : 4;
+      if (gemTimer <= 0 && gems.length < maxGems) {
+        spawnGem(rng() < (rush ? 0.28 : 0.12));
+        gemTimer = rush ? rand(0.7, 1.3) : rand(1.3, 2.2);
       }
 
-      if (runTime > (zen ? 8.5 : 4.2)) {
-        sweeperTimer -= dt * timeScale;
-        if (sweeperTimer <= 0) {
-          spawnSweeper();
-          // Pair sweepers at Zone 4+ for adrenaline!
-          if (!zen && zone >= 4 && rng() < 0.35) spawnSweeper();
+      if (spawnGrace <= 0) {
+        drifterTimer -= dt * timeScale;
+        if (drifterTimer <= 0) {
+          spawnDrifter();
           const interval = zen
-            ? Math.max(5.5, 9.5 - runTime * 0.03)
-            : Math.max(2.5, 6.0 - runTime * 0.055);
-          sweeperTimer = interval * rand(0.85, 1.2);
+            ? Math.max(0.85, 1.85 - runTime * 0.01)
+            : Math.max(0.32, (rush ? 0.92 : 1.12) - runTime * 0.015);
+          drifterTimer = interval * rand(0.75, 1.16);
+        }
+
+        if (runTime > (zen ? 8.5 : 4.2)) {
+          sweeperTimer -= dt * timeScale;
+          if (sweeperTimer <= 0) {
+            spawnSweeper();
+            // Pair sweepers at Zone 4+ for adrenaline!
+            if (!zen && zone >= 4 && rng() < 0.35) spawnSweeper();
+            const interval = zen
+              ? Math.max(5.5, 9.5 - runTime * 0.03)
+              : Math.max(2.5, 6.0 - runTime * 0.055);
+            sweeperTimer = interval * rand(0.85, 1.2);
+          }
+        }
+
+        if (!zen && runTime > 11.5) {
+          seekerTimer -= dt * timeScale;
+          if (seekerTimer <= 0) {
+            const activeSeekers = hazards.filter(h => h.type === 'seeker').length;
+            if (activeSeekers < (zone >= 4 ? 3 : 2)) spawnSeeker();
+            seekerTimer = Math.max(5.8, 11.0 - runTime * 0.06);
+          }
+        }
+
+        if (!zen && (zone >= 3 || rush) && runTime > 18) {
+          novaTimer -= dt * timeScale;
+          if (novaTimer <= 0) {
+            spawnNovaBurst();
+            novaTimer = Math.max(7.0, 12.5 - zone * 0.6);
+          }
         }
       }
 
-      if (!zen && runTime > 11.5) {
-        seekerTimer -= dt * timeScale;
-        if (seekerTimer <= 0) {
-          const activeSeekers = hazards.filter(h => h.type === 'seeker').length;
-          if (activeSeekers < (zone >= 4 ? 3 : 2)) spawnSeeker();
-          seekerTimer = Math.max(5.8, 11.0 - runTime * 0.06);
-        }
+      powerTimer -= dt;
+      if (powerTimer <= 0) {
+        spawnPowerup();
+        powerTimer = zen ? rand(8.5, 13) : rand(10.5, 16);
       }
 
-      if (!zen && (zone >= 3 || rush) && runTime > 18) {
-        novaTimer -= dt * timeScale;
-        if (novaTimer <= 0) {
-          spawnNovaBurst();
-          novaTimer = Math.max(7.0, 12.5 - zone * 0.6);
+      if (!zen) {
+        gateTimer -= dt * timeScale;
+        if (gateTimer <= 0 && gates.length < 1) {
+          spawnGate();
+          gateTimer = Math.max(9.5, 15.5 - (zone - 1) * 0.9);
         }
-      }
-    }
-
-    powerTimer -= dt;
-    if (powerTimer <= 0) {
-      spawnPowerup();
-      powerTimer = zen ? rand(8.5, 13) : rand(10.5, 16);
-    }
-
-    if (!zen) {
-      gateTimer -= dt * timeScale;
-      if (gateTimer <= 0 && gates.length < 1) {
-        spawnGate();
-        gateTimer = Math.max(9.5, 15.5 - (zone - 1) * 0.9);
       }
     }
 
@@ -2440,6 +2535,10 @@
         incrementCombo();
         checkMissions(bankAdd, 0);
         syncBankUI();
+        if (tutStep === 2) {
+          tutStep = 3;
+          syncTutUI();
+        }
       }
     }
 
@@ -3050,6 +3149,31 @@
       ctx.arc(player.r * 0.36, 0, 3, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
+
+      // Interactive tutorial pulsing guide halo (Step 1: player, Step 2: shard)
+      if (state === 'playing' && tutStep === 1) {
+        const pr = player.r + 12 + Math.sin(time * 5.5) * 5;
+        ctx.save();
+        ctx.strokeStyle = palette.gem;
+        ctx.globalAlpha = 0.65;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([5, 5]);
+        ctx.beginPath();
+        ctx.arc(player.x, player.y, pr, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      } else if (state === 'playing' && tutStep === 2 && gems.length > 0) {
+        const tg = gems[0];
+        const pr = tg.r + 14 + Math.sin(time * 6.5) * 6;
+        ctx.save();
+        ctx.strokeStyle = palette.gem;
+        ctx.globalAlpha = 0.85;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(tg.x, tg.y, pr, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
     }
 
     // Particles
@@ -3430,11 +3554,26 @@
     const shouldStart = helpStartPending;
     if (shouldStart) {
       closeSheets(false);
-      startGame();
+      startGame(!seenTut);
     } else {
       closeSheets(true);
     }
   });
+  if (btnReplayTut) {
+    btnReplayTut.addEventListener('click', () => {
+      AudioSys.click();
+      seenGuide = true;
+      safeSet(STORE.seenGuide, '1');
+      closeSheets(false);
+      startGame(true);
+    });
+  }
+  if (btnSkipTut) {
+    btnSkipTut.addEventListener('click', () => {
+      AudioSys.click();
+      finishTutorial(true);
+    });
+  }
   btnResume.addEventListener('click', togglePause);
   btnRestartPaused.addEventListener('click', startGame);
   btnQuitToTitle.addEventListener('click', () => {
